@@ -68,21 +68,6 @@ export const TrophyIcon = (props) => (
   </svg>
 )
 
-// Star icon — used for thread ratings; `filled` renders a solid star, default 14x14
-export const StarIcon = ({ filled = false, ...props }) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill={filled ? 'currentColor' : 'none'}
-    stroke="currentColor"
-    strokeWidth="1.8"
-    width="14"
-    height="14"
-    {...props}
-  >
-    <path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5-4.7-4.6 6.5-.9 2.9-5.9Z" />
-  </svg>
-)
-
 // ---- Player transport icons ----
 // The play/pause pair is solid-filled so it reads as the primary control at
 // dock size; the surrounding transport icons stay stroked and inherit colour

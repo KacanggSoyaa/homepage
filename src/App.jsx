@@ -11,7 +11,6 @@ import PlayerDock from './components/PlayerDock.jsx'
 import { PlayerProvider } from './player/PlayerContext.jsx'
 import About from './pages/About.jsx'
 import Music from './pages/Music.jsx'
-import Thread from './pages/Thread.jsx'
 
 // Which page of the site a path belongs to: "" for the home page, "about" for
 // /about, and "music" for both /music and /music/galau — the trailing segment of
@@ -44,10 +43,9 @@ export default function App({ sections }) {
     localStorage.setItem('theme', theme)
   }, [theme])
 
-  // On navigation: if the URL contains a hash (e.g. /about#threads), smooth-scroll
-  // to that element once the page has rendered, so deep links like the "back to
-  // threads" button land in the right spot. Without a hash, scroll back to top —
-  // but only when a different page of the site was opened.
+  // On navigation: if the URL contains a hash (e.g. /#projects), smooth-scroll
+  // to that element once the page has rendered. Without a hash, scroll back to
+  // top — but only when a different page of the site was opened.
   //
   // Comparing paths is not enough to tell that, because a path can change while
   // the page on screen does not: /music/mood and /music/focus render the same
@@ -123,8 +121,6 @@ export default function App({ sections }) {
                 page, which reads the id and asks the player to switch. */}
             <Route path="/music" element={<Music />} />
             <Route path="/music/:id" element={<Music />} />
-            {/* Full detail page for a single blog thread (/blog/:id) */}
-            <Route path="/blog/:id" element={<Thread />} />
           </Routes>
         </main>
 

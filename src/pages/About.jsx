@@ -3,8 +3,6 @@
 // section. Skills render as bordered pill badges grouped by category label.
 
 import { skillGroups } from '../data/skills.js'
-import { blogPosts } from '../data/blog.js'
-import BlogCard from '../components/BlogCard.jsx'
 import ScrollReveal from '../components/ScrollReveal.jsx'
 import photo from '../components/img/profilePicture.jpg'
 
@@ -116,46 +114,6 @@ export default function About() {
           </p>
         </div>
       </ScrollReveal>
-
-      {/* Blog / threads section: a scrollable glass card containing the posts.
-          The wrapper has a fixed height with its own internal scrollbar so you
-          can scroll through each entry without leaving the page. */}
-      <div id="threads">
-        <ScrollReveal delay={100}>
-          <h2 className="font-mono text-xl font-semibold mt-12 mb-5 dark:text-glow-amber">Threads</h2>
-          <p className="text-ink-700 dark:text-paper-200/80 max-w-xl mb-5 text-sm">
-            Daily thoughts, updates, and small wins. Scroll through the feed below
-            <code className="font-mono text-xs bg-ink-900/5 dark:bg-paper-50/10 px-1.5 py-0.5 rounded ml-1">
-              src/data/blog.js
-            </code>
-          </p>
-          <div className="glass rounded-lg border border-ink-200/15 dark:border-paper-50/10 p-2">
-            {/* Scrollable thread list — tall like an IG post */}
-            <div className="relative">
-              <div className="max-h-[42rem] overflow-y-auto feed-scroll">
-                <div className="flex flex-col gap-2">
-                  {blogPosts.length > 0 ? (
-                    blogPosts.map((post, i) => (
-                      <div
-                        key={post.id}
-                        className={i > 0 ? 'border-t border-ink-200/10 dark:border-paper-50/10 pt-2' : ''}
-                      >
-                        <BlogCard post={post} />
-                      </div>
-                    ))
-                  ) : (
-                    <p className="font-mono text-xs text-ink-600 dark:text-paper-200/50 text-center py-10">
-                      no threads yet
-                    </p>
-                  )}
-                </div>
-              </div>
-              {/* Subtle fade at the bottom to hint there's more to scroll */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 rounded-b-lg bg-gradient-to-t from-paper-50/70 dark:from-space-950/70 to-transparent" />
-            </div>
-          </div>
-        </ScrollReveal>
-      </div>
     </section>
   )
 }

@@ -410,8 +410,8 @@
 }
 
 /* ============================================================
-   Feed scrollbar utility — slim, theme-aware scrollbar used on the
-   scrollable blog feed in the About page so it looks tidy
+   Feed scrollbar utility — slim, theme-aware scrollbar used on
+   scrollable panels (such as the music tracklist and queue)
    instead of a chunky default browser scrollbar.
    ============================================================ */
 @utility feed-scroll {
