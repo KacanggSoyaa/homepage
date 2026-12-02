@@ -81,6 +81,11 @@ export default function App({ sections }) {
     <PlayerProvider>
       {/* Keep the footer at the bottom on short pages. */}
       <div className="min-h-screen flex flex-col relative overflow-x-clip">
+        <div aria-hidden="true" className="star-field">
+          <span className="star-field__layer star-field__layer--far" />
+          <span className="star-field__layer star-field__layer--near" />
+        </div>
+
         {/* Sticky navigation bar shown at the top of every page */}
         <Navbar theme={theme} toggleTheme={toggleTheme} />
 

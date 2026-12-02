@@ -114,6 +114,77 @@
   }
 }
 
+@keyframes star-drift-far {
+  to {
+    transform: translate3d(-38px, 24px, 0);
+  }
+}
+
+@keyframes star-drift-near {
+  to {
+    transform: translate3d(46px, -30px, 0);
+  }
+}
+
+.star-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+}
+
+.star-field__layer {
+  position: absolute;
+  inset: -20%;
+  background-repeat: repeat;
+  opacity: 0;
+}
+
+.navbar-links {
+  transition:
+    background-color 500ms,
+    border-color 500ms,
+    backdrop-filter 500ms,
+    box-shadow 500ms;
+}
+
+.dark .star-field__layer--far {
+  opacity: 0.34;
+  background-image:
+    radial-gradient(1px 1px at 23px 31px, rgba(220, 232, 255, 0.75) 98%, transparent),
+    radial-gradient(1px 1px at 112px 86px, rgba(82, 211, 229, 0.65) 98%, transparent),
+    radial-gradient(1px 1px at 176px 207px, rgba(220, 232, 255, 0.55) 98%, transparent),
+    radial-gradient(1px 1px at 65px 244px, rgba(153, 183, 255, 0.6) 98%, transparent),
+    radial-gradient(1px 1px at 217px 135px, rgba(220, 232, 255, 0.5) 98%, transparent);
+  background-size: 270px 290px;
+  animation: star-drift-far 110s linear infinite alternate;
+  will-change: transform;
+}
+
+.dark .star-field__layer--near {
+  opacity: 0.2;
+  background-image:
+    radial-gradient(1.3px 1.3px at 48px 98px, rgba(220, 232, 255, 0.8) 98%, transparent),
+    radial-gradient(1.3px 1.3px at 226px 181px, rgba(82, 211, 229, 0.75) 98%, transparent),
+    radial-gradient(1.3px 1.3px at 307px 49px, rgba(153, 183, 255, 0.7) 98%, transparent);
+  background-size: 390px 340px;
+  animation: star-drift-near 78s linear infinite alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark .star-field__layer--far,
+  .dark .star-field__layer--near {
+    animation: none;
+  }
+
+  .navbar-links {
+    transition: none;
+  }
+}
+
 /* ============================================================
    Custom utilities — defined with @utility so they can be used
    with variants (e.g. dark:prompt) just like built-in utilities.
