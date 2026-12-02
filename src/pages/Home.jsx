@@ -11,14 +11,14 @@ export default function Home() {
           Danis Nazri <span className="mx-2 text-paper-50/30">/</span> Kuala Lumpur, Malaysia
         </p>
 
-        <h1 className="font-sans text-[clamp(3.25rem,8.5vw,7.5rem)] font-semibold leading-[0.94] tracking-[-0.065em]">
+        <h1 className="font-display text-[clamp(2rem,5vw,4rem)] font-medium leading-[1.05] tracking-[-0.025em]">
           <span className="block">Software &amp; App</span>
           <span className="block bg-gradient-to-r from-blue-light via-cyan to-blue bg-clip-text text-transparent">
             Developer
           </span>
         </h1>
 
-        <p className="mt-8 max-w-2xl text-lg sm:text-xl leading-relaxed text-paper-200/75">
+        <p className="mt-8 max-w-sm font-display text-sm leading-[1.8] text-paper-200/75 sm:text-base">
           IT student based in Kuala Lumpur, currently building websites and mobile apps.
         </p>
 
