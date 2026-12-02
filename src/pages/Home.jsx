@@ -6,36 +6,38 @@ export default function Home() {
       id="home"
       className="container-page relative z-10 flex min-h-[min(52rem,calc(100svh-4rem))] items-center py-24 sm:py-28"
     >
-      <div className="max-w-6xl">
+      <div className="max-w-6xl translate-y-[calc(16vh_-_34px)]">
         <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-cyan mb-7">
           Danis Nazri <span className="mx-2 text-paper-50/30">/</span> Kuala Lumpur, Malaysia
         </p>
 
-        <h1 className="font-display text-[clamp(2rem,5vw,4rem)] font-medium leading-[1.05] tracking-[-0.025em]">
+        <h1 className="font-display text-[clamp(2.2rem,6.06vw,4.75rem)] font-medium leading-[1.05] tracking-[-0.027em]">
           <span className="block">Software &amp; App</span>
-          <span className="block bg-gradient-to-r from-blue-light via-cyan to-blue bg-clip-text text-transparent">
+          <span className="block bg-gradient-to-r from-blue-light via-cyan to-blue bg-clip-text text-[clamp(1.75rem,3.2vw,2.5rem)] font-light leading-[1.05] tracking-[-0.025em] text-transparent">
             Developer
           </span>
         </h1>
 
-        <p className="mt-8 max-w-sm font-display text-sm leading-[1.8] text-paper-200/75 sm:text-base">
-          IT student based in Kuala Lumpur, currently building websites and mobile apps.
-        </p>
+        <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
+          <p className="max-w-md font-display text-base leading-[1.65] text-paper-200/75 sm:text-[17px] md:max-w-sm lg:max-w-md">
+            IT student based in Kuala Lumpur, currently building websites and mobile apps.
+          </p>
 
-        <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <a
-            href="#projects"
-            className="inline-flex items-center gap-2 font-sans text-sm font-medium text-paper-50 transition-colors hover:text-cyan"
-          >
-            View selected work
-            <span aria-hidden="true" className="text-cyan">↘</span>
-          </a>
-          <a
-            href="#contact"
-            className="font-sans text-sm text-paper-200/65 underline decoration-paper-50/25 underline-offset-4 transition-colors hover:text-paper-50 hover:decoration-cyan"
-          >
-            Contact
-          </a>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 font-sans text-sm font-medium text-paper-50 transition-colors hover:text-cyan"
+            >
+              View selected work
+              <span aria-hidden="true" className="text-cyan">↘</span>
+            </a>
+            <a
+              href="#contact"
+              className="font-sans text-sm text-paper-200/65 underline decoration-paper-50/25 underline-offset-4 transition-colors hover:text-paper-50 hover:decoration-cyan"
+            >
+              Contact
+            </a>
+          </div>
         </div>
       </div>
     </section>
