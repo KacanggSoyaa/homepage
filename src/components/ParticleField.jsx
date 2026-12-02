@@ -76,7 +76,7 @@ export default function ParticleField({ active }) {
       const sinX = Math.sin(rotateX)
       const mobile = width < 640
       const size = mobile ? 0.48 : Math.min(width / 1100, 1.1)
-      const centerX = width * (mobile ? 0.79 : 0.68) - progress * width * 0.08
+      const centerX = width * 0.5
       const centerY = height * (mobile ? 0.34 : 0.41) - progress * height * 0.06
       const opacity = (mobile ? 0.48 : 0.95) * (1 - progress * 0.38)
       const perspective = 440
