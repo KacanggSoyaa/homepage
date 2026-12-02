@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
+import ParticleField from './components/ParticleField.jsx'
 import PlayerDock from './components/PlayerDock.jsx'
 import { PlayerProvider } from './player/PlayerContext.jsx'
 import About from './pages/About.jsx'
@@ -29,6 +30,7 @@ export default function App({ sections }) {
     const saved = localStorage.getItem('theme')
     return saved || 'dark'
   })
+  const starFieldRef = useRef(null)
 
   // Whenever the theme changes, add/remove the "dark" class on <html>
   // and persist the choice to localStorage so it survives page reloads.
@@ -41,6 +43,46 @@ export default function App({ sections }) {
     }
     localStorage.setItem('theme', theme)
   }, [theme])
+
+  useEffect(() => {
+    const starField = starFieldRef.current
+    if (!starField) return
+
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frameId = 0
+
+    const updateBackgroundPosition = () => {
+      if (frameId) return
+
+      frameId = window.requestAnimationFrame(() => {
+        frameId = 0
+        const scrollRange = Math.max(
+          document.documentElement.scrollHeight - window.innerHeight,
+          1,
+        )
+        const progress = motionPreference.matches
+          ? 0
+          : Math.min(Math.max(window.scrollY / scrollRange, 0), 1)
+
+        starField.style.setProperty('--star-shift-far', `${-progress * 36}px`)
+        starField.style.setProperty('--star-shift-near', `${-progress * 88}px`)
+        starField.style.setProperty('--glow-shift-x', `${progress * 120}px`)
+        starField.style.setProperty('--glow-shift-y', `${-progress * 160}px`)
+      })
+    }
+
+    window.addEventListener('scroll', updateBackgroundPosition, { passive: true })
+    window.addEventListener('resize', updateBackgroundPosition)
+    motionPreference.addEventListener('change', updateBackgroundPosition)
+    updateBackgroundPosition()
+
+    return () => {
+      window.removeEventListener('scroll', updateBackgroundPosition)
+      window.removeEventListener('resize', updateBackgroundPosition)
+      motionPreference.removeEventListener('change', updateBackgroundPosition)
+      if (frameId) window.cancelAnimationFrame(frameId)
+    }
+  }, [])
 
   // On navigation: if the URL contains a hash (e.g. /#projects), smooth-scroll
   // to that element once the page has rendered. Without a hash, scroll back to
@@ -81,7 +123,9 @@ export default function App({ sections }) {
     <PlayerProvider>
       {/* Keep the footer at the bottom on short pages. */}
       <div className="min-h-screen flex flex-col relative overflow-x-clip">
-        <div aria-hidden="true" className="star-field">
+        <div aria-hidden="true" className="star-field" ref={starFieldRef}>
+          <span className="star-field__glow" />
+          <ParticleField active={theme === 'dark'} />
           <span className="star-field__layer star-field__layer--far" />
           <span className="star-field__layer star-field__layer--near" />
         </div>

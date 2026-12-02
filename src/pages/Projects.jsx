@@ -6,14 +6,14 @@ import ProjectCard from '../components/ProjectCard.jsx'
 export default function Projects() {
   return (
     <section id="projects" className="container-page relative z-10 py-24 sm:py-32">
-      <header className="mb-10 sm:mb-14">
+      <header className="mb-10 text-center sm:mb-14">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan mb-4">
           Selected work
         </p>
         <h2 className="font-sans text-3xl sm:text-4xl font-semibold tracking-tight">
           Projects
         </h2>
-        <p className="mt-4 max-w-xl leading-relaxed text-ink-700 dark:text-paper-200/65">
+        <p className="mx-auto mt-4 max-w-xl leading-relaxed text-ink-700 dark:text-paper-200/65">
           Work across web, mobile, and software development.
         </p>
       </header>

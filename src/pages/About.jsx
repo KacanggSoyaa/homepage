@@ -10,7 +10,7 @@ export default function About() {
   return (
     <section className="container-page py-16 sm:py-20 max-w-3xl">
       {/* Section heading with terminal-style "~/about" prompt */}
-      <ScrollReveal>
+      <ScrollReveal className="text-center">
         <p className="prompt font-mono text-sm text-blue mb-2 dark:text-blue">about</p>
         <h1 className="text-3xl font-mono font-semibold mb-8 dark:text-glow-blue">A bit about me</h1>
       </ScrollReveal>
@@ -50,7 +50,7 @@ export default function About() {
 
       {/* Skills section: iterates over skill groups from data/skills.js */}
       <ScrollReveal delay={150}>
-        <h2 className="font-mono text-xl font-semibold mt-12 mb-5">Skills</h2>
+        <h2 className="font-mono text-xl font-semibold mt-12 mb-5 text-center">Skills</h2>
       </ScrollReveal>
       <div className="space-y-6">
         {skillGroups.map((group, gi) => (
@@ -78,7 +78,7 @@ export default function About() {
 
       {/* Education section with a left border accent */}
       <ScrollReveal delay={100}>
-        <h2 className="font-mono text-xl font-semibold mt-12 mb-5">Education</h2>
+        <h2 className="font-mono text-xl font-semibold mt-12 mb-5 text-center">Education</h2>
         {/* TODO: replace with real education/experience */}
         <div className="border-l-2 border-ink-200/20 dark:border-paper-50/15 pl-5">
           <p className="font-mono text-sm font-medium hover:text-blue transition-colors">Sijil Pelajaran Malaysia (SPM)</p>

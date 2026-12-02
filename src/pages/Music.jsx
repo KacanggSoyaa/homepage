@@ -171,12 +171,12 @@ export default function Music() {
   return (
     <section className="container-page py-16 sm:py-20">
       {/* Section heading with terminal-style "~/music" prompt */}
-      <ScrollReveal>
+      <ScrollReveal className="text-center">
         <p className="prompt font-mono text-sm text-blue mb-2">music</p>
         <h1 className="text-3xl font-mono font-semibold mb-3 dark:text-glow-blue">
           What I'm listening to
         </h1>
-        <p className="text-ink-700 dark:text-paper-200/80 max-w-xl">
+        <p className="mx-auto text-ink-700 dark:text-paper-200/80 max-w-xl">
           Playlists I keep coming back to, hosted on this site rather than
           streamed from somewhere else. Shuffle one, loop it, scrub around — it
           is meant to be played.

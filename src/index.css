@@ -126,6 +126,12 @@
   }
 }
 
+@keyframes atmosphere-drift {
+  to {
+    transform: rotate(3deg) scale(1.06);
+  }
+}
+
 .star-field {
   position: fixed;
   inset: 0;
@@ -133,6 +139,25 @@
   overflow: hidden;
   pointer-events: none;
   contain: paint;
+}
+
+.star-field__glow {
+  position: absolute;
+  inset: -20%;
+  opacity: 0;
+  background:
+    radial-gradient(46rem 34rem at 78% 18%, rgba(65, 110, 225, 0.17), transparent 66%),
+    radial-gradient(38rem 30rem at 18% 74%, rgba(35, 155, 190, 0.1), transparent 70%);
+  translate: var(--glow-shift-x, 0px) var(--glow-shift-y, 0px);
+}
+
+.particle-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .star-field__layer {
@@ -150,8 +175,19 @@
     box-shadow 500ms;
 }
 
+.dark .star-field__glow {
+  opacity: 0.85;
+  animation: atmosphere-drift 68s ease-in-out infinite alternate;
+  will-change: transform, translate;
+}
+
+.dark .particle-field {
+  opacity: 0.9;
+}
+
 .dark .star-field__layer--far {
   opacity: 0.34;
+  translate: 0 var(--star-shift-far, 0px);
   background-image:
     radial-gradient(1px 1px at 23px 31px, rgba(220, 232, 255, 0.75) 98%, transparent),
     radial-gradient(1px 1px at 112px 86px, rgba(82, 211, 229, 0.65) 98%, transparent),
@@ -160,29 +196,33 @@
     radial-gradient(1px 1px at 217px 135px, rgba(220, 232, 255, 0.5) 98%, transparent);
   background-size: 270px 290px;
   animation: star-drift-far 110s linear infinite alternate;
-  will-change: transform;
+  will-change: transform, translate;
 }
 
 .dark .star-field__layer--near {
   opacity: 0.2;
+  translate: 0 var(--star-shift-near, 0px);
   background-image:
     radial-gradient(1.3px 1.3px at 48px 98px, rgba(220, 232, 255, 0.8) 98%, transparent),
     radial-gradient(1.3px 1.3px at 226px 181px, rgba(82, 211, 229, 0.75) 98%, transparent),
     radial-gradient(1.3px 1.3px at 307px 49px, rgba(153, 183, 255, 0.7) 98%, transparent);
   background-size: 390px 340px;
   animation: star-drift-near 78s linear infinite alternate;
-  will-change: transform;
+  will-change: transform, translate;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .dark .star-field__glow,
   .dark .star-field__layer--far,
   .dark .star-field__layer--near {
     animation: none;
+    translate: 0 0;
   }
 
   .navbar-links {
     transition: none;
   }
+
 }
 
 /* ============================================================
@@ -190,10 +230,11 @@
    with variants (e.g. dark:prompt) just like built-in utilities.
    ============================================================ */
 
-/* Centered page container with horizontal padding and a max-width.
-   Used on almost every section to keep content aligned. */
+/* Consistent responsive page gutters, matching the reference's wide layout. */
 @utility container-page {
-  @apply max-w-content mx-auto px-6 sm:px-8;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 4rem);
 }
 
 /* Adds a "~/ " prefix before section labels on the secondary pages. */
