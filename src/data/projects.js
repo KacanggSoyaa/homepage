@@ -5,15 +5,6 @@
 // TODO: replace these placeholders with your real projects.
 export const projects = [
   {
-    id: 1,
-    title: 'Number Guessing Game',
-    description:
-      'My first project that I made Using Javascript. This project is a simple number guessing game where the user has to guess a number between 1 and 100.',
-    stack: ['JavaScript', 'HTML', 'CSS'],
-    github: 'https://github.com/KacanggSoyaa/Numberguessinggame.git',
-    demo: 'https://github.com/KacanggSoyaa/Numberguessinggame/releases/tag/1.0',
-  },
-  {
     id: 2,
     title: 'Koperasi CBL Malaysia',
     description:
@@ -21,6 +12,15 @@ export const projects = [
     stack: ['React.js', 'Vite', 'Tailwind CSS'],
     github: 'https://github.com/KacanggSoyaa/NEW-LOOKS-CBL.git',
     demo: 'https://github.com/KacanggSoyaa/NEW-LOOKS-CBL/releases/tag/1.0',
+  },
+  {
+    id: 1,
+    title: 'Number Guessing Game',
+    description:
+      'My first project that I made Using Javascript. This project is a simple number guessing game where the user has to guess a number between 1 and 100.',
+    stack: ['JavaScript', 'HTML', 'CSS'],
+    github: 'https://github.com/KacanggSoyaa/Numberguessinggame.git',
+    demo: 'https://github.com/KacanggSoyaa/Numberguessinggame/releases/tag/1.0',
   },
   {
     id: 3,
