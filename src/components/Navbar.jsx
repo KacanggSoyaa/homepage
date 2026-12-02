@@ -46,14 +46,14 @@ export default function Navbar({ theme, toggleTheme }) {
       {/* Main nav bar: brand logo on the left, links in the center, theme toggle + hamburger on the right */}
       <nav className="container-page relative flex h-20 items-center justify-between">
         {/* Brand logo — links back to home */}
-        <NavLink to="/" className="group font-sans text-sm font-semibold tracking-tight text-ink-900 dark:text-paper-50">
+        <NavLink to="/" className="group font-sans text-[18px] font-semibold tracking-tight text-ink-900 dark:text-paper-50">
           Danis Nazri
         </NavLink>
 
         {/* Desktop navigation: horizontal list of section links + About page link.
             Hidden on mobile (shown from sm breakpoint up). */}
         <ul
-          className={`navbar-links hidden min-h-12 items-center gap-2 rounded-full border border-transparent bg-transparent px-2 py-1.5 font-sans text-sm shadow-none backdrop-blur-none sm:absolute sm:left-1/2 sm:top-1/2 sm:flex sm:-translate-x-1/2 sm:-translate-y-1/2 ${
+          className={`navbar-links hidden min-h-12 items-center gap-2 rounded-full border border-transparent bg-transparent px-2 py-1.5 font-sans text-[18px] shadow-none backdrop-blur-none sm:absolute sm:left-1/2 sm:top-1/2 sm:flex sm:-translate-x-1/2 sm:-translate-y-1/2 ${
             isScrolled
               ? 'border-ink-900/10 bg-paper-50/75 shadow-[0_8px_32px_rgba(0,0,0,0.12)] backdrop-blur-xl dark:border-paper-50/10 dark:bg-space-900/70 dark:shadow-[0_8px_32px_rgba(0,0,0,0.24)]'
               : ''
@@ -136,7 +136,7 @@ export default function Navbar({ theme, toggleTheme }) {
           menuOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
-        <ul className="flex flex-col px-4 pb-4 gap-1 font-sans text-sm">
+        <ul className="flex flex-col px-4 pb-4 gap-1 font-sans text-[15px]">
           {sectionLinks.map((link) => (
             <li key={link.to}>
               <Link
