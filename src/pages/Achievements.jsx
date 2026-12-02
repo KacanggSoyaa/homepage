@@ -9,10 +9,10 @@ import ScrollReveal from '../components/ScrollReveal.jsx'
 export default function Achievements() {
   return (
     <section id="achievements" className="container-page py-16 sm:py-20">
-      <ScrollReveal className="text-center">
+      <ScrollReveal>
         <p className="prompt font-mono text-sm text-blue mb-2 dark:text-blue">achievements</p>
         <h1 className="text-3xl font-mono font-semibold mb-3 dark:text-glow-blue">Achievements</h1>
-        <p className="mx-auto text-ink-700 dark:text-paper-200/80 max-w-xl mb-10">
+        <p className="text-ink-700 dark:text-paper-200/80 max-w-xl mb-10">
           Milestones and accomplishments I've reached <code className="font-mono text-xs bg-ink-900/5 dark:bg-paper-50/10 px-1.5 py-0.5 rounded">src/data/achievements.js</code>.
         </p>
       </ScrollReveal>

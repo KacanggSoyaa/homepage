@@ -52,17 +52,17 @@ export default function Contact() {
     // Section with id="contact" for anchor scrolling from the navbar
     <section id="contact" className="container-page py-16 sm:py-20 max-w-2xl">
       {/* Section heading with terminal-style "~/contact" prompt */}
-      <ScrollReveal className="text-center">
+      <ScrollReveal>
         <p className="prompt font-mono text-sm text-blue mb-2 dark:text-blue">contact</p>
         <h1 className="text-3xl font-mono font-semibold mb-3 dark:text-glow-blue">Let's talk</h1>
-        <p className="mx-auto text-ink-700 dark:text-paper-200/80 mb-10">
+        <p className="text-ink-700 dark:text-paper-200/80 mb-10">
           Reach out directly, or send a message below.
         </p>
       </ScrollReveal>
 
       {/* Social media / email quick-links row */}
       <ScrollReveal delay={100}>
-        <div className="flex flex-wrap items-center justify-center gap-5 mb-10">
+        <div className="flex flex-wrap items-center gap-5 mb-10">
           <a href="mailto:kacanggsoyaa18@gmail.com" className="flex items-center gap-2 font-mono text-sm text-ink-700 dark:text-paper-200/80 hover:text-blue transition-colors">
             <MailIcon /> email
           </a>
