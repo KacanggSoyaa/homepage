@@ -53,8 +53,8 @@ export default function Contact() {
     <section id="contact" className="container-page py-16 sm:py-20 max-w-2xl">
       {/* Section heading with terminal-style "~/contact" prompt */}
       <ScrollReveal>
-        <p className="prompt font-mono text-sm text-amber mb-2 dark:text-amber">contact</p>
-        <h1 className="text-3xl font-mono font-semibold mb-3 dark:text-glow-amber">Let's talk</h1>
+        <p className="prompt font-mono text-sm text-blue mb-2 dark:text-blue">contact</p>
+        <h1 className="text-3xl font-mono font-semibold mb-3 dark:text-glow-blue">Let's talk</h1>
         <p className="text-ink-700 dark:text-paper-200/80 mb-10">
           Reach out directly, or send a message below.
         </p>
@@ -63,16 +63,16 @@ export default function Contact() {
       {/* Social media / email quick-links row */}
       <ScrollReveal delay={100}>
         <div className="flex flex-wrap items-center gap-5 mb-10">
-          <a href="mailto:kacanggsoyaa18@gmail.com" className="flex items-center gap-2 font-mono text-sm text-ink-700 dark:text-paper-200/80 hover:text-amber transition-colors">
+          <a href="mailto:kacanggsoyaa18@gmail.com" className="flex items-center gap-2 font-mono text-sm text-ink-700 dark:text-paper-200/80 hover:text-blue transition-colors">
             <MailIcon /> email
           </a>
-          <a href="https://github.com/KacanggSoyaa" className="flex items-center gap-2 font-mono text-sm text-ink-700 dark:text-paper-200/80 hover:text-amber transition-colors">
+          <a href="https://github.com/KacanggSoyaa" className="flex items-center gap-2 font-mono text-sm text-ink-700 dark:text-paper-200/80 hover:text-blue transition-colors">
             <GithubIcon width="18" height="18" /> github
           </a>
-          <a href="https://www.linkedin.com/in/danisnazri" className="flex items-center gap-2 font-mono text-sm text-ink-700 dark:text-paper-200/80 hover:text-amber transition-colors">
+          <a href="https://www.linkedin.com/in/danisnazri" className="flex items-center gap-2 font-mono text-sm text-ink-700 dark:text-paper-200/80 hover:text-blue transition-colors">
             <LinkedinIcon width="18" height="18" /> linkedin
           </a>
-          <a href="https://www.instagram.com/dnazzry_" className="flex items-center gap-2 font-mono text-sm text-ink-700 dark:text-paper-200/80 hover:text-amber transition-colors">
+          <a href="https://www.instagram.com/dnazzry_" className="flex items-center gap-2 font-mono text-sm text-ink-700 dark:text-paper-200/80 hover:text-blue transition-colors">
             <InstagramIcon width="18" height="18" /> instagram
           </a>
         </div>
@@ -93,7 +93,7 @@ export default function Contact() {
               required
               value={form.name}
               onChange={handleChange}
-              className="mt-1.5 w-full rounded-md border border-ink-200/20 dark:border-paper-50/15 bg-transparent px-3.5 py-2.5 text-sm focus:border-amber/60 outline-none transition-colors"
+              className="mt-1.5 w-full rounded-md border border-ink-200/20 dark:border-paper-50/15 bg-transparent px-3.5 py-2.5 text-sm focus:border-blue/60 outline-none transition-colors"
             />
           </div>
 
@@ -109,7 +109,7 @@ export default function Contact() {
               required
               value={form.email}
               onChange={handleChange}
-              className="mt-1.5 w-full rounded-md border border-ink-200/20 dark:border-paper-50/15 bg-transparent px-3.5 py-2.5 text-sm focus:border-amber/60 outline-none transition-colors"
+              className="mt-1.5 w-full rounded-md border border-ink-200/20 dark:border-paper-50/15 bg-transparent px-3.5 py-2.5 text-sm focus:border-blue/60 outline-none transition-colors"
             />
           </div>
 
@@ -125,7 +125,7 @@ export default function Contact() {
               required
               value={form.message}
               onChange={handleChange}
-              className="mt-1.5 w-full rounded-md border border-ink-200/20 dark:border-paper-50/15 bg-transparent px-3.5 py-2.5 text-sm focus:border-amber/60 outline-none transition-colors resize-none"
+              className="mt-1.5 w-full rounded-md border border-ink-200/20 dark:border-paper-50/15 bg-transparent px-3.5 py-2.5 text-sm focus:border-blue/60 outline-none transition-colors resize-none"
             />
           </div>
 
@@ -133,14 +133,14 @@ export default function Contact() {
           <button
             type="submit"
             disabled={sending}
-            className="px-5 py-2.5 rounded-md bg-amber text-ink-950 font-mono text-sm font-medium hover:bg-amber-light hover:shadow-lg hover:shadow-amber/25 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-5 py-2.5 rounded-md bg-blue text-ink-950 font-mono text-sm font-medium hover:bg-blue-light hover:shadow-lg hover:shadow-blue/25 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {sending ? 'Sending...' : 'Send message'}
           </button>
 
           {/* Confirmation message shown after form submission */}
           {sent && (
-            <p className="font-mono text-sm text-teal">
+            <p className="font-mono text-sm text-cyan">
               Message sent! I will get back to you soon.
             </p>
           )}

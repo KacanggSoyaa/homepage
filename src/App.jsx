@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
-import SpaceBackground from './components/SpaceBackground.jsx'
 import PlayerDock from './components/PlayerDock.jsx'
 import { PlayerProvider } from './player/PlayerContext.jsx'
 import About from './pages/About.jsx'
@@ -80,19 +79,12 @@ export default function App({ sections }) {
     // PlayerProvider owns the single audio element for the whole app. It wraps
     // everything so a track survives navigation between routes.
     <PlayerProvider>
-      {/* Outer wrapper: min-h-screen + flex column keeps the footer pinned to
-          the bottom even on short pages, with main filling the middle.
-          `relative` makes the absolutely-anchored space background scope cleanly. */}
+      {/* Keep the footer at the bottom on short pages. */}
       <div className="min-h-screen flex flex-col relative overflow-x-clip">
-        {/* Global space-themed background (stars, moon, sun, solar system).
-            Rendered behind everything and follows the current theme. */}
-        <SpaceBackground theme={theme} />
-
         {/* Sticky navigation bar shown at the top of every page */}
         <Navbar theme={theme} toggleTheme={toggleTheme} />
 
-        {/* Main content area — flex-1 makes it expand to push the footer down.
-            relative + z-10 keeps content above the fixed background. */}
+        {/* Main content area expands to push the footer down on short pages. */}
         <main className="flex-1 relative z-10">
           <Routes>
             {/* Home route: renders all sections from the `sections` array

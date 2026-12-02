@@ -109,11 +109,11 @@ export default function PlayerSheet({ onClose, openerRef }) {
       >
         {/* Header: where the track came from, and the way back down. */}
         <div className="flex items-center gap-3 px-4 pt-4 pb-2">
-          <QueueIcon width="15" height="15" className="text-amber shrink-0" />
+          <QueueIcon width="15" height="15" className="text-blue shrink-0" />
           <span className="font-mono text-xs text-ink-600 dark:text-paper-200/60 truncate">
             {playlist.title.toLowerCase()}.m3u
           </span>
-          <span className="ml-auto font-mono text-[11px] text-teal shrink-0">
+          <span className="ml-auto font-mono text-[11px] text-cyan shrink-0">
             {playlist.license}
           </span>
 
@@ -124,7 +124,7 @@ export default function PlayerSheet({ onClose, openerRef }) {
             aria-label="Close now playing"
             title="Close now playing"
             className="w-9 h-9 -mr-1 flex items-center justify-center rounded-full text-ink-600
-                       dark:text-paper-200/60 hover:text-amber hover:bg-ink-900/5
+                       dark:text-paper-200/60 hover:text-blue hover:bg-ink-900/5
                        dark:hover:bg-paper-50/5 transition-colors shrink-0"
           >
             <ChevronDownIcon width="20" height="20" />
@@ -151,7 +151,7 @@ export default function PlayerSheet({ onClose, openerRef }) {
           <div className="mt-7">
             <h2 className="font-mono text-2xl sm:text-3xl font-semibold truncate">{track.title}</h2>
             <p className="font-mono text-sm text-ink-600 dark:text-paper-200/60 truncate mt-1">
-              {error ? <span className="text-amber">{error}</span> : `${track.artist} · ${playlist.title}`}
+              {error ? <span className="text-blue">{error}</span> : `${track.artist} · ${playlist.title}`}
             </p>
           </div>
 
@@ -187,7 +187,7 @@ export default function PlayerSheet({ onClose, openerRef }) {
             className="mt-7 flex items-center justify-center gap-2 w-full py-2.5 rounded-lg
                        border border-ink-200/20 dark:border-paper-50/15
                        font-mono text-xs text-ink-700 dark:text-paper-200/80
-                       hover:text-amber hover:border-amber/40 hover:bg-ink-900/5
+                       hover:text-blue hover:border-blue/40 hover:bg-ink-900/5
                        dark:hover:bg-paper-50/5 transition-colors"
           >
             <QueueIcon width="14" height="14" />

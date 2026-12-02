@@ -172,8 +172,8 @@ export default function Music() {
     <section className="container-page py-16 sm:py-20">
       {/* Section heading with terminal-style "~/music" prompt */}
       <ScrollReveal>
-        <p className="prompt font-mono text-sm text-amber mb-2">music</p>
-        <h1 className="text-3xl font-mono font-semibold mb-3 dark:text-glow-amber">
+        <p className="prompt font-mono text-sm text-blue mb-2">music</p>
+        <h1 className="text-3xl font-mono font-semibold mb-3 dark:text-glow-blue">
           What I'm listening to
         </h1>
         <p className="text-ink-700 dark:text-paper-200/80 max-w-xl">
@@ -197,8 +197,8 @@ export default function Music() {
               later appears here automatically, with the full set of controls.
             </p>
             <p className="mt-4 font-mono text-xs text-ink-600 dark:text-paper-200/50">
-              to add a playlist: make a folder in <span className="text-amber">public/audio</span>,
-              drop audio in, and run <span className="text-amber">node scripts/import-audio.mjs</span>
+              to add a playlist: make a folder in <span className="text-blue">public/audio</span>,
+              drop audio in, and run <span className="text-blue">node scripts/import-audio.mjs</span>
             </p>
           </div>
         </ScrollReveal>
@@ -212,7 +212,7 @@ export default function Music() {
             <h2 className="font-mono text-lg font-semibold">{shown.title} is empty</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-700 dark:text-paper-200/80 max-w-xl">
               This playlist has no audio in it yet. Add a file to{' '}
-              <span className="font-mono text-xs text-amber">
+              <span className="font-mono text-xs text-blue">
                 public/audio/{shown.id}
               </span>{' '}
               and re-run the importer.
@@ -228,12 +228,12 @@ export default function Music() {
         <div className="mt-10 glass rounded-lg border border-ink-200/15 dark:border-paper-50/10 overflow-hidden">
           <div className="flex items-center gap-1.5 px-4 py-3 bg-ink-900/5 dark:bg-paper-50/5 border-b border-ink-200/10 dark:border-paper-50/10">
             <span className="w-2.5 h-2.5 rounded-full bg-red-400/70" />
-            <span className="w-2.5 h-2.5 rounded-full bg-amber/70" />
-            <span className="w-2.5 h-2.5 rounded-full bg-teal/70" />
+            <span className="w-2.5 h-2.5 rounded-full bg-blue/70" />
+            <span className="w-2.5 h-2.5 rounded-full bg-cyan/70" />
             <span className="ml-3 font-mono text-xs text-ink-600 dark:text-paper-200/60 truncate">
               {playlist.title.toLowerCase()}.m3u
             </span>
-            <span className="ml-auto font-mono text-[11px] text-teal shrink-0">
+            <span className="ml-auto font-mono text-[11px] text-cyan shrink-0">
               {playlist.license}
             </span>
           </div>
@@ -247,14 +247,14 @@ export default function Music() {
     className="w-20 h-20 sm:w-24 sm:h-24"
   />
               <div className="min-w-0 flex-1">
-                <p className="font-mono text-[11px] uppercase tracking-widest text-amber">
+                <p className="font-mono text-[11px] uppercase tracking-widest text-blue">
                   now playing
                 </p>
                 <h2 className="font-mono text-lg sm:text-xl font-semibold truncate mt-0.5">
                   {track.title}
                 </h2>
                 <p className="font-mono text-xs text-ink-600 dark:text-paper-200/60 truncate">
-                  {error ? <span className="text-amber">{error}</span> : track.artist}
+                  {error ? <span className="text-blue">{error}</span> : track.artist}
                 </p>
               </div>
             </div>
@@ -286,7 +286,7 @@ export default function Music() {
       </ScrollReveal>
 
       {/* Tracklist. Rows are buttons now: selecting one loads and plays it
-          immediately, and the loaded row gets the amber treatment plus a
+          immediately, and the loaded row gets the blue treatment plus a
           running equaliser. */}
       <ScrollReveal delay={120}>
         <div className="mt-14 mb-6 flex flex-wrap items-end justify-between gap-3">
@@ -305,7 +305,7 @@ export default function Music() {
               href={playlist.source}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-amber text-ink-950 font-mono text-xs font-medium hover:bg-amber-light hover:shadow-lg hover:shadow-amber/25 transition-all"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-blue text-ink-950 font-mono text-xs font-medium hover:bg-blue-light hover:shadow-lg hover:shadow-blue/25 transition-all"
             >
               source
               <ExternalLinkIcon width="13" height="13" />
@@ -331,7 +331,7 @@ export default function Music() {
             scroll stays where it earns its keep, on the two-column grid. */}
         <div className="glass rounded-lg border border-ink-200/15 dark:border-paper-50/10 overflow-hidden">
           <div className="flex items-center gap-2 px-4 py-3 bg-ink-900/5 dark:bg-paper-50/5 border-b border-ink-200/10 dark:border-paper-50/10">
-            <QueueIcon width="15" height="15" className="text-amber shrink-0" />
+            <QueueIcon width="15" height="15" className="text-blue shrink-0" />
             <span className="font-mono text-xs text-ink-600 dark:text-paper-200/60 truncate">
               {shown.title.toLowerCase()}.m3u
             </span>
@@ -397,15 +397,15 @@ export default function Music() {
                       aria-label={`${isCurrent && isPlaying ? 'Pause' : 'Play'} ${entry.title}`}
                       className={`group w-full text-left flex items-center gap-3 px-3 py-2 rounded-md border transition-colors ${
                         isCurrent
-                          ? 'border-amber/40 bg-amber/5'
-                          : 'border-transparent hover:border-amber/30 hover:bg-ink-900/5 dark:hover:bg-paper-50/5'
+                          ? 'border-blue/40 bg-blue/5'
+                          : 'border-transparent hover:border-blue/30 hover:bg-ink-900/5 dark:hover:bg-paper-50/5'
                       }`}
                     >
                       {/* Position number, swapped for the equaliser on the row
                           that is currently loaded. */}
                       <span className="w-6 flex justify-end shrink-0">
                         {isCurrent ? (
-                          <NowPlayingBars paused={!isPlaying} className="text-amber" />
+                          <NowPlayingBars paused={!isPlaying} className="text-blue" />
                         ) : (
                           <span className="font-mono text-xs text-ink-600 dark:text-paper-200/40 tabular-nums">
                             {entry.id}
@@ -428,8 +428,8 @@ export default function Music() {
                         <span
                           className={`font-mono text-sm line-clamp-2 sm:line-clamp-1 transition-colors ${
                             isCurrent
-                              ? 'text-amber'
-                              : 'text-ink-900 dark:text-paper-50 group-hover:text-amber'
+                              ? 'text-blue'
+                              : 'text-ink-900 dark:text-paper-50 group-hover:text-blue'
                           }`}
                         >
                           {entry.title}
@@ -455,7 +455,7 @@ export default function Music() {
             {rows.length === 0 && (
               <p className="px-3 py-8 text-center font-mono text-xs text-ink-600 dark:text-paper-200/60">
                 no track in {shown.title} matches{' '}
-                <span className="text-amber">'{query.trim()}'</span>
+                <span className="text-blue">'{query.trim()}'</span>
               </p>
             )}
           </div>
@@ -467,8 +467,8 @@ export default function Music() {
           is set in src/data/playlist.js, so audio the site owner owns never gets
           described with a public-domain grant that does not apply to it. */}
       <ScrollReveal delay={160}>
-        <div className="mt-14 border-l-2 border-amber/40 pl-4">
-          <h2 className="font-mono text-sm font-semibold text-amber">source &amp; licence</h2>
+        <div className="mt-14 border-l-2 border-blue/40 pl-4">
+          <h2 className="font-mono text-sm font-semibold text-blue">source &amp; licence</h2>
           {shown.license ? (
             <p className="mt-2 text-sm leading-relaxed text-ink-700 dark:text-paper-200/80 max-w-2xl">
               Every track in <strong>{shown.title}</strong> is by {shown.artist},
@@ -478,7 +478,7 @@ export default function Music() {
                   href={shown.licenseUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="text-amber hover:text-amber-light underline underline-offset-2"
+                  className="text-blue hover:text-blue-light underline underline-offset-2"
                 >
                   {shown.license}
                 </a>

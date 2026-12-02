@@ -124,7 +124,7 @@ export function VolumeControl({ className = '' }) {
         aria-label={silent ? 'Unmute' : 'Mute'}
         aria-pressed={muted}
         title={silent ? 'Unmute' : 'Mute'}
-        className="w-7 h-7 flex items-center justify-center rounded-md text-ink-600 dark:text-paper-200/60 hover:text-amber transition-colors shrink-0"
+        className="w-7 h-7 flex items-center justify-center rounded-md text-ink-600 dark:text-paper-200/60 hover:text-blue transition-colors shrink-0"
       >
         {silent ? <VolumeMuteIcon width={16} height={16} /> : <VolumeIcon width={16} height={16} />}
       </button>
@@ -157,8 +157,8 @@ export function Transport({ size = 'sm', className = '' }) {
   const s = SIZES[size] || SIZES.sm
 
   const base = 'flex items-center justify-center rounded-full transition-all duration-150 shrink-0'
-  const idle = 'text-ink-600 dark:text-paper-200/60 hover:text-amber hover:bg-ink-900/5 dark:hover:bg-paper-50/5'
-  const active = 'text-amber bg-amber/10 hover:text-amber-light hover:bg-amber/15'
+  const idle = 'text-ink-600 dark:text-paper-200/60 hover:text-blue hover:bg-ink-900/5 dark:hover:bg-paper-50/5'
+  const active = 'text-blue bg-blue/10 hover:text-blue-light hover:bg-blue/15'
 
   return (
     <div className={`flex items-center ${s.gap} ${className}`}>
@@ -183,13 +183,13 @@ export function Transport({ size = 'sm', className = '' }) {
         <PrevIcon width={s.icon} height={s.icon} />
       </button>
 
-      {/* Primary control: filled amber, and pulses while a track is buffering. */}
+      {/* Primary control: filled blue, and pulses while a track is buffering. */}
       <button
         type="button"
         onClick={toggle}
         aria-label={isPlaying ? 'Pause' : 'Play'}
         title={isPlaying ? 'Pause' : 'Play'}
-        className={`${base} ${s.play} bg-amber text-ink-950 hover:bg-amber-light hover:shadow-lg hover:shadow-amber/30 ${loading && !isPlaying ? 'animate-pulse' : ''}`}
+        className={`${base} ${s.play} bg-blue text-ink-950 hover:bg-blue-light hover:shadow-lg hover:shadow-blue/30 ${loading && !isPlaying ? 'animate-pulse' : ''}`}
       >
         {isPlaying ? (
           <PauseIcon width={s.playIcon} height={s.playIcon} />

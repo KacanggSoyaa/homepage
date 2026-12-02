@@ -13,19 +13,18 @@ import { SunIcon, MoonIcon } from './Icons.jsx'
 // down the whole React tree and stops any playing music; a Link navigates
 // client-side and App.jsx's location effect does the smooth-scroll instead.
 const sectionLinks = [
-  { to: '/#home', label: 'home' },
-  { to: '/#projects', label: 'projects' },
+  { to: '/#projects', label: 'Projects' },
   // Will update later { to: '/#certificates', label: 'certificates' },
   // Will update later { to: '/#achievements', label: 'achievements' },
-  { to: '/#contact', label: 'contact' },
+  { to: '/#contact', label: 'Contact' },
 ]
 
 // Standalone pages that have their own route, rendered after the section links.
 // These use React Router NavLink so they get real client-side navigation and an
 // active state while you are on the page.
 const pageLinks = [
-  { to: '/music', label: 'music' },
-  { to: '/about', label: 'about' },
+  { to: '/music', label: 'Music' },
+  { to: '/about', label: 'About' },
 ]
 
 export default function Navbar({ theme, toggleTheme }) {
@@ -40,22 +39,20 @@ export default function Navbar({ theme, toggleTheme }) {
       {/* Main nav bar: brand logo on the left, links in the center, theme toggle + hamburger on the right */}
       <nav className="container-page flex items-center justify-between h-16">
         {/* Brand logo — links back to home */}
-        <NavLink to="/" className="group font-mono text-sm font-semibold tracking-tight">
-          <span className="text-amber dark:text-glow-amber transition-all">&lt;</span>
-          danis
-          <span className="text-amber dark:text-glow-amber transition-all">/&gt;</span>
+        <NavLink to="/" className="group font-sans text-sm font-semibold tracking-tight text-ink-900 dark:text-paper-50">
+          Danis Nazri
         </NavLink>
 
         {/* Desktop navigation: horizontal list of section links + About page link.
             Hidden on mobile (shown from sm breakpoint up). */}
-        <ul className="hidden sm:flex items-center gap-1 font-mono text-sm">
+        <ul className="hidden sm:flex items-center gap-2 font-sans text-sm">
           {/* Section links — client-side links that scroll to sections on the
               main page. Each gets a subtle pill highlight on hover. */}
           {sectionLinks.map((link) => (
             <li key={link.to}>
               <Link
                 to={link.to}
-                className="prompt px-3.5 py-2 rounded-md transition-all text-ink-600 dark:text-paper-200/70 hover:text-ink-900 dark:hover:text-paper-50 hover:bg-ink-900/5 dark:hover:bg-paper-50/5"
+                className="px-3 py-2 rounded-md transition-colors text-ink-600 dark:text-paper-200/70 hover:text-ink-900 dark:hover:text-paper-50"
               >
                 {link.label}
               </Link>
@@ -67,9 +64,9 @@ export default function Navbar({ theme, toggleTheme }) {
               <NavLink
                 to={link.to}
                 className={({ isActive }) =>
-                  `prompt px-3.5 py-2 rounded-md transition-all ${
+                  `px-3 py-2 rounded-md transition-colors ${
                     isActive
-                      ? 'text-amber dark:text-glow-amber bg-ink-900/5 dark:bg-paper-50/5'
+                      ? 'text-blue dark:text-glow-blue bg-ink-900/5 dark:bg-paper-50/5'
                       : 'text-ink-600 dark:text-paper-200/70 hover:text-ink-900 dark:hover:text-paper-50 hover:bg-ink-900/5 dark:hover:bg-paper-50/5'
                   }`
                 }
@@ -86,7 +83,7 @@ export default function Navbar({ theme, toggleTheme }) {
           <button
             onClick={toggleTheme}
             aria-label="Toggle color theme"
-            className="w-9 h-9 flex items-center justify-center rounded-md border border-ink-200/20 dark:border-paper-50/10 text-ink-700 dark:text-paper-200 hover:border-amber/60 hover:text-amber hover:shadow-lg hover:shadow-amber/10 transition-all"
+            className="w-9 h-9 flex items-center justify-center rounded-md border border-ink-200/20 dark:border-paper-50/10 text-ink-700 dark:text-paper-200 hover:border-blue/60 hover:text-blue transition-colors"
           >
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
@@ -97,7 +94,7 @@ export default function Navbar({ theme, toggleTheme }) {
             onClick={() => setMenuOpen((open) => !open)}
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
-            className="sm:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5 rounded-md border border-ink-200/20 dark:border-paper-50/10 text-ink-700 dark:text-paper-200 hover:border-amber/60 transition-all"
+            className="sm:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5 rounded-md border border-ink-200/20 dark:border-paper-50/10 text-ink-700 dark:text-paper-200 hover:border-blue/60 transition-colors"
           >
             <span
               className={`w-5 h-0.5 rounded-full bg-current transition-all ${
@@ -126,13 +123,13 @@ export default function Navbar({ theme, toggleTheme }) {
           menuOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
-        <ul className="flex flex-col px-4 pb-4 gap-1 font-mono text-sm">
+        <ul className="flex flex-col px-4 pb-4 gap-1 font-sans text-sm">
           {sectionLinks.map((link) => (
             <li key={link.to}>
               <Link
                 to={link.to}
                 onClick={() => setMenuOpen(false)}
-                className="block prompt px-3 py-2.5 rounded-md transition-colors text-ink-600 dark:text-paper-200/70 hover:text-ink-900 dark:hover:text-paper-50 hover:bg-ink-900/5 dark:hover:bg-paper-50/5"
+                className="block px-3 py-2.5 rounded-md transition-colors text-ink-600 dark:text-paper-200/70 hover:text-ink-900 dark:hover:text-paper-50"
               >
                 {link.label}
               </Link>
@@ -145,9 +142,9 @@ export default function Navbar({ theme, toggleTheme }) {
                 to={link.to}
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
-                  `block prompt px-3 py-2.5 rounded-md transition-colors ${
+                  `block px-3 py-2.5 rounded-md transition-colors ${
                     isActive
-                      ? 'text-amber dark:text-glow-amber bg-ink-900/5 dark:bg-paper-50/5'
+                      ? 'text-blue dark:text-glow-blue bg-ink-900/5 dark:bg-paper-50/5'
                       : 'text-ink-600 dark:text-paper-200/70 hover:text-ink-900 dark:hover:text-paper-50 hover:bg-ink-900/5 dark:hover:bg-paper-50/5'
                   }`
                 }

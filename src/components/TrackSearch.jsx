@@ -47,7 +47,7 @@ export default function TrackSearch({ value, onChange, className = '' }) {
                    bg-ink-900/5 dark:bg-paper-50/5
                    font-mono text-xs text-ink-900 dark:text-paper-50
                    placeholder:text-ink-600/70 dark:placeholder:text-paper-200/40
-                   focus:border-amber/60 transition-colors
+                   focus:border-blue/60 transition-colors
                    [&::-webkit-search-cancel-button]:appearance-none"
       />
 
@@ -64,7 +64,7 @@ export default function TrackSearch({ value, onChange, className = '' }) {
           title="Clear search"
           className="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center
                      justify-center rounded-full text-ink-600 dark:text-paper-200/60
-                     hover:text-amber transition-colors"
+                     hover:text-blue transition-colors"
         >
           <CloseIcon width="14" height="14" />
         </button>

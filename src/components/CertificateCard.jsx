@@ -5,13 +5,13 @@ import { AwardIcon, ExternalLinkIcon } from './Icons.jsx'
 
 export default function CertificateCard({ certificate }) {
   return (
-    // Card with border that highlights amber on hover.
+    // Card with border that highlights blue on hover.
     // Uses the `glass` utility (frosted translucent surface) so content stays
     // readable over the animated background in both light and dark modes.
     // Hover lifts the card + adds a soft shadow for a polished, tactile feel.
-    <article className="glass border border-ink-200/15 dark:border-paper-50/10 rounded-lg p-6 flex flex-col gap-4 hover:border-amber/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-amber/10">
+    <article className="glass border border-ink-200/15 dark:border-paper-50/10 rounded-lg p-6 flex flex-col gap-4 hover:border-blue/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-blue/10">
       {/* Amber-tinted award icon in a rounded square */}
-      <div className="w-12 h-12 rounded-md flex items-center justify-center bg-amber/10 text-amber">
+      <div className="w-12 h-12 rounded-md flex items-center justify-center bg-blue/10 text-blue">
         <AwardIcon />
       </div>
 
@@ -27,7 +27,7 @@ export default function CertificateCard({ certificate }) {
         <span className="font-mono text-xs text-ink-600 dark:text-paper-200/60">{certificate.date}</span>
         <a
           href={certificate.link}
-          className="font-mono text-xs flex items-center gap-1 text-teal hover:text-amber transition-colors"
+          className="font-mono text-xs flex items-center gap-1 text-cyan hover:text-blue transition-colors"
         >
           view credential <ExternalLinkIcon width="13" height="13" />
         </a>

@@ -5,8 +5,8 @@ import { TrophyIcon, ExternalLinkIcon } from './Icons.jsx'
 
 export default function AchievementCard({ achievement }) {
   return (
-    <article className="glass border border-ink-200/15 dark:border-paper-50/10 rounded-lg p-6 flex flex-col gap-4 hover:border-amber/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-amber/10">
-      <div className="w-12 h-12 rounded-md flex items-center justify-center bg-amber/10 text-amber">
+    <article className="glass border border-ink-200/15 dark:border-paper-50/10 rounded-lg p-6 flex flex-col gap-4 hover:border-blue/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-blue/10">
+      <div className="w-12 h-12 rounded-md flex items-center justify-center bg-blue/10 text-blue">
         <TrophyIcon />
       </div>
 
@@ -20,7 +20,7 @@ export default function AchievementCard({ achievement }) {
         {achievement.link && (
           <a
             href={achievement.link}
-            className="font-mono text-xs flex items-center gap-1 text-teal hover:text-amber transition-colors"
+            className="font-mono text-xs flex items-center gap-1 text-cyan hover:text-blue transition-colors"
           >
             view details <ExternalLinkIcon width="13" height="13" />
           </a>

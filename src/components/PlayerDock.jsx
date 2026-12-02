@@ -107,7 +107,7 @@ export default function PlayerDock() {
                   </span>
                   <span className="block font-mono text-[11px] text-ink-600 dark:text-paper-200/60 truncate">
                     {error ? (
-                      <span className="text-amber">{error}</span>
+                      <span className="text-blue">{error}</span>
                     ) : (
                       `${track.artist} · ${playlist.title}`
                     )}
@@ -135,7 +135,7 @@ export default function PlayerDock() {
               <Link
                 to={`/music/${playlist.id}`}
                 title={`Shuffle ${shuffle ? 'on' : 'off'}, ${REPEAT_WORDS[repeat]}`}
-                className="hidden md:flex items-center gap-1.5 shrink-0 font-mono text-xs text-ink-600 dark:text-paper-200/70 hover:text-amber transition-colors"
+                className="hidden md:flex items-center gap-1.5 shrink-0 font-mono text-xs text-ink-600 dark:text-paper-200/70 hover:text-blue transition-colors"
               >
                 <QueueIcon width={15} height={15} />
                 queue

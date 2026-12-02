@@ -34,8 +34,8 @@ export default function PlaylistSwitcher({ className = '', viewingId = null }) {
             aria-current={isActive ? 'page' : undefined}
             className={`group inline-flex items-center gap-2 px-3 py-1.5 rounded-full border font-mono text-xs transition-colors ${
               isActive
-                ? 'border-amber/50 bg-amber/10 text-amber'
-                : 'border-ink-200/20 dark:border-paper-50/10 text-ink-700 dark:text-paper-200/70 hover:border-amber/40 hover:text-amber'
+                ? 'border-blue/50 bg-blue/10 text-blue'
+                : 'border-ink-200/20 dark:border-paper-50/10 text-ink-700 dark:text-paper-200/70 hover:border-blue/40 hover:text-blue'
             }`}
           >
             {/* The active playlist gets the queue glyph, which is the same mark

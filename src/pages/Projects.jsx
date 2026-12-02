@@ -1,41 +1,26 @@
-// Projects.jsx — the projects section (anchored at #projects).
-// Keeps the complete selection visible so visitors can compare projects
-// without navigating a carousel.
+// Projects.jsx — a direct, text-led index of the portfolio projects.
 
 import { projects } from '../data/projects.js'
 import ProjectCard from '../components/ProjectCard.jsx'
-import ScrollReveal from '../components/ScrollReveal.jsx'
 
 export default function Projects() {
   return (
-    <section id="projects" className="container-page py-20 sm:py-28">
-      <ScrollReveal>
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-10 sm:mb-12">
-          <div>
-            <p className="prompt font-mono text-sm text-amber mb-3 dark:text-amber">selected work</p>
-            <h2 className="font-sans text-3xl sm:text-4xl font-semibold tracking-tight">
-              Ideas, made tangible.
-            </h2>
-            <p className="mt-3 text-ink-700 dark:text-paper-200/70 max-w-xl leading-relaxed">
-              A collection of things I’ve built while learning, experimenting,
-              and solving practical problems.
-            </p>
-          </div>
-          <span className="font-mono text-xs text-ink-600 dark:text-paper-200/50 shrink-0">
-            {String(projects.length).padStart(2, '0')} projects
-          </span>
-        </div>
-      </ScrollReveal>
+    <section id="projects" className="container-page relative z-10 py-24 sm:py-32">
+      <header className="mb-10 sm:mb-14">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan mb-4">
+          Selected work
+        </p>
+        <h2 className="font-sans text-3xl sm:text-4xl font-semibold tracking-tight">
+          Projects
+        </h2>
+        <p className="mt-4 max-w-xl leading-relaxed text-ink-700 dark:text-paper-200/65">
+          Work across web, mobile, and software development.
+        </p>
+      </header>
 
-      <div className="grid sm:grid-cols-2 gap-4 sm:gap-5">
-        {projects.map((project, i) => (
-          <ScrollReveal
-            key={project.id}
-            delay={(i % 2) * 100}
-            className={i === 0 ? 'sm:col-span-2' : ''}
-          >
-            <ProjectCard project={project} number={i + 1} featured={i === 0} />
-          </ScrollReveal>
+      <div className="border-t border-ink-200/20 dark:border-paper-50/15">
+        {projects.map((project, index) => (
+          <ProjectCard key={project.id} project={project} number={index + 1} />
         ))}
       </div>
     </section>

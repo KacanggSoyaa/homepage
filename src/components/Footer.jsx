@@ -19,16 +19,16 @@ export default function Footer() {
 
         {/* Social media icon links on the right */}
         <div className="flex items-center gap-4 text-ink-600 dark:text-paper-200/70">
-          <a href="https://github.com/KacanggSoyaa" aria-label="GitHub" className="hover:text-amber transition-colors">
+          <a href="https://github.com/KacanggSoyaa" aria-label="GitHub" className="hover:text-blue transition-colors">
             <GithubIcon />
           </a>
-          <a href="https://www.linkedin.com/in/danisnazri" aria-label="LinkedIn" className="hover:text-amber transition-colors">
+          <a href="https://www.linkedin.com/in/danisnazri" aria-label="LinkedIn" className="hover:text-blue transition-colors">
             <LinkedinIcon />
           </a>
-          <a href="mailto:kacanggsoyaa18@gmail.com" aria-label="Email" className="hover:text-amber transition-colors">
+          <a href="mailto:kacanggsoyaa18@gmail.com" aria-label="Email" className="hover:text-blue transition-colors">
             <MailIcon />
           </a>
-          <a href="https://www.instagram.com/dnazzry_" aria-label="Instagram" className="hover:text-amber transition-colors">
+          <a href="https://www.instagram.com/dnazzry_" aria-label="Instagram" className="hover:text-blue transition-colors">
             <InstagramIcon />
           </a>
         </div>

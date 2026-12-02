@@ -1,7 +1,7 @@
 // TrackArt.jsx — cover art for a track.
 //
 // Most tracks are CC0 and had no artwork to ship, so each one gets a small
-// procedural SVG instead: a gradient built from the site's amber/teal accents
+// procedural SVG instead: a gradient built from the site's blue/cyan accents
 // with a planet and orbit ring over it. The layout is derived from the track's
 // `art` index, so a given track always looks the same, and the whole set costs
 // nothing in the bundle and nothing in the repository.
@@ -12,16 +12,16 @@
 
 import { useId } from 'react'
 
-// Gradient pairs drawn from the index.css tokens (amber, teal) plus deeper
+// Gradient pairs drawn from the index.css tokens (blue, cyan) plus deeper
 // space tones that sit between them.
 const PALETTES = [
-  { from: '#E8A33D', to: '#6E4110' },
-  { from: '#5EC8C0', to: '#10403E' },
-  { from: '#F0B85F', to: '#4C2A57' },
-  { from: '#7FD6CF', to: '#182650' },
-  { from: '#C4832A', to: '#241A38' },
-  { from: '#5EC8C0', to: '#0D262B' },
-  { from: '#E8A33D', to: '#0F3050' },
+  { from: '#4F7EFF', to: '#142A5B' },
+  { from: '#52D3E5', to: '#10403E' },
+  { from: '#83A5FF', to: '#3D2F68' },
+  { from: '#83E3EE', to: '#182650' },
+  { from: '#315EDB', to: '#1B2449' },
+  { from: '#52D3E5', to: '#0D262B' },
+  { from: '#4F7EFF', to: '#0F3050' },
   { from: '#A78BFA', to: '#1B1844' },
 ]
 
