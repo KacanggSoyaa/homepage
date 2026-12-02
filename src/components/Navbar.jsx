@@ -44,7 +44,7 @@ export default function Navbar({ theme, toggleTheme }) {
     // Borderless navigation; only the centered links gain a glass surface on scroll.
     <header className="sticky top-0 z-50 bg-transparent">
       {/* Main nav bar: brand logo on the left, links in the center, theme toggle + hamburger on the right */}
-      <nav className="container-page relative flex h-16 items-center justify-between">
+      <nav className="container-page relative flex h-20 items-center justify-between">
         {/* Brand logo — links back to home */}
         <NavLink to="/" className="group font-sans text-sm font-semibold tracking-tight text-ink-900 dark:text-paper-50">
           Danis Nazri

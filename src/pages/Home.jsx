@@ -6,7 +6,7 @@ export default function Home() {
       id="home"
       className="container-page relative z-10 flex min-h-[min(52rem,calc(100svh-4rem))] items-center py-24 sm:py-28"
     >
-      <div className="max-w-6xl translate-y-[calc(16vh_-_34px)]">
+      <div className="max-w-6xl translate-y-[calc(16vh_-_46px)]">
         <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-cyan mb-7">
           Danis Nazri <span className="mx-2 text-paper-50/30">/</span> Kuala Lumpur, Malaysia
         </p>
