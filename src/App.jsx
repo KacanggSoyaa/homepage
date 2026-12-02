@@ -17,6 +17,27 @@ import Music from './pages/Music.jsx'
 // a path names what is shown on a page, not the page itself.
 const pageOf = (pathname) => pathname.split('/')[1] || ''
 
+const createBackgroundStars = () => {
+  let seed = 731
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0
+    return seed / 0x100000000
+  }
+
+  return Array.from({ length: 50 }, (_, index) => ({
+    id: index,
+    left: `${(random() * 100).toFixed(2)}%`,
+    size: `${(1 + random() * 2.5).toFixed(2)}px`,
+    duration: `${(12 + random() * 18).toFixed(2)}s`,
+    delay: `-${(random() * 30).toFixed(2)}s`,
+    drift: `${((random() - 0.5) * 36).toFixed(2)}px`,
+    opacity: (0.25 + random() * 0.45).toFixed(2),
+    color: random() > 0.72 ? '82, 211, 229' : '220, 232, 255',
+  }))
+}
+
+const backgroundStars = createBackgroundStars()
+
 // App is the root component. It receives the `sections` array from main.jsx
 // and renders them on the "/" route. About stays on its own "/about" route.
 export default function App({ sections }) {
@@ -125,6 +146,22 @@ export default function App({ sections }) {
       <div className="min-h-screen flex flex-col relative overflow-x-clip">
         <div aria-hidden="true" className="star-field" ref={starFieldRef}>
           <span className="star-field__glow" />
+          {backgroundStars.map((star) => (
+            <span
+              key={star.id}
+              className="star-field__star"
+              style={{
+                left: star.left,
+                width: star.size,
+                height: star.size,
+                animationDuration: star.duration,
+                animationDelay: star.delay,
+                '--star-drift-x': star.drift,
+                '--star-opacity': star.opacity,
+                '--star-color': star.color,
+              }}
+            />
+          ))}
           <ParticleField active={theme === 'dark'} />
           <span className="star-field__layer star-field__layer--far" />
           <span className="star-field__layer star-field__layer--near" />

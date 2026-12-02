@@ -127,6 +127,21 @@
   }
 }
 
+@keyframes star-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 110vh, 0) scale(0);
+  }
+  10%,
+  90% {
+    opacity: var(--star-opacity);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--star-drift-x), -110vh, 0) scale(1);
+  }
+}
+
 @keyframes atmosphere-drift {
   to {
     transform: rotate(3deg) scale(1.06);
@@ -161,6 +176,16 @@
   pointer-events: none;
 }
 
+.star-field__star {
+  position: absolute;
+  top: 0;
+  border-radius: 50%;
+  background-color: rgb(var(--star-color));
+  box-shadow: 0 0 8px rgba(var(--star-color), 0.45);
+  opacity: 0;
+  pointer-events: none;
+}
+
 .star-field__layer {
   position: absolute;
   inset: -20%;
@@ -184,6 +209,13 @@
 
 .dark .particle-field {
   opacity: 0.9;
+}
+
+.dark .star-field__star {
+  animation-name: star-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
 }
 
 .dark .star-field__layer--far {
@@ -214,6 +246,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .dark .star-field__glow,
+  .dark .star-field__star,
   .dark .star-field__layer--far,
   .dark .star-field__layer--near {
     animation: none;
