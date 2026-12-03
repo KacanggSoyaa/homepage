@@ -52,7 +52,7 @@ export default function Navbar({ theme, toggleTheme }) {
                 to={link.to}
                 end={link.to === '/'}
                 className={({ isActive }) =>
-                  `px-6 py-2 rounded-md transition-colors ${
+                  `px-6 py-2 rounded-full transition-colors ${
                     isActive
                       ? 'text-blue dark:text-glow-blue bg-ink-900/5 dark:bg-paper-50/5'
                       : 'text-ink-600 dark:text-paper-200/70 hover:text-ink-900 dark:hover:text-paper-50 hover:bg-ink-900/5 dark:hover:bg-paper-50/5'
@@ -129,7 +129,7 @@ export default function Navbar({ theme, toggleTheme }) {
                 end={link.to === '/'}
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
-                  `block px-3 py-2.5 rounded-md transition-colors ${
+                  `block px-3 py-2.5 rounded-full transition-colors ${
                     isActive
                       ? 'text-blue dark:text-glow-blue bg-ink-900/5 dark:bg-paper-50/5'
                       : 'text-ink-600 dark:text-paper-200/70 hover:text-ink-900 dark:hover:text-paper-50 hover:bg-ink-900/5 dark:hover:bg-paper-50/5'
