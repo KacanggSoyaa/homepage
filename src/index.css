@@ -760,7 +760,7 @@
     box-shadow:
       inset 0 0 3rem rgba(82, 211, 229, 0.08),
       0 0 5rem rgba(79, 126, 255, 0.12);
-    transform: translate3d(-8%, -2%, -5rem) rotateX(62deg) rotateZ(-24deg);
+    transform: translate3d(-8%, -2%, -16rem) rotateX(62deg) rotateZ(-24deg);
     transform-style: preserve-3d;
     animation: featured-orb-drift 14s ease-in-out infinite;
   }
@@ -995,10 +995,10 @@
   @keyframes featured-orb-drift {
     0%,
     100% {
-      transform: translate3d(-8%, -2%, -5rem) rotateX(62deg) rotateZ(-24deg);
+      transform: translate3d(-8%, -2%, -16rem) rotateX(62deg) rotateZ(-24deg);
     }
     50% {
-      transform: translate3d(-5%, 2%, -4rem) rotateX(58deg) rotateZ(-8deg);
+      transform: translate3d(-5%, 2%, -15rem) rotateX(58deg) rotateZ(-8deg);
     }
   }
 
