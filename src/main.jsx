@@ -15,6 +15,7 @@ import './index.css' // Global styles + Tailwind (v4 CSS-first config)
 // the `sections` array below.
 import Home from './features/home/Home.jsx'
 import FeaturedWork from './features/portfolio/FeaturedWork.jsx'
+import FeaturedWebsite from './features/portfolio/FeaturedWebsite.jsx'
 import Certificates from './features/credentials/Certificates.jsx'
 import Achievements from './features/credentials/Achievements.jsx'
 import Contact from './features/contact/Contact.jsx'
@@ -26,6 +27,7 @@ import Contact from './features/contact/Contact.jsx'
 const sections = [
   { id: 'home', Component: Home },
   { id: 'featured-work', Component: FeaturedWork },
+  { id: 'featured-website', Component: FeaturedWebsite },
   // Will update Later { id: 'certificates', Component: Certificates },
   // Will update Later { id: 'achievements', Component: Achievements },
   { id: 'contact', Component: Contact },
