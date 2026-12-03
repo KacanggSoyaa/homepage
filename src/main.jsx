@@ -14,6 +14,7 @@ import './index.css' // Global styles + Tailwind (v4 CSS-first config)
 // To add a new section to the main page, import it here and add an entry to
 // the `sections` array below.
 import Home from './pages/Home.jsx'
+import FeaturedWork from './pages/FeaturedWork.jsx'
 import Certificates from './pages/Certificates.jsx'
 import Achievements from './pages/Achievements.jsx'
 import Contact from './pages/Contact.jsx'
@@ -24,6 +25,7 @@ import Contact from './pages/Contact.jsx'
 // reached through navigation rather than by scrolling.
 const sections = [
   { id: 'home', Component: Home },
+  { id: 'featured-work', Component: FeaturedWork },
   // Will update Later { id: 'certificates', Component: Certificates },
   // Will update Later { id: 'achievements', Component: Achievements },
   { id: 'contact', Component: Contact },
