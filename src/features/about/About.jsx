@@ -8,7 +8,8 @@ import photo from '../../components/img/profilePicture.jpg'
 
 export default function About() {
   return (
-    <section className="container-page py-16 sm:py-20 max-w-3xl">
+    <section className="container-page py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl">
       {/* Section heading with terminal-style "~/about" prompt */}
       <ScrollReveal>
         <p className="prompt font-mono text-sm text-blue mb-2 dark:text-blue">about</p>
@@ -114,6 +115,7 @@ export default function About() {
           </p>
         </div>
       </ScrollReveal>
+      </div>
     </section>
   )
 }
