@@ -1,5 +1,5 @@
 // Navbar.jsx — sticky top navigation bar.
-// Shows the brand logo, primary page links, and a theme toggle.
+// Shows the brand logo, primary page links, a separate contact CTA, and theme toggle.
 // Fully responsive: a horizontal desktop menu (≥640px) and, on smaller
 // screens, a hamburger icon that opens a collapsible dropdown menu.
 
@@ -12,8 +12,6 @@ const pageLinks = [
   { to: '/about', label: 'About' },
   { to: '/projects', label: 'Project' },
 ]
-const sectionLinks = [{ to: '/#contact', label: 'Contact' }]
-
 export default function Navbar({ theme, toggleTheme }) {
   // Tracks whether the mobile dropdown menu is open.
   const [menuOpen, setMenuOpen] = useState(false)
@@ -30,14 +28,14 @@ export default function Navbar({ theme, toggleTheme }) {
   return (
     // Borderless navigation; only the centered links gain a glass surface on scroll.
     <header className="sticky top-0 z-50 bg-transparent">
-      {/* Main nav bar: brand logo on the left, links in the center, theme toggle + hamburger on the right */}
+      {/* Brand, centered page links, and separate Contact/theme/menu controls. */}
       <nav className="container-page relative flex h-20 items-center justify-between">
         {/* Brand logo — links back to home */}
         <NavLink to="/" className="group font-sans text-[18px] font-semibold tracking-tight text-ink-900 dark:text-paper-50">
           Danis Nazri
         </NavLink>
 
-        {/* Desktop navigation: Home, About, Project, then Contact.
+        {/* Center navigation: Home, About, and Project.
             Hidden on mobile (shown from sm breakpoint up). */}
         <ul
           className={`navbar-links hidden min-h-12 items-center gap-2 rounded-full border border-transparent bg-transparent px-2 py-1.5 font-sans text-[18px] shadow-none backdrop-blur-none sm:absolute sm:left-1/2 sm:top-1/2 sm:flex sm:-translate-x-1/2 sm:-translate-y-1/2 ${
@@ -64,21 +62,19 @@ export default function Navbar({ theme, toggleTheme }) {
               </NavLink>
             </li>
           ))}
-          {/* Contact scrolls to the landing-page section from any route. */}
-          {sectionLinks.map((link) => (
-            <li key={link.to}>
-              <Link
-                to={link.to}
-                className="px-6 py-2 rounded-md transition-colors text-ink-600 dark:text-paper-200/70 hover:text-ink-900 dark:hover:text-paper-50"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
         </ul>
 
-        {/* Right-side controls: theme toggle (always visible) + hamburger (mobile only) */}
+        {/* Contact stays separate from the page links, like the reference. */}
         <div className="flex items-center gap-3">
+          <Link
+            to="/#contact"
+            onClick={() => setMenuOpen(false)}
+            className="inline-flex items-center gap-1 font-sans text-sm font-medium text-ink-800 underline decoration-ink-900/35 underline-offset-4 transition-colors hover:text-blue hover:decoration-cyan dark:text-paper-50 dark:decoration-paper-50/40 dark:hover:text-cyan"
+          >
+            Contact
+            <span aria-hidden="true" className="text-base leading-none">↗</span>
+          </Link>
+
           {/* Theme toggle button: shows sun icon in dark mode, moon icon in light mode */}
           <button
             onClick={toggleTheme}
@@ -115,7 +111,7 @@ export default function Navbar({ theme, toggleTheme }) {
         </div>
       </nav>
 
-      {/* Mobile dropdown menu: a stacked list of all links + About.
+      {/* Mobile dropdown menu: a stacked list of the primary page links.
           Shown only on mobile (below sm) and only when the hamburger is open.
           Uses the same frosted styling as the header so it blends in. */}
       <div
@@ -141,17 +137,6 @@ export default function Navbar({ theme, toggleTheme }) {
               >
                 {link.label}
               </NavLink>
-            </li>
-          ))}
-          {sectionLinks.map((link) => (
-            <li key={link.to}>
-              <Link
-                to={link.to}
-                onClick={() => setMenuOpen(false)}
-                className="block px-3 py-2.5 rounded-md transition-colors text-ink-600 dark:text-paper-200/70 hover:text-ink-900 dark:hover:text-paper-50"
-              >
-                {link.label}
-              </Link>
             </li>
           ))}
         </ul>
