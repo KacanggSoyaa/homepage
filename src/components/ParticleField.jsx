@@ -9,13 +9,36 @@ const createParticles = (count) => {
     return seed / 0x100000000
   }
 
-  return Array.from({ length: count }, () => ({
-    u: random() * TAU,
-    v: random() * TAU,
-    phase: random() * TAU,
-    size: 0.85 + random() * 1.15,
-    tint: random(),
-  }))
+  return Array.from({ length: count }, () => {
+    const radius = Math.pow(random(), 1.7)
+    const arm = Math.floor(random() * 4) * (TAU / 4)
+    const spread = (random() - 0.5) * (0.42 + (1 - radius) * 0.5)
+    return {
+      radius,
+      logRadius: Math.log(radius + 0.05),
+      speed: 1.2 - radius * 0.55,
+      angle: arm + spread,
+      height: (random() - 0.5) * 0.11 * (1 - radius * 0.6),
+      size: 0.65 + random() * 1.35,
+      tint: random(),
+      bright: random() > 0.94,
+      phase: random() * TAU,
+    }
+  })
+}
+
+const createGlowSprite = () => {
+  const sprite = document.createElement('canvas')
+  sprite.width = 64
+  sprite.height = 64
+  const context = sprite.getContext('2d')
+  const gradient = context.createRadialGradient(32, 32, 0, 32, 32, 32)
+  gradient.addColorStop(0, 'rgba(255, 255, 255, 0.85)')
+  gradient.addColorStop(0.2, 'rgba(150, 220, 255, 0.4)')
+  gradient.addColorStop(1, 'rgba(90, 150, 255, 0)')
+  context.fillStyle = gradient
+  context.fillRect(0, 0, 64, 64)
+  return sprite
 }
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max)
@@ -35,6 +58,7 @@ export default function ParticleField({ active }) {
       return
     }
 
+    const glowSprite = createGlowSprite()
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
     let width = 0
     let height = 0
@@ -51,7 +75,7 @@ export default function ParticleField({ active }) {
       canvas.height = Math.round(height * scale)
       context.setTransform(scale, 0, 0, scale, 0, 0)
 
-      const count = width < 640 ? 800 : 2200
+      const count = width < 640 ? 600 : 1400
       if (particles.length !== count) particles = createParticles(count)
     }
 
@@ -62,80 +86,90 @@ export default function ParticleField({ active }) {
         document.documentElement.scrollHeight - window.innerHeight,
         1,
       )
+      // Complete the change within two screens so it is visible while scrolling.
       const progress = motionPreference.matches
         ? 0
-        : clamp(window.scrollY / scrollRange, 0, 1)
-      const morphAmount = clamp(progress * 1.35, 0, 1)
-      const morph = morphAmount * morphAmount * (3 - 2 * morphAmount)
-      const phase = time * 0.00022 + progress * 3.2
-      const rotateY = time * 0.000065 + progress * 2.4
-      const rotateX = -0.36 + Math.sin(time * 0.00008) * 0.1 + progress * 0.45
-      const cosY = Math.cos(rotateY)
-      const sinY = Math.sin(rotateY)
-      const cosX = Math.cos(rotateX)
-      const sinX = Math.sin(rotateX)
+        : clamp(window.scrollY / Math.min(scrollRange, window.innerHeight * 2), 0, 1)
+
       const mobile = width < 640
-      const size = mobile ? 0.48 : Math.min(width / 1100, 1.1)
+      const spin = time * 0.00011 + progress * 1.6
+      const yaw = time * 0.00004 + progress * 0.55
+      const tilt = -0.62 + progress * 0.2 + Math.sin(time * 0.00006) * 0.05
+      const cosYaw = Math.cos(yaw)
+      const sinYaw = Math.sin(yaw)
+      const cosTilt = Math.cos(tilt)
+      const sinTilt = Math.sin(tilt)
+      const radiusPx =
+        Math.min(width, height) * (mobile ? 0.56 : 0.6) * (1 + progress * 0.32)
       const centerX = width * 0.5
-      const centerY = height * (mobile ? 0.34 : 0.41) - progress * height * 0.06
-      const opacity = (mobile ? 0.48 : 0.95) * (1 - progress * 0.38)
-      const perspective = 440
+      const centerY = height * 0.47 - progress * height * 0.05
+      const opacity = (mobile ? 0.5 : 0.9) * (1 - progress * 0.15)
+      const winding = 3.4 + progress * 1.4
 
       context.clearRect(0, 0, width, height)
       context.globalCompositeOperation = 'lighter'
 
+      const halo = context.createRadialGradient(
+        centerX,
+        centerY,
+        0,
+        centerX,
+        centerY,
+        radiusPx * 0.9,
+      )
+      halo.addColorStop(0, `rgba(110, 205, 255, ${0.2 * opacity})`)
+      halo.addColorStop(0.28, `rgba(70, 120, 235, ${0.08 * opacity})`)
+      halo.addColorStop(1, 'rgba(70, 120, 235, 0)')
+      context.fillStyle = halo
+      context.fillRect(0, 0, width, height)
+
       for (const particle of particles) {
-        const { u, v } = particle
-        const twist = v + u * 1.15 + phase
-        const tubeRadius = 24 + 8 * Math.sin(u * 3 - v + phase)
-        const majorRadius = 84 + 18 * Math.sin(u * 2 + phase * 0.65)
-        const ringRadius = majorRadius + tubeRadius * Math.cos(twist)
-        const ringX = ringRadius * Math.cos(u)
-        const ringY = ringRadius * Math.sin(u) * 1.55 + 12 * Math.sin(u * 3 + phase)
-        const ringZ = tubeRadius * Math.sin(twist) + 8 * Math.cos(u * 2 + phase)
+        const r = particle.radius
+        const angle =
+          particle.angle + particle.logRadius * winding + spin * particle.speed
+        const x = Math.cos(angle) * r
+        const z = Math.sin(angle) * r
+        const y = particle.height + Math.sin(angle * 2 + spin) * 0.018 * r
 
-        const ribbonPhase = v + u * 0.8 + phase
-        const ribbonWidth = 19 + 7 * Math.sin(u * 2.5 - v + phase)
-        const ribbonX =
-          82 * Math.sin(u * 2) +
-          14 * Math.sin(u * 3 + phase) +
-          ribbonWidth * Math.cos(ribbonPhase)
-        const ribbonY =
-          125 * Math.sin(u) + ribbonWidth * 0.7 * Math.sin(ribbonPhase)
-        const ribbonZ =
-          34 * Math.cos(u * 2 + phase * 0.35) +
-          ribbonWidth * Math.sin(ribbonPhase)
+        const flatY = y * cosTilt - z * sinTilt
+        const flatZ = y * sinTilt + z * cosTilt
+        const rotatedX = x * cosYaw + flatZ * sinYaw
+        const rotatedZ = -x * sinYaw + flatZ * cosYaw
+        const perspective = 1 / (1 + rotatedZ * 0.28)
 
-        const x = ringX + (ribbonX - ringX) * morph
-        const y = ringY + (ribbonY - ringY) * morph
-        const z = ringZ + (ribbonZ - ringZ) * morph
-
-        const rotatedX = x * cosY + z * sinY
-        const rotatedZ = -x * sinY + z * cosY
-        const projectedY = y * cosX - rotatedZ * sinX
-        const depth = y * sinX + rotatedZ * cosX
-        const perspectiveScale = perspective / (perspective + depth)
-        const pointX = centerX + rotatedX * perspectiveScale * size
-        const pointY = centerY + projectedY * perspectiveScale * size
-
+        const pointX = centerX + rotatedX * radiusPx * perspective
+        const pointY = centerY + flatY * radiusPx * perspective
         if (pointX < 0 || pointX > width || pointY < 0 || pointY > height) continue
 
-        const depthLight = clamp((depth + 80) / 160, 0, 1)
-        const shimmer = 0.72 + Math.sin(time * 0.001 + particle.phase) * 0.18
-        const alpha = (0.22 + depthLight * 0.58) * opacity * shimmer
-        const color = particle.tint > 0.65 ? '95, 231, 247' : '109, 153, 255'
+        const depthLight = clamp((rotatedZ + 1) / 2, 0, 1)
+        const shimmer = 0.78 + Math.sin(time * 0.001 + particle.phase) * 0.16
+        const alpha = (0.3 + depthLight * 0.55) * opacity * shimmer
+        const mix = particle.tint > 0.65 ? 1 : progress
+        const red = Math.round(109 + (95 - 109) * mix)
+        const green = Math.round(153 + (231 - 153) * mix)
+        const blue = Math.round(255 + (247 - 255) * mix)
+        const dot = particle.size * perspective * (mobile ? 0.75 : 1)
 
-        context.fillStyle = `rgba(${color}, ${alpha})`
+        if (particle.bright) {
+          const glowSize = dot * 16 * (0.8 + progress * 0.4)
+          context.globalAlpha = alpha * 0.5
+          context.drawImage(
+            glowSprite,
+            pointX - glowSize / 2,
+            pointY - glowSize / 2,
+            glowSize,
+            glowSize,
+          )
+          context.globalAlpha = 1
+        }
+
+        context.fillStyle = `rgba(${red}, ${green}, ${blue}, ${alpha})`
         context.beginPath()
-        context.arc(
-          pointX,
-          pointY,
-          particle.size * perspectiveScale * size,
-          0,
-          TAU,
-        )
+        context.arc(pointX, pointY, dot, 0, TAU)
         context.fill()
       }
+
+      context.globalCompositeOperation = 'source-over'
     }
 
     const renderFrame = (time) => {
