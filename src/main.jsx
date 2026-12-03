@@ -14,18 +14,16 @@ import './index.css' // Global styles + Tailwind (v4 CSS-first config)
 // To add a new section to the main page, import it here and add an entry to
 // the `sections` array below.
 import Home from './pages/Home.jsx'
-import Projects from './pages/Projects.jsx'
 import Certificates from './pages/Certificates.jsx'
 import Achievements from './pages/Achievements.jsx'
 import Contact from './pages/Contact.jsx'
 
 // Registry of sections rendered on the home page.
 // Order here determines the order they appear when scrolling down the page.
-// Note: Music is not listed here — it has its own route (see App.jsx), so it
-// is reached via the navbar rather than by scrolling.
+// Note: Projects and Music have their own routes (see App.jsx), so they are
+// reached through navigation rather than by scrolling.
 const sections = [
   { id: 'home', Component: Home },
-  { id: 'projects', Component: Projects },
   // Will update Later { id: 'certificates', Component: Certificates },
   // Will update Later { id: 'achievements', Component: Achievements },
   { id: 'contact', Component: Contact },

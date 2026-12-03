@@ -1,52 +1,30 @@
-// ProjectCard.jsx — a project row in the selected-work index.
+// ProjectCard.jsx — a visual project tile in the selected-work index.
 
-import { ExternalLinkIcon, GithubIcon } from './Icons.jsx'
+import { Link } from 'react-router-dom'
+import ProjectArtwork from './ProjectArtwork.jsx'
 
 export default function ProjectCard({ project, number }) {
   return (
-    <article className="grid grid-cols-[2rem_minmax(0,1fr)] sm:grid-cols-[3rem_minmax(0,1fr)_auto] gap-x-4 sm:gap-x-8 gap-y-4 py-7 sm:py-8 border-b border-ink-200/15 dark:border-paper-50/10">
-      <span className="font-mono text-xs tabular-nums text-cyan pt-1">
-        {String(number).padStart(2, '0')}
-      </span>
-
-      <div className="min-w-0">
-        <h3 className="font-sans text-xl sm:text-2xl font-medium tracking-tight">
-          {project.title}
-        </h3>
-        <p className="mt-3 max-w-3xl text-sm sm:text-base leading-relaxed text-ink-700 dark:text-paper-200/65">
-          {project.description}
-        </p>
-        <p className="mt-4 font-mono text-xs text-ink-600 dark:text-paper-200/50">
-          {project.stack.join(' · ')}
-        </p>
-      </div>
-
-      <div className="col-start-2 sm:col-start-3 flex items-center sm:items-start gap-5 sm:gap-4 sm:pt-1">
-        {project.github && (
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`${project.title} source on GitHub`}
-            className="inline-flex items-center gap-2 font-sans text-xs text-ink-700 dark:text-paper-200/65 hover:text-blue-light transition-colors"
+    <article className="project-card group">
+      <Link to={`/projects/${project.slug}`} className="block">
+        <ProjectArtwork project={project} number={number} />
+        <div className="flex items-start justify-between gap-4 pt-4">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-600 dark:text-paper-200/50">
+              {project.category}
+            </p>
+            <h2 className="mt-2 font-display text-xl font-medium tracking-tight transition-colors group-hover:text-blue dark:group-hover:text-cyan sm:text-2xl">
+              {project.title}
+            </h2>
+          </div>
+          <span
+            aria-hidden="true"
+            className="mt-1 flex size-9 shrink-0 items-center justify-center rounded-full border border-ink-200/25 text-lg text-ink-700 transition-all group-hover:border-blue group-hover:bg-blue group-hover:text-white dark:border-paper-50/15 dark:text-paper-50 dark:group-hover:border-cyan dark:group-hover:bg-cyan dark:group-hover:text-space-950"
           >
-            <GithubIcon width="15" height="15" />
-            Source
-          </a>
-        )}
-        {project.demo && (
-          <a
-            href={project.demo}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`${project.title} release`}
-            className="inline-flex items-center gap-2 font-sans text-xs text-ink-700 dark:text-paper-200/65 hover:text-cyan transition-colors"
-          >
-            Release
-            <ExternalLinkIcon />
-          </a>
-        )}
-      </div>
+            ↗
+          </span>
+        </div>
+      </Link>
     </article>
   )
 }

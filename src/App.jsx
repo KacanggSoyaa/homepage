@@ -11,11 +11,15 @@ import PlayerDock from './components/PlayerDock.jsx'
 import { PlayerProvider } from './player/PlayerContext.jsx'
 import About from './pages/About.jsx'
 import Music from './pages/Music.jsx'
+import Projects from './pages/Projects.jsx'
+import ProjectDetail from './pages/ProjectDetail.jsx'
 
-// Which page of the site a path belongs to: "" for the home page, "about" for
-// /about, and "music" for both /music and /music/galau — the trailing segment of
-// a path names what is shown on a page, not the page itself.
-const pageOf = (pathname) => pathname.split('/')[1] || ''
+// Playlist paths share a page so changing playlists preserves the scroll
+// position. Project detail routes are separate pages and should start at top.
+const pageOf = (pathname) =>
+  pathname === '/music' || pathname.startsWith('/music/')
+    ? 'music'
+    : pathname
 
 const createBackgroundStars = () => {
   let seed = 731
@@ -193,6 +197,9 @@ export default function App({ sections }) {
             />
             {/* About page lives on its own route, separate from the main scroll */}
             <Route path="/about" element={<About />} />
+            {/* Projects live on their own index and detail routes. */}
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:slug" element={<ProjectDetail />} />
             {/* Music page: the self-hosted player + tracklist on its own route.
                 The optional :id picks the playlist — /music opens the one that
                 was loaded last, /music/mood opens Mood. Both render the same

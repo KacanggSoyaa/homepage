@@ -1,5 +1,7 @@
 // Home.jsx — the typographic introduction and primary paths into the portfolio.
 
+import { Link } from 'react-router-dom'
+
 export default function Home() {
   return (
     <section
@@ -24,13 +26,13 @@ export default function Home() {
           </p>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a
-              href="#projects"
+            <Link
+              to="/projects"
               className="inline-flex items-center gap-2 font-sans text-sm font-medium text-paper-50 transition-colors hover:text-cyan"
             >
               View selected work
               <span aria-hidden="true" className="text-cyan">↘</span>
-            </a>
+            </Link>
             <a
               href="#contact"
               className="font-sans text-sm text-paper-200/65 underline decoration-paper-50/25 underline-offset-4 transition-colors hover:text-paper-50 hover:decoration-cyan"

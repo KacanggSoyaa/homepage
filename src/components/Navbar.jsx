@@ -8,12 +8,7 @@ import { Link, NavLink } from 'react-router-dom'
 import { SunIcon, MoonIcon } from './Icons.jsx'
 
 // Navigation links for sections on the main page.
-// These are React Router links pointing at /#section rather than plain <a>
-// anchors. A plain anchor makes the browser reload the document, which tears
-// down the whole React tree and stops any playing music; a Link navigates
-// client-side and App.jsx's location effect does the smooth-scroll instead.
 const sectionLinks = [
-  { to: '/#projects', label: 'Projects' },
   // Will update later { to: '/#certificates', label: 'certificates' },
   // Will update later { to: '/#achievements', label: 'achievements' },
   { to: '/#contact', label: 'Contact' },
@@ -23,6 +18,7 @@ const sectionLinks = [
 // These use React Router NavLink so they get real client-side navigation and an
 // active state while you are on the page.
 const pageLinks = [
+  { to: '/projects', label: 'Projects' },
   { to: '/music', label: 'Music' },
   { to: '/about', label: 'About' },
 ]
