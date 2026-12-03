@@ -74,6 +74,8 @@ export default function FeaturedWebsite() {
             <span />
             Python + TypeScript
           </div>
+          <div className="featured-browser__layer featured-browser__layer--back" aria-hidden="true" />
+          <div className="featured-browser__layer featured-browser__layer--middle" aria-hidden="true" />
           <div
             className="featured-browser"
             role="img"
