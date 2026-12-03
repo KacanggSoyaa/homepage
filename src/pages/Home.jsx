@@ -20,7 +20,7 @@ export default function Home() {
           </span>
         </h1>
 
-        <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
+        <div className="mt-5 flex flex-col gap-4">
           <p className="max-w-md font-display text-base leading-[1.65] text-paper-200/75 sm:text-[17px] md:max-w-sm lg:max-w-md">
             IT student based in Kuala Lumpur, currently building websites and mobile apps.
           </p>
