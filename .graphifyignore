@@ -1,0 +1,5 @@
+# Exclude dependencies, build output, and graph output from the knowledge graph.
+node_modules/
+dist/
+.vite/
+graphify-out/

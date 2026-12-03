@@ -1,0 +1,274 @@
+{
+  ".agents/skills/grill-me/agents/openai.yaml": {
+    "mtime": 1796104846.5583005,
+    "seen": 1796282425.6994197,
+    "ast_hash": "4f8d07281108635f083a7984848d404b",
+    "semantic_hash": "4f8d07281108635f083a7984848d404b"
+  },
+  ".github/workflows/deploy.yml": {
+    "mtime": 1790448977.0855968,
+    "seen": 1796282425.6998966,
+    "ast_hash": "7b2eb7889fe47e5b839700fb45657d41",
+    "semantic_hash": "7b2eb7889fe47e5b839700fb45657d41"
+  },
+  ".opencode/opencode.json": {
+    "mtime": 1796090069.2596607,
+    "seen": 1796282425.7001467,
+    "ast_hash": "d221f4547fb49d2a2db20544cc9aaad4",
+    "semantic_hash": "d221f4547fb49d2a2db20544cc9aaad4"
+  },
+  "package.json": {
+    "mtime": 1790448977.0947094,
+    "seen": 1796282425.701997,
+    "ast_hash": "9b381de8fa45c2d7d477cafb61a8fa8b",
+    "semantic_hash": "9b381de8fa45c2d7d477cafb61a8fa8b"
+  },
+  "scripts/gphoto-link.mjs": {
+    "mtime": 1788720756.6771414,
+    "seen": 1796282425.7023237,
+    "ast_hash": "2f35e43242c1ca7561aa4ebf312e155e",
+    "semantic_hash": "2f35e43242c1ca7561aa4ebf312e155e"
+  },
+  "scripts/heic-to-jpg.mjs": {
+    "mtime": 1788720756.678314,
+    "seen": 1796282425.7027237,
+    "ast_hash": "362296dadedbdfd3624effd33a8e0195",
+    "semantic_hash": "362296dadedbdfd3624effd33a8e0195"
+  },
+  "scripts/import-audio.mjs": {
+    "mtime": 1790453068.2203822,
+    "seen": 1796282425.7030907,
+    "ast_hash": "18f3bb6f3696c4b8b74085ad2e8bd3be",
+    "semantic_hash": "18f3bb6f3696c4b8b74085ad2e8bd3be"
+  },
+  "skills-lock.json": {
+    "mtime": 1796104846.5620196,
+    "seen": 1796282425.7034786,
+    "ast_hash": "82f21e44458e3803cfed3e6e658d1fb7",
+    "semantic_hash": "82f21e44458e3803cfed3e6e658d1fb7",
+    "ast_empty": true
+  },
+  "src/App.jsx": {
+    "mtime": 1796261381.4614575,
+    "seen": 1796282425.703486,
+    "ast_hash": "9e8da24eb9628546c61599f310572c15",
+    "semantic_hash": "9e8da24eb9628546c61599f310572c15"
+  },
+  "src/components/AchievementCard.jsx": {
+    "mtime": 1796195929.8349788,
+    "seen": 1796282425.7038243,
+    "ast_hash": "58cc9444745ff416e0fff29a4528d812",
+    "semantic_hash": "58cc9444745ff416e0fff29a4528d812"
+  },
+  "src/components/CertificateCard.jsx": {
+    "mtime": 1796195929.8387837,
+    "seen": 1796282425.704288,
+    "ast_hash": "ea1e4f5f440285a6fab11880928cf6f2",
+    "semantic_hash": "ea1e4f5f440285a6fab11880928cf6f2"
+  },
+  "src/components/Footer.jsx": {
+    "mtime": 1796196469.1391072,
+    "seen": 1796282425.704649,
+    "ast_hash": "f75ba9902ccfedd0c29054e6e9df4956",
+    "semantic_hash": "f75ba9902ccfedd0c29054e6e9df4956"
+  },
+  "src/components/Icons.jsx": {
+    "mtime": 1796104458.254861,
+    "seen": 1796282425.7049892,
+    "ast_hash": "880a7bdba41be1128f11dcbc788c193a",
+    "semantic_hash": "880a7bdba41be1128f11dcbc788c193a"
+  },
+  "src/components/Navbar.jsx": {
+    "mtime": 1796269908.911529,
+    "seen": 1796282425.7066934,
+    "ast_hash": "95d00e7fd5e7de389cedd3f69f7b2e22",
+    "semantic_hash": "95d00e7fd5e7de389cedd3f69f7b2e22"
+  },
+  "src/components/ParticleField.jsx": {
+    "mtime": 1796201709.3321083,
+    "seen": 1796282425.7077131,
+    "ast_hash": "e2c3fff3490bca221e7605d2e9c922fb",
+    "semantic_hash": "e2c3fff3490bca221e7605d2e9c922fb"
+  },
+  "src/components/PlayerControls.jsx": {
+    "mtime": 1796195929.8426785,
+    "seen": 1796282425.708779,
+    "ast_hash": "543480deea9f0452589a0c60c10649d4",
+    "semantic_hash": "543480deea9f0452589a0c60c10649d4"
+  },
+  "src/components/PlayerDock.jsx": {
+    "mtime": 1796195929.8458433,
+    "seen": 1796282425.7097988,
+    "ast_hash": "7353b4e24f7bd253d05aff3a69f16945",
+    "semantic_hash": "7353b4e24f7bd253d05aff3a69f16945"
+  },
+  "src/components/PlayerSheet.jsx": {
+    "mtime": 1796195929.8498635,
+    "seen": 1796282425.710294,
+    "ast_hash": "bd183245b7abd16926ec477a0cb3c1d6",
+    "semantic_hash": "bd183245b7abd16926ec477a0cb3c1d6"
+  },
+  "src/components/PlaylistSwitcher.jsx": {
+    "mtime": 1796195929.9097643,
+    "seen": 1796282425.71089,
+    "ast_hash": "0876ed93e470da7dd43de7fb64fcb115",
+    "semantic_hash": "0876ed93e470da7dd43de7fb64fcb115"
+  },
+  "src/components/ProjectArtwork.jsx": {
+    "mtime": 1796261403.6884832,
+    "seen": 1796282425.7111652,
+    "ast_hash": "88c4cfa288fdff0720d62075bf7d106e",
+    "semantic_hash": "88c4cfa288fdff0720d62075bf7d106e"
+  },
+  "src/components/ProjectCard.jsx": {
+    "mtime": 1796261403.795345,
+    "seen": 1796282425.7114892,
+    "ast_hash": "082cb5c490ad17a949fb4de7f270abc5",
+    "semantic_hash": "082cb5c490ad17a949fb4de7f270abc5"
+  },
+  "src/components/ScrollReveal.jsx": {
+    "mtime": 1788720756.695441,
+    "seen": 1796282425.7116637,
+    "ast_hash": "ac810d945802b933a5f2f68a68ff2ef7",
+    "semantic_hash": "ac810d945802b933a5f2f68a68ff2ef7"
+  },
+  "src/components/TrackArt.jsx": {
+    "mtime": 1796196139.118863,
+    "seen": 1796282425.711849,
+    "ast_hash": "88337381ac9ae3d1b247bd06e1afbab3",
+    "semantic_hash": "88337381ac9ae3d1b247bd06e1afbab3"
+  },
+  "src/components/TrackSearch.jsx": {
+    "mtime": 1796195929.9178154,
+    "seen": 1796282425.7120924,
+    "ast_hash": "22516767ddde5ff7fe65744d833b9985",
+    "semantic_hash": "22516767ddde5ff7fe65744d833b9985"
+  },
+  "src/data/achievements.js": {
+    "mtime": 1788720756.7092488,
+    "seen": 1796282425.712386,
+    "ast_hash": "bca6dc795183001db5f685c3f101b729",
+    "semantic_hash": "bca6dc795183001db5f685c3f101b729"
+  },
+  "src/data/audio-manifest.js": {
+    "mtime": 1790453068.2339315,
+    "seen": 1796282425.712686,
+    "ast_hash": "fbec7710762579f51baa6bdfe325d4f8",
+    "semantic_hash": "fbec7710762579f51baa6bdfe325d4f8"
+  },
+  "src/data/audio.js": {
+    "mtime": 1790448977.116514,
+    "seen": 1796282425.71301,
+    "ast_hash": "8dffb54d828b3fa23a22955364cb3f70",
+    "semantic_hash": "8dffb54d828b3fa23a22955364cb3f70"
+  },
+  "src/data/certificates.js": {
+    "mtime": 1788720756.7123928,
+    "seen": 1796282425.7132356,
+    "ast_hash": "12905c71b207a99aecbf730d9ea7068b",
+    "semantic_hash": "12905c71b207a99aecbf730d9ea7068b"
+  },
+  "src/data/playlist.js": {
+    "mtime": 1790453068.23694,
+    "seen": 1796282425.7134438,
+    "ast_hash": "13c81e3a14f74876ccbe52af58aedcea",
+    "semantic_hash": "13c81e3a14f74876ccbe52af58aedcea"
+  },
+  "src/data/projects.js": {
+    "mtime": 1796270074.4871595,
+    "seen": 1796282425.7136686,
+    "ast_hash": "c33af353fe0903cf39f7183e3a0377de",
+    "semantic_hash": "c33af353fe0903cf39f7183e3a0377de"
+  },
+  "src/data/skills.js": {
+    "mtime": 1790059633.1741507,
+    "seen": 1796282425.713885,
+    "ast_hash": "870c6b641c4c8e4ac527d556067b7239",
+    "semantic_hash": "870c6b641c4c8e4ac527d556067b7239"
+  },
+  "src/index.css": {
+    "mtime": 1796281185.8072853,
+    "seen": 1796282425.7141132,
+    "ast_hash": "709d8bf0726c7abe9e9442aa5022f8fa",
+    "semantic_hash": "709d8bf0726c7abe9e9442aa5022f8fa",
+    "ast_empty": true
+  },
+  "src/main.jsx": {
+    "mtime": 1796277679.0296524,
+    "seen": 1796282425.7141185,
+    "ast_hash": "3f6aab98632977a8e2577d621bec4cd3",
+    "semantic_hash": "3f6aab98632977a8e2577d621bec4cd3"
+  },
+  "src/pages/About.jsx": {
+    "mtime": 1796201434.1029603,
+    "seen": 1796282425.7143757,
+    "ast_hash": "2851cebf0a47c16715a5d9a68d33ec3b",
+    "semantic_hash": "2851cebf0a47c16715a5d9a68d33ec3b"
+  },
+  "src/pages/Achievements.jsx": {
+    "mtime": 1796201434.525069,
+    "seen": 1796282425.7146037,
+    "ast_hash": "934fbf1f8e7562755495cc2726f1fba3",
+    "semantic_hash": "934fbf1f8e7562755495cc2726f1fba3"
+  },
+  "src/pages/Certificates.jsx": {
+    "mtime": 1796201434.6514797,
+    "seen": 1796282425.7149246,
+    "ast_hash": "f7807b2d6c56a3eec4b81354e33bf485",
+    "semantic_hash": "f7807b2d6c56a3eec4b81354e33bf485"
+  },
+  "src/pages/Contact.jsx": {
+    "mtime": 1796201434.3220208,
+    "seen": 1796282425.7152905,
+    "ast_hash": "6a25d6e57be70aa8e26828ee591638ad",
+    "semantic_hash": "6a25d6e57be70aa8e26828ee591638ad"
+  },
+  "src/pages/FeaturedWork.jsx": {
+    "mtime": 1796277938.211176,
+    "seen": 1796282425.7156317,
+    "ast_hash": "c89561408382ebd09946e93a8b67d3e2",
+    "semantic_hash": "c89561408382ebd09946e93a8b67d3e2"
+  },
+  "src/pages/Home.jsx": {
+    "mtime": 1796262989.589929,
+    "seen": 1796282425.7159584,
+    "ast_hash": "8598896cbb93ef6aa526f4cbedf03a9a",
+    "semantic_hash": "8598896cbb93ef6aa526f4cbedf03a9a"
+  },
+  "src/pages/Music.jsx": {
+    "mtime": 1796201434.790688,
+    "seen": 1796282425.7163155,
+    "ast_hash": "aa7fc76c6ac2d8242580bc75035740d3",
+    "semantic_hash": "aa7fc76c6ac2d8242580bc75035740d3"
+  },
+  "src/pages/ProjectDetail.jsx": {
+    "mtime": 1796261404.0547438,
+    "seen": 1796282425.7167082,
+    "ast_hash": "ac671065cf8c151f0ca825d1362ac758",
+    "semantic_hash": "ac671065cf8c151f0ca825d1362ac758"
+  },
+  "src/pages/Projects.jsx": {
+    "mtime": 1796261414.4684877,
+    "seen": 1796282425.717036,
+    "ast_hash": "79c624d69495f45fa12e44ab5d292ae5",
+    "semantic_hash": "79c624d69495f45fa12e44ab5d292ae5"
+  },
+  "src/player/PlayerContext.jsx": {
+    "mtime": 1790448977.127936,
+    "seen": 1796282425.7172787,
+    "ast_hash": "2132dab2bb303a4ce1d9654188cf61b1",
+    "semantic_hash": "2132dab2bb303a4ce1d9654188cf61b1"
+  },
+  "vite.config.js": {
+    "mtime": 1788726255.2996943,
+    "seen": 1796282425.717566,
+    "ast_hash": "939d35764c227f25d81ed9324da2dfb2",
+    "semantic_hash": "939d35764c227f25d81ed9324da2dfb2"
+  },
+  "package-lock.json": {
+    "mtime": 1790448977.0931196,
+    "seen": 1796282425.717887,
+    "ast_hash": "616dcab72d492158f5755b6962339f63",
+    "semantic_hash": "616dcab72d492158f5755b6962339f63"
+  }
+}
