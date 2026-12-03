@@ -16,6 +16,18 @@ export const projects = [
     demo: 'https://github.com/KacanggSoyaa/NEW-LOOKS-CBL/releases/tag/1.0',
   },
   {
+    id: 7,
+    slug: 'automate-procurement',
+    title: 'automate-procurement',
+    category: 'Workflow automation',
+    accent: '#86a5ff',
+    description:
+      'A tool for automating the procurement process and streamlining its workflow.',
+    stack: ['Python', 'Typescript'],
+    github: 'https://github.com/KacanggSoyaa/automate-procurement.git',
+    demo: '',
+  },
+  {
     id: 1,
     slug: 'number-guessing-game',
     title: 'Number Guessing Game',
@@ -73,18 +85,6 @@ export const projects = [
       'A music-streaming website built with Svelte and TypeScript, offering ad-free listening.',
     stack: ['Svelte', 'Typescript'],
     github: 'https://github.com/KacanggSoyaa/xsoya-music.git',
-    demo: '',
-  },
-  {
-    id: 7,
-    slug: 'automate-procurement',
-    title: 'automate-procurement',
-    category: 'Workflow automation',
-    accent: '#86a5ff',
-    description:
-      'A tool for automating the procurement process and streamlining its workflow.',
-    stack: ['Python', 'Typescript'],
-    github: 'https://github.com/KacanggSoyaa/automate-procurement.git',
     demo: '',
   },
   {
