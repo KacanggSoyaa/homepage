@@ -1,120 +1,295 @@
-// About.jsx — the "A bit about me" page on the "/about" route.
-// Displays a bio, skill groups (loaded from data/skills.js), and an education
-// section. Skills render as bordered pill badges grouped by category label.
+// About.jsx — personal story, background, skills, and selected projects.
 
-import { skillGroups } from '../../data/skills.js'
+import { Link } from 'react-router-dom'
 import ScrollReveal from '../../components/ScrollReveal.jsx'
 import photo from '../../components/img/profilePicture.jpg'
+import { projects } from '../../data/projects.js'
+import { skillGroups } from '../../data/skills.js'
+
+const milestones = [
+  {
+    period: '3 Aug – 15 Dec 2026',
+    title: 'IT Engineer Intern',
+    organization: 'Consurv Technic Sdn Bhd',
+    description:
+      'Building practical experience across programming, networking, and troubleshooting.',
+  },
+  {
+    period: 'Expected early 2027',
+    title: 'Diploma in Information Technology',
+    organization: 'Politeknik Ungku Omar',
+    description:
+      'Active in the college IT club, where I am growing my confidence in communication, teamwork, and time management.',
+  },
+  {
+    period: '2023',
+    title: 'Sijil Pelajaran Malaysia (SPM)',
+    organization: "SMK Dato' Wan Ahmad Rasdi · Perak",
+    description: 'Completed my secondary education in 2023.',
+  },
+]
+
+const projectHighlights = projects.filter(({ slug }) =>
+  ['koperasi-cbl-malaysia', 'money-tracker', 'xsoya-music'].includes(slug),
+)
 
 export default function About() {
   return (
-    <section className="container-page py-16 sm:py-20">
+    <section className="container-page relative z-10 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl">
-      {/* Section heading with terminal-style "~/about" prompt */}
-      <ScrollReveal>
-        <p className="prompt font-mono text-sm text-blue mb-2 dark:text-blue">about</p>
-        <h1 className="text-3xl font-mono font-semibold mb-8 dark:text-glow-blue">A bit about me</h1>
-      </ScrollReveal>
-
-      {/* Profile row: photo card on the left, bio text on the right.
-          Stacks vertically on small screens and becomes two columns from md up. */}
-      <div className="md:flex md:items-start md:gap-8">
-        {/* Photo card — fixed at a 4:3 aspect ratio.
-            To swap the image, replace src={photo} with a different import or URL. */}
-        <ScrollReveal className="md:w-80 md:shrink-0 mb-8 md:mb-0">
-          <div className="glass rounded-lg border border-ink-200/15 dark:border-paper-50/10 overflow-hidden aspect-3/4">
-            <img src={photo} alt="Danis Nazri" className="w-full h-full object-cover" />
+        <ScrollReveal className="max-w-4xl">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan">
+            About <span className="px-2 text-ink-600/50 dark:text-paper-50/30">/</span>
+            Danis Nazri
+          </p>
+          <h1 className="mt-6 font-display text-[clamp(3rem,8vw,6.5rem)] font-medium leading-[0.95] tracking-[-0.055em]">
+            I learn best by
+            <span className="block bg-gradient-to-r from-blue-light via-cyan to-blue bg-clip-text text-transparent">
+              building.
+            </span>
+          </h1>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-700 dark:text-paper-200/65 sm:text-lg">
+            I’m an Information Technology student in Kuala Lumpur, building web
+            and mobile projects while developing practical skills through study
+            and hands-on experience.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-5">
+            <Link
+              to="/projects"
+              className="inline-flex items-center gap-2 rounded-full bg-blue px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-blue/85 dark:bg-cyan dark:text-space-950 dark:hover:bg-paper-50"
+            >
+              Explore my projects <span aria-hidden="true">↗</span>
+            </Link>
+            <Link
+              to="/#contact"
+              className="text-sm text-ink-600 underline decoration-ink-600/30 underline-offset-4 transition-colors hover:text-blue dark:text-paper-200/65 dark:decoration-paper-50/25 dark:hover:text-cyan"
+            >
+              Get in touch
+            </Link>
           </div>
         </ScrollReveal>
 
-        {/* Bio paragraph introducing who I am */}
-        <ScrollReveal delay={100} className="flex-1">
-          <p className="text-ink-700 dark:text-paper-200/80 leading-relaxed">
-            I'm Danis Nazri, an IT student based in Kuala Lumpur, Malaysia,
-            focused on software and app development. I'm passionate about
-            website development and enjoy my time learn something that might be useful
-            in the future.
-          </p>
-          <br />
-          <p className="text-ink-700 dark:text-paper-200/80 leading-relaxed">
-            I'm Also a person who loves nature and I enjoy spending time outdoors, 
-            whether it's hiking, camping, or simply taking a walk in the park. I find 
-            that being in nature helps me recharge and gain new perspectives.
-          </p>
-          <br />
-          <p className="text-ink-700 dark:text-paper-200/80 leading-relaxed">
-            I would call myself an ambivert, I enjoy socializing and meeting new people, 
-            but I also value my alone time and peace.
-          </p>
-        </ScrollReveal>
-      </div>
-
-      {/* Skills section: iterates over skill groups from data/skills.js */}
-      <ScrollReveal delay={150}>
-        <h2 className="font-mono text-xl font-semibold mt-12 mb-5">Skills</h2>
-      </ScrollReveal>
-      <div className="space-y-6">
-        {skillGroups.map((group, gi) => (
-          <ScrollReveal key={group.label} delay={gi * 100}>
-            <div>
-              {/* Group label (e.g. "LANGUAGES", "FRAMEWORKS & TOOLS") */}
-              <p className="font-mono text-xs uppercase tracking-wide text-ink-600 dark:text-paper-200/50 mb-2 hover:text-blue transition-colors">
-                {group.label}
-              </p>
-              {/* Skill pills rendered as bordered badges */}
-              <div className="flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <span
-                    key={item}
-                    className="font-mono text-xs px-3 py-1.5 rounded-md border border-ink-200/20 dark:border-paper-50/10 text-ink-700 dark:text-paper-200/80 hover:text-blue transition-colors"
-                  >
-                    {item}
-                  </span>
-                ))}
+        <div className="mt-16 grid items-center gap-10 md:grid-cols-[0.85fr_1.15fr] md:gap-14 lg:mt-24">
+          <ScrollReveal>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-ink-200/15 bg-ink-950/5 dark:border-paper-50/10 dark:bg-paper-50/5">
+              <img
+                src={photo}
+                alt="Portrait of Danis Nazri"
+                className="absolute inset-0 h-full w-full object-cover"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-space-950/85 via-transparent to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+                <p className="font-display text-2xl font-medium text-white sm:text-3xl">
+                  Danis Nazri
+                </p>
+                <p className="mt-1 font-mono text-xs uppercase tracking-[0.16em] text-paper-50/65">
+                  IT student · Kuala Lumpur
+                </p>
               </div>
             </div>
           </ScrollReveal>
-        ))}
-      </div>
 
-      {/* Education section with a left border accent */}
-      <ScrollReveal delay={100}>
-        <h2 className="font-mono text-xl font-semibold mt-12 mb-5">Education</h2>
-        {/* TODO: replace with real education/experience */}
-        <div className="border-l-2 border-ink-200/20 dark:border-paper-50/15 pl-5">
-          <p className="font-mono text-sm font-medium hover:text-blue transition-colors">Sijil Pelajaran Malaysia (SPM)</p>
-          <p className="text-sm text-ink-700 dark:text-paper-200/70 mt-1">
-            Finished my SPM in 2023 from SMK Dato' Wan Ahmad Rasdi, Perak, Malaysia
-          </p>
-          <p className="text-sm text-ink-700 dark:text-paper-200/70 mt-2">
-            In my highschool, I was person who was strongly introverted and doesn't like to speak in front of people.
-            I was also a person who was not good at managing my time and I was not a good team player.
-          </p>
+          <ScrollReveal delay={100}>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">
+              01 / A little about me
+            </p>
+            <h2 className="mt-4 font-display text-3xl font-medium tracking-tight sm:text-4xl">
+              Curious about how things work—and how to make them useful.
+            </h2>
+            <div className="mt-6 space-y-5 text-base leading-relaxed text-ink-700 dark:text-paper-200/70">
+              <p>
+                I enjoy learning through projects, from building websites to
+                exploring mobile app development. Working on each idea gives me
+                a chance to practise new tools and solve problems step by step.
+              </p>
+              <p>
+                College has helped me become more confident speaking up and
+                working with others. Through the IT club, I’m continuing to
+                develop my teamwork and time-management skills.
+              </p>
+              <p>
+                Outside tech, I love spending time outdoors—hiking, camping, or
+                taking a walk helps me recharge. I enjoy meeting people, and I
+                also value quiet time to reflect.
+              </p>
+            </div>
+          </ScrollReveal>
         </div>
-        <br />
-        <div className="border-l-2 border-ink-200/20 dark:border-paper-50/15 pl-5">
-          <p className="font-mono text-sm font-medium hover:text-blue transition-colors">Diploma in Information Technology</p>
-          <p className="text-sm text-ink-700 dark:text-paper-200/70 mt-1">
-            Expected graduation in early 2027 from Politeknik Ungku Omar (PUO)
-          </p>
-          <p className="text-sm text-ink-700 dark:text-paper-200/70 mt-2">
-            I'm quite actively involved in my college's IT club, and learn to be brave
-            to speak in front of people. I also learn to be a good team player and
-            how to manage my time wisely.
-          </p>
-        </div>
-        <br />
-        <div className="border-l-2 border-ink-200/20 dark:border-paper-50/15 pl-5">
-          <p className="font-mono text-sm font-medium hover:text-blue transition-colors">Internship at Consurv Technic Sdn Bhd</p>
-          <p className="text-sm text-ink-700 dark:text-paper-200/70 mt-1">
-            Role as a IT Engineer Intern, from 3 August 2026 to 15th December 2026
-          </p>
-          <p className="text-sm text-ink-700 dark:text-paper-200/70 mt-2">
-            During my internship, I was able to learn a lot about the IT industry and gain valuable experience.
-            I was also able to improve my skills in programming, networking, and troubleshooting. 
-          </p>
-        </div>
-      </ScrollReveal>
+
+        <section className="mt-24 sm:mt-32" aria-labelledby="journey-heading">
+          <ScrollReveal className="mb-10 max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">
+              02 / My journey
+            </p>
+            <h2
+              id="journey-heading"
+              className="mt-4 font-display text-3xl font-medium tracking-tight sm:text-4xl"
+            >
+              Learning by doing.
+            </h2>
+            <p className="mt-4 leading-relaxed text-ink-700 dark:text-paper-200/65">
+              A few milestones that have shaped what I’m learning and building.
+            </p>
+          </ScrollReveal>
+
+          <div className="ml-1 border-l border-ink-200/20 dark:border-paper-50/10">
+            {milestones.map((milestone, index) => (
+              <ScrollReveal
+                key={milestone.title}
+                delay={index * 80}
+                className="relative pb-9 pl-7 last:pb-0 sm:pl-10"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[6px] top-1.5 size-3 rounded-full border-2 border-cyan bg-paper-50 dark:bg-space-950"
+                />
+                <div className="grid gap-2 sm:grid-cols-[12rem_1fr] sm:gap-8">
+                  <p className="font-mono text-xs uppercase tracking-wide text-ink-600 dark:text-paper-200/45">
+                    {milestone.period}
+                  </p>
+                  <div>
+                    <h3 className="font-display text-xl font-medium">
+                      {milestone.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-cyan">
+                      {milestone.organization}
+                    </p>
+                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-700 dark:text-paper-200/65">
+                      {milestone.description}
+                    </p>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-24 sm:mt-32" aria-labelledby="skills-heading">
+          <ScrollReveal className="mb-10 max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">
+              03 / My toolkit
+            </p>
+            <h2
+              id="skills-heading"
+              className="mt-4 font-display text-3xl font-medium tracking-tight sm:text-4xl"
+            >
+              Tools I’m learning and using.
+            </h2>
+            <p className="mt-4 leading-relaxed text-ink-700 dark:text-paper-200/65">
+              A growing set of languages, frameworks, and tools I use across
+              coursework and personal projects.
+            </p>
+          </ScrollReveal>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {skillGroups.map((group, index) => (
+              <ScrollReveal key={group.label} delay={index * 80}>
+                <div className="h-full rounded-2xl border border-ink-200/15 bg-ink-950/[0.025] p-5 dark:border-paper-50/10 dark:bg-paper-50/[0.025] sm:p-6">
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-600 dark:text-paper-200/50">
+                    {group.label}
+                  </p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-full border border-ink-200/20 px-3 py-1.5 font-mono text-xs text-ink-700 dark:border-paper-50/10 dark:text-paper-200/75"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-24 sm:mt-32" aria-labelledby="work-heading">
+          <ScrollReveal className="mb-10 flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">
+                04 / Learning through making
+              </p>
+              <h2
+                id="work-heading"
+                className="mt-4 font-display text-3xl font-medium tracking-tight sm:text-4xl"
+              >
+                A few things I’ve built.
+              </h2>
+            </div>
+            <Link
+              to="/projects"
+              className="text-sm text-ink-600 underline decoration-ink-600/30 underline-offset-4 transition-colors hover:text-blue dark:text-paper-200/65 dark:decoration-paper-50/25 dark:hover:text-cyan"
+            >
+              View all projects <span aria-hidden="true">↗</span>
+            </Link>
+          </ScrollReveal>
+
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {projectHighlights.map((project, index) => (
+              <ScrollReveal key={project.id} delay={index * 80}>
+                <Link
+                  to={`/projects/${project.slug}`}
+                  className="group flex h-full flex-col rounded-2xl border border-ink-200/15 bg-ink-950/[0.025] p-5 transition-colors hover:border-blue/50 dark:border-paper-50/10 dark:bg-paper-50/[0.025] dark:hover:border-cyan/40 sm:p-6"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-600 dark:text-paper-200/45">
+                      {project.category}
+                    </p>
+                    <span
+                      aria-hidden="true"
+                      className="flex size-8 shrink-0 items-center justify-center rounded-full border border-ink-200/20 text-ink-700 transition-colors group-hover:border-blue group-hover:text-blue dark:border-paper-50/15 dark:text-paper-50/70 dark:group-hover:border-cyan dark:group-hover:text-cyan"
+                    >
+                      ↗
+                    </span>
+                  </div>
+                  <h3 className="mt-8 font-display text-xl font-medium tracking-tight transition-colors group-hover:text-blue dark:group-hover:text-cyan">
+                    {project.title}
+                  </h3>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-700 dark:text-paper-200/65">
+                    {project.description}
+                  </p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {project.stack.slice(0, 3).map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-full border border-ink-200/15 px-2.5 py-1 font-mono text-[10px] text-ink-600 dark:border-paper-50/10 dark:text-paper-200/55"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </Link>
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
+
+        <ScrollReveal className="mt-24 sm:mt-32">
+          <div className="rounded-3xl border border-ink-200/15 bg-gradient-to-br from-blue/[0.08] via-cyan/[0.04] to-transparent p-7 dark:border-paper-50/10 sm:p-10">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">
+              What’s next?
+            </p>
+            <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
+                  Have an idea to build?
+                </h2>
+                <p className="mt-3 max-w-xl leading-relaxed text-ink-700 dark:text-paper-200/65">
+                  I’m always happy to talk about projects, technology, and
+                  opportunities to learn.
+                </p>
+              </div>
+              <Link
+                to="/#contact"
+                className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-ink-200/25 px-5 py-3 text-sm font-medium transition-colors hover:border-blue hover:text-blue dark:border-paper-50/15 dark:hover:border-cyan dark:hover:text-cyan"
+              >
+                Get in touch <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   )
