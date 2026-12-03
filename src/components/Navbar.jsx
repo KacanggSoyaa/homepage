@@ -11,6 +11,7 @@ const pageLinks = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/projects', label: 'Project' },
+  { to: '/music', label: 'Music' },
 ]
 export default function Navbar({ theme, toggleTheme }) {
   // Tracks whether the mobile dropdown menu is open.
