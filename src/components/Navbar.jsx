@@ -1,5 +1,5 @@
 // Navbar.jsx — sticky top navigation bar.
-// Shows the brand logo, section links + About link, and a theme toggle.
+// Shows the brand logo, primary page links, and a theme toggle.
 // Fully responsive: a horizontal desktop menu (≥640px) and, on smaller
 // screens, a hamburger icon that opens a collapsible dropdown menu.
 
@@ -7,21 +7,12 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { SunIcon, MoonIcon } from './Icons.jsx'
 
-// Navigation links for sections on the main page.
-const sectionLinks = [
-  // Will update later { to: '/#certificates', label: 'certificates' },
-  // Will update later { to: '/#achievements', label: 'achievements' },
-  { to: '/#contact', label: 'Contact' },
-]
-
-// Standalone pages that have their own route, rendered after the section links.
-// These use React Router NavLink so they get real client-side navigation and an
-// active state while you are on the page.
 const pageLinks = [
-  { to: '/projects', label: 'Projects' },
-  { to: '/music', label: 'Music' },
+  { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
+  { to: '/projects', label: 'Project' },
 ]
+const sectionLinks = [{ to: '/#contact', label: 'Contact' }]
 
 export default function Navbar({ theme, toggleTheme }) {
   // Tracks whether the mobile dropdown menu is open.
@@ -46,7 +37,7 @@ export default function Navbar({ theme, toggleTheme }) {
           Danis Nazri
         </NavLink>
 
-        {/* Desktop navigation: horizontal list of section links + About page link.
+        {/* Desktop navigation: Home, About, Project, then Contact.
             Hidden on mobile (shown from sm breakpoint up). */}
         <ul
           className={`navbar-links hidden min-h-12 items-center gap-2 rounded-full border border-transparent bg-transparent px-2 py-1.5 font-sans text-[18px] shadow-none backdrop-blur-none sm:absolute sm:left-1/2 sm:top-1/2 sm:flex sm:-translate-x-1/2 sm:-translate-y-1/2 ${
@@ -55,23 +46,12 @@ export default function Navbar({ theme, toggleTheme }) {
               : ''
           }`}
         >
-          {/* Section links — client-side links that scroll to sections on the
-              main page. Each gets a subtle pill highlight on hover. */}
-          {sectionLinks.map((link) => (
-            <li key={link.to}>
-              <Link
-                to={link.to}
-                className="px-6 py-2 rounded-md transition-colors text-ink-600 dark:text-paper-200/70 hover:text-ink-900 dark:hover:text-paper-50"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
           {/* Page links — route-based navigation with an active state */}
           {pageLinks.map((link) => (
             <li key={link.to}>
               <NavLink
                 to={link.to}
+                end={link.to === '/'}
                 className={({ isActive }) =>
                   `px-6 py-2 rounded-md transition-colors ${
                     isActive
@@ -82,6 +62,17 @@ export default function Navbar({ theme, toggleTheme }) {
               >
                 {link.label}
               </NavLink>
+            </li>
+          ))}
+          {/* Contact scrolls to the landing-page section from any route. */}
+          {sectionLinks.map((link) => (
+            <li key={link.to}>
+              <Link
+                to={link.to}
+                className="px-6 py-2 rounded-md transition-colors text-ink-600 dark:text-paper-200/70 hover:text-ink-900 dark:hover:text-paper-50"
+              >
+                {link.label}
+              </Link>
             </li>
           ))}
         </ul>
@@ -133,22 +124,12 @@ export default function Navbar({ theme, toggleTheme }) {
         }`}
       >
         <ul className="flex flex-col px-4 pb-4 gap-1 font-sans text-[15px]">
-          {sectionLinks.map((link) => (
-            <li key={link.to}>
-              <Link
-                to={link.to}
-                onClick={() => setMenuOpen(false)}
-                className="block px-3 py-2.5 rounded-md transition-colors text-ink-600 dark:text-paper-200/70 hover:text-ink-900 dark:hover:text-paper-50"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
           {/* Page links — route-based navigation, also closes the dropdown */}
           {pageLinks.map((link) => (
             <li key={link.to}>
               <NavLink
                 to={link.to}
+                end={link.to === '/'}
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
                   `block px-3 py-2.5 rounded-md transition-colors ${
@@ -160,6 +141,17 @@ export default function Navbar({ theme, toggleTheme }) {
               >
                 {link.label}
               </NavLink>
+            </li>
+          ))}
+          {sectionLinks.map((link) => (
+            <li key={link.to}>
+              <Link
+                to={link.to}
+                onClick={() => setMenuOpen(false)}
+                className="block px-3 py-2.5 rounded-md transition-colors text-ink-600 dark:text-paper-200/70 hover:text-ink-900 dark:hover:text-paper-50"
+              >
+                {link.label}
+              </Link>
             </li>
           ))}
         </ul>
