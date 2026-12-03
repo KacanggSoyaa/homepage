@@ -1,7 +1,7 @@
 // CertificateCard.jsx — displays a single certificate in the certificates grid.
 // Props: { certificate } — an object with name, issuer, date, and link.
 
-import { AwardIcon, ExternalLinkIcon } from './Icons.jsx'
+import { AwardIcon, ExternalLinkIcon } from '../../components/Icons.jsx'
 
 export default function CertificateCard({ certificate }) {
   return (

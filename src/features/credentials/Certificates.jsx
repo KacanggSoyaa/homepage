@@ -2,9 +2,9 @@
 // Loads certificate data from data/certificates.js and renders each one as a
 // CertificateCard in a responsive 1/2/3-column grid.
 
-import { certificates } from '../data/certificates.js'
-import CertificateCard from '../components/CertificateCard.jsx'
-import ScrollReveal from '../components/ScrollReveal.jsx'
+import { certificates } from '../../data/certificates.js'
+import CertificateCard from './CertificateCard.jsx'
+import ScrollReveal from '../../components/ScrollReveal.jsx'
 
 export default function Certificates() {
   return (

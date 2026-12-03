@@ -4,8 +4,8 @@
 
 import { useState } from 'react'
 import emailjs from '@emailjs/browser'
-import { GithubIcon, LinkedinIcon, MailIcon, InstagramIcon } from '../components/Icons.jsx'
-import ScrollReveal from '../components/ScrollReveal.jsx'
+import { GithubIcon, LinkedinIcon, MailIcon, InstagramIcon } from '../../components/Icons.jsx'
+import ScrollReveal from '../../components/ScrollReveal.jsx'
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID

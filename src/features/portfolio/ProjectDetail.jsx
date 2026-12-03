@@ -1,9 +1,9 @@
 // ProjectDetail.jsx — an individual project page.
 
 import { Link, useParams } from 'react-router-dom'
-import ProjectArtwork from '../components/ProjectArtwork.jsx'
-import { projects } from '../data/projects.js'
-import { ExternalLinkIcon, GithubIcon } from '../components/Icons.jsx'
+import ProjectArtwork from './ProjectArtwork.jsx'
+import { projects } from '../../data/projects.js'
+import { ExternalLinkIcon, GithubIcon } from '../../components/Icons.jsx'
 
 export default function ProjectDetail() {
   const { slug } = useParams()

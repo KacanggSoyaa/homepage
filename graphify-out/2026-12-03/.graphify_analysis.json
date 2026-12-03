@@ -1,0 +1,263 @@
+{
+  "communities": {
+    "0": [
+      "src_components_icons_awardicon",
+      "src_components_icons_externallinkicon",
+      "src_components_icons_trophyicon",
+      "src_components_img_profilepicture",
+      "src_components_scrollreveal",
+      "src_components_scrollreveal_scrollreveal",
+      "src_data_achievements",
+      "src_data_achievements_achievements",
+      "src_data_achievements_rationale_4",
+      "src_data_certificates",
+      "src_data_certificates_certificates",
+      "src_data_certificates_rationale_4",
+      "src_data_skills",
+      "src_data_skills_skillgroups",
+      "src_features_about_about",
+      "src_features_about_about_about",
+      "src_features_credentials_achievementcard",
+      "src_features_credentials_achievementcard_achievementcard",
+      "src_features_credentials_achievements",
+      "src_features_credentials_achievements_achievements",
+      "src_features_credentials_certificatecard",
+      "src_features_credentials_certificatecard_certificatecard",
+      "src_features_credentials_certificates",
+      "src_features_credentials_certificates_certificates",
+      "src_features_home_home",
+      "src_features_home_home_home",
+      "src_features_portfolio_featuredwork_featuredwork",
+      "src_index",
+      "src_main",
+      "src_main_sections"
+    ],
+    "1": [
+      "src_app",
+      "src_app_app",
+      "src_app_backgroundstars",
+      "src_app_createbackgroundstars",
+      "src_app_pageof",
+      "src_components_icons_moonicon",
+      "src_components_icons_sunicon",
+      "src_components_navbar",
+      "src_components_navbar_navbar",
+      "src_components_navbar_pagelinks",
+      "src_components_particlefield",
+      "src_components_particlefield_clamp",
+      "src_components_particlefield_createparticles",
+      "src_components_particlefield_particlefield",
+      "src_data_projects",
+      "src_data_projects_projects",
+      "src_features_portfolio_featuredwork",
+      "src_features_portfolio_featuredwork_chartbars",
+      "src_features_portfolio_featuredwork_featuredproject",
+      "src_features_portfolio_projectartwork",
+      "src_features_portfolio_projectartwork_projectartwork",
+      "src_features_portfolio_projectcard",
+      "src_features_portfolio_projectcard_projectcard",
+      "src_features_portfolio_projectdetail",
+      "src_features_portfolio_projectdetail_projectdetail",
+      "src_features_portfolio_projects",
+      "src_features_portfolio_projects_projects"
+    ],
+    "2": [
+      "src_components_icons_chevrondownicon",
+      "src_components_icons_queueicon",
+      "src_features_music_music",
+      "src_features_music_music_fold",
+      "src_features_music_music_music",
+      "src_features_music_music_repeat_words",
+      "src_features_player_playercontext_formattime",
+      "src_features_player_playercontext_useplayer",
+      "src_features_player_playercontrols_nowplayingbars",
+      "src_features_player_playercontrols_rangefield",
+      "src_features_player_playercontrols_scrubber",
+      "src_features_player_playercontrols_volumecontrol",
+      "src_features_player_playerdock",
+      "src_features_player_playerdock_playerdock",
+      "src_features_player_playerdock_repeat_words",
+      "src_features_player_playersheet",
+      "src_features_player_playersheet_playersheet",
+      "src_features_player_playersheet_repeat_words",
+      "src_features_player_playlistswitcher",
+      "src_features_player_playlistswitcher_playlistswitcher",
+      "src_features_player_trackart",
+      "src_features_player_trackart_palettes",
+      "src_features_player_trackart_rand",
+      "src_features_player_trackart_trackart"
+    ],
+    "3": [
+      "src_components_img_bodyprofile",
+      "src_data_audio",
+      "src_data_audio_audio_base",
+      "src_data_audio_audiourl",
+      "src_data_audio_manifest",
+      "src_data_audio_manifest_library",
+      "src_data_playlist",
+      "src_data_playlist_byid",
+      "src_data_playlist_getplaylist",
+      "src_data_playlist_hasplaylist",
+      "src_data_playlist_humanize",
+      "src_data_playlist_playlistmeta",
+      "src_data_playlist_playlists",
+      "src_features_player_playercontext",
+      "src_features_player_playercontext_buildorder",
+      "src_features_player_playercontext_empty",
+      "src_features_player_playercontext_loadprefs",
+      "src_features_player_playercontext_playercontext",
+      "src_features_player_playercontext_playerprovider",
+      "src_features_player_playercontext_repeat_modes"
+    ],
+    "4": [
+      "src_components_icons",
+      "src_components_icons_closeicon",
+      "src_components_icons_nexticon",
+      "src_components_icons_pauseicon",
+      "src_components_icons_playicon",
+      "src_components_icons_previcon",
+      "src_components_icons_repeaticon",
+      "src_components_icons_searchicon",
+      "src_components_icons_shuffleicon",
+      "src_components_icons_volumeicon",
+      "src_components_icons_volumemuteicon",
+      "src_features_player_playercontrols",
+      "src_features_player_playercontrols_repeat_label",
+      "src_features_player_playercontrols_sizes",
+      "src_features_player_playercontrols_transport",
+      "src_features_player_tracksearch",
+      "src_features_player_tracksearch_tracksearch"
+    ],
+    "5": [
+      "src_components_footer",
+      "src_components_footer_footer",
+      "src_components_icons_githubicon",
+      "src_components_icons_instagramicon",
+      "src_components_icons_linkedinicon",
+      "src_components_icons_mailicon",
+      "src_features_contact_contact",
+      "src_features_contact_contact_contact"
+    ]
+  },
+  "cohesion": {
+    "0": 0.11724137931034483,
+    "1": 0.14245014245014245,
+    "2": 0.25,
+    "3": 0.14736842105263157,
+    "4": 0.25,
+    "5": 0.6428571428571429
+  },
+  "gods": [
+    {
+      "id": "src_features_music_music_music",
+      "label": "Music()",
+      "degree": 15
+    },
+    {
+      "id": "src_features_player_playercontrols_transport",
+      "label": "Transport()",
+      "degree": 14
+    },
+    {
+      "id": "src_features_player_playercontext_useplayer",
+      "label": "usePlayer()",
+      "degree": 13
+    },
+    {
+      "id": "src_app_app",
+      "label": "App()",
+      "degree": 12
+    },
+    {
+      "id": "src_components_scrollreveal_scrollreveal",
+      "label": "ScrollReveal()",
+      "degree": 11
+    },
+    {
+      "id": "src_features_player_playerdock_playerdock",
+      "label": "PlayerDock()",
+      "degree": 11
+    },
+    {
+      "id": "src_features_player_playersheet_playersheet",
+      "label": "PlayerSheet()",
+      "degree": 11
+    },
+    {
+      "id": "src_features_player_playercontrols_scrubber",
+      "label": "Scrubber()",
+      "degree": 10
+    },
+    {
+      "id": "src_components_icons_externallinkicon",
+      "label": "ExternalLinkIcon()",
+      "degree": 9
+    },
+    {
+      "id": "src_components_icons_queueicon",
+      "label": "QueueIcon()",
+      "degree": 9
+    }
+  ],
+  "surprises": [
+    {
+      "source": "App()",
+      "target": "Footer()",
+      "source_files": [
+        "src/App.jsx",
+        "src/components/Footer.jsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "App()",
+      "target": "About()",
+      "source_files": [
+        "src/App.jsx",
+        "src/features/about/About.jsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "App()",
+      "target": "Music()",
+      "source_files": [
+        "src/App.jsx",
+        "src/features/music/Music.jsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "App()",
+      "target": "PlayerProvider()",
+      "source_files": [
+        "src/App.jsx",
+        "src/features/player/PlayerContext.jsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "App()",
+      "target": "PlayerDock()",
+      "source_files": [
+        "src/App.jsx",
+        "src/features/player/PlayerDock.jsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    }
+  ],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

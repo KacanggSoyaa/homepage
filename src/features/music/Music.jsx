@@ -13,12 +13,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { usePlayer, formatTime } from '../player/PlayerContext.jsx'
-import TrackArt from '../components/TrackArt.jsx'
-import PlaylistSwitcher from '../components/PlaylistSwitcher.jsx'
-import TrackSearch from '../components/TrackSearch.jsx'
-import ScrollReveal from '../components/ScrollReveal.jsx'
-import { ExternalLinkIcon, QueueIcon } from '../components/Icons.jsx'
-import { NowPlayingBars, Scrubber, Transport } from '../components/PlayerControls.jsx'
+import TrackArt from '../player/TrackArt.jsx'
+import PlaylistSwitcher from '../player/PlaylistSwitcher.jsx'
+import TrackSearch from '../player/TrackSearch.jsx'
+import ScrollReveal from '../../components/ScrollReveal.jsx'
+import { ExternalLinkIcon, QueueIcon } from '../../components/Icons.jsx'
+import { NowPlayingBars, Scrubber, Transport } from '../player/PlayerControls.jsx'
 
 const REPEAT_WORDS = {
   off: 'stops at the end',

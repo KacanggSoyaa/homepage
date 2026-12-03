@@ -7,12 +7,12 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import ParticleField from './components/ParticleField.jsx'
-import PlayerDock from './components/PlayerDock.jsx'
-import { PlayerProvider } from './player/PlayerContext.jsx'
-import About from './pages/About.jsx'
-import Music from './pages/Music.jsx'
-import Projects from './pages/Projects.jsx'
-import ProjectDetail from './pages/ProjectDetail.jsx'
+import PlayerDock from './features/player/PlayerDock.jsx'
+import { PlayerProvider } from './features/player/PlayerContext.jsx'
+import About from './features/about/About.jsx'
+import Music from './features/music/Music.jsx'
+import Projects from './features/portfolio/Projects.jsx'
+import ProjectDetail from './features/portfolio/ProjectDetail.jsx'
 
 // Playlist paths share a page so changing playlists preserves the scroll
 // position. Project detail routes are separate pages and should start at top.

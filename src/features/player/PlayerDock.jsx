@@ -17,10 +17,10 @@
 
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { formatTime, usePlayer } from '../player/PlayerContext.jsx'
+import { formatTime, usePlayer } from './PlayerContext.jsx'
 import TrackArt from './TrackArt.jsx'
 import PlayerSheet from './PlayerSheet.jsx'
-import { QueueIcon } from './Icons.jsx'
+import { QueueIcon } from '../../components/Icons.jsx'
 import { Scrubber, Transport, VolumeControl } from './PlayerControls.jsx'
 
 // Fixed pixel heights, mirrored by the spacer so the layout never jumps and

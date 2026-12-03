@@ -1,7 +1,7 @@
 // Projects.jsx — the dedicated visual index of the portfolio projects.
 
-import { projects } from '../data/projects.js'
-import ProjectCard from '../components/ProjectCard.jsx'
+import { projects } from '../../data/projects.js'
+import ProjectCard from './ProjectCard.jsx'
 
 export default function Projects() {
   return (

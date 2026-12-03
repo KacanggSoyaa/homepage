@@ -11,8 +11,8 @@
 // which can now be a different one.
 
 import { Link } from 'react-router-dom'
-import { usePlayer } from '../player/PlayerContext.jsx'
-import { QueueIcon } from './Icons.jsx'
+import { usePlayer } from './PlayerContext.jsx'
+import { QueueIcon } from '../../components/Icons.jsx'
 
 export default function PlaylistSwitcher({ className = '', viewingId = null }) {
   const { playlists, activeId } = usePlayer()

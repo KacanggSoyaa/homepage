@@ -2,9 +2,9 @@
 // Displays a bio, skill groups (loaded from data/skills.js), and an education
 // section. Skills render as bordered pill badges grouped by category label.
 
-import { skillGroups } from '../data/skills.js'
-import ScrollReveal from '../components/ScrollReveal.jsx'
-import photo from '../components/img/profilePicture.jpg'
+import { skillGroups } from '../../data/skills.js'
+import ScrollReveal from '../../components/ScrollReveal.jsx'
+import photo from '../../components/img/profilePicture.jpg'
 
 export default function About() {
   return (

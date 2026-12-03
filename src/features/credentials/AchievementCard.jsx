@@ -1,7 +1,7 @@
 // AchievementCard.jsx — displays a single achievement in the achievements grid.
 // Props: { achievement } — an object with title, description, date, and link.
 
-import { TrophyIcon, ExternalLinkIcon } from './Icons.jsx'
+import { TrophyIcon, ExternalLinkIcon } from '../../components/Icons.jsx'
 
 export default function AchievementCard({ achievement }) {
   return (

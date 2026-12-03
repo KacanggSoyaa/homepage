@@ -1,5 +1,15 @@
-# Exclude dependencies, build output, and graph output from the knowledge graph.
+# Keep the graph focused on application code.
 node_modules/
 dist/
 .vite/
 graphify-out/
+
+# Build/CI/tooling, not app architecture.
+.github/
+scripts/
+.agents/
+.opencode/
+package.json
+package-lock.json
+skills-lock.json
+vite.config.js

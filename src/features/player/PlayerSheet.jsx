@@ -13,10 +13,10 @@
 
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { formatTime, usePlayer } from '../player/PlayerContext.jsx'
+import { formatTime, usePlayer } from './PlayerContext.jsx'
 import TrackArt from './TrackArt.jsx'
 import { Scrubber, Transport, VolumeControl } from './PlayerControls.jsx'
-import { ChevronDownIcon, QueueIcon } from './Icons.jsx'
+import { ChevronDownIcon, QueueIcon } from '../../components/Icons.jsx'
 
 // Plain-language readout of the two mode toggles, since a "1" on the repeat icon
 // is not self-explanatory. Same phrasing as the one on the /music page.

@@ -12,7 +12,7 @@
 // caret at the top of the document.
 
 import { useId, useRef } from 'react'
-import { CloseIcon, SearchIcon } from './Icons.jsx'
+import { CloseIcon, SearchIcon } from '../../components/Icons.jsx'
 
 export default function TrackSearch({ value, onChange, className = '' }) {
   // A real <label> rather than an aria-label: it names the field for a screen

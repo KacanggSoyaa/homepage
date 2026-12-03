@@ -2,9 +2,9 @@
 // Loads achievement data from data/achievements.js and renders each one as an
 // AchievementCard in a responsive 1/2/3-column grid.
 
-import { achievements } from '../data/achievements.js'
-import AchievementCard from '../components/AchievementCard.jsx'
-import ScrollReveal from '../components/ScrollReveal.jsx'
+import { achievements } from '../../data/achievements.js'
+import AchievementCard from './AchievementCard.jsx'
+import ScrollReveal from '../../components/ScrollReveal.jsx'
 
 export default function Achievements() {
   return (

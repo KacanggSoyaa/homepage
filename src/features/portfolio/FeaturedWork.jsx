@@ -1,7 +1,7 @@
 // FeaturedWork.jsx — homepage preview of the Money Tracker project.
 
 import { Link } from 'react-router-dom'
-import { projects } from '../data/projects.js'
+import { projects } from '../../data/projects.js'
 
 const featuredProject = projects.find((project) => project.slug === 'money-tracker')
 

@@ -26,7 +26,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import { getPlaylist, playlists } from '../data/playlist.js'
+import { getPlaylist, playlists } from '../../data/playlist.js'
 
 const PlayerContext = createContext(null)
 

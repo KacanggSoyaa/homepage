@@ -4,7 +4,7 @@
 // Everything here reads from PlayerContext; none of it owns audio state.
 
 import { useState } from 'react'
-import { formatTime, usePlayer } from '../player/PlayerContext.jsx'
+import { formatTime, usePlayer } from './PlayerContext.jsx'
 import {
   NextIcon,
   PauseIcon,
@@ -14,7 +14,7 @@ import {
   ShuffleIcon,
   VolumeIcon,
   VolumeMuteIcon,
-} from './Icons.jsx'
+} from '../../components/Icons.jsx'
 
 // Button and icon dimensions per transport size. "sm" is the dock, "md" the
 // full-size control row on the music page. The dock's sizes step down below
