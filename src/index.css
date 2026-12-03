@@ -744,14 +744,14 @@
     min-height: 35rem;
     place-items: center;
     perspective: 1200px;
-    transform-style: preserve-3d;
+    transform-style: flat;
   }
 
   .featured-work__orb {
     position: absolute;
+    z-index: 0;
     width: clamp(15rem, 34vw, 25rem);
     aspect-ratio: 1;
-    border: 1px solid rgba(82, 211, 229, 0.28);
     border-radius: 50%;
     background:
       radial-gradient(circle at 42% 42%, rgba(82, 211, 229, 0.3), transparent 10%),
@@ -761,27 +761,8 @@
       inset 0 0 3rem rgba(82, 211, 229, 0.08),
       0 0 5rem rgba(79, 126, 255, 0.12);
     transform: translate3d(-8%, -2%, -16rem) rotateX(62deg) rotateZ(-24deg);
-    transform-style: preserve-3d;
+    transform-style: flat;
     animation: featured-orb-drift 14s ease-in-out infinite;
-  }
-
-  .featured-work__orb::before,
-  .featured-work__orb::after {
-    position: absolute;
-    inset: 12%;
-    border: 1px solid rgba(82, 211, 229, 0.2);
-    border-radius: 50%;
-    content: "";
-    transform: rotateY(62deg) rotateZ(0);
-    animation: featured-orbit-spin 18s linear infinite;
-  }
-
-  .featured-work__orb::after {
-    inset: 0;
-    border-color: rgba(131, 165, 255, 0.17);
-    transform: rotateX(65deg) rotateZ(52deg);
-    animation-direction: reverse;
-    animation-duration: 24s;
   }
 
   .featured-work__orb-node {
@@ -917,7 +898,8 @@
       inset -0.3rem 0 0.35rem rgba(255, 255, 255, 0.16),
       inset 0 0 0 1px rgba(0, 0, 0, 0.7);
     transform: translate3d(0, 0, 2rem) rotateY(-16deg) rotateX(6deg) rotateZ(-5deg);
-    transform-style: preserve-3d;
+    transform-style: flat;
+    isolation: isolate;
     animation: featured-phone-float 6s ease-in-out infinite;
     transition: filter 450ms ease;
   }
@@ -999,12 +981,6 @@
     }
     50% {
       transform: translate3d(-5%, 2%, -15rem) rotateX(58deg) rotateZ(-8deg);
-    }
-  }
-
-  @keyframes featured-orbit-spin {
-    to {
-      transform: rotateY(62deg) rotateZ(360deg);
     }
   }
 
@@ -1317,8 +1293,6 @@
 
   @media (prefers-reduced-motion: reduce) {
     .featured-work__orb,
-    .featured-work__orb::before,
-    .featured-work__orb::after,
     .featured-work__orb-node,
     .featured-phone,
     .featured-phone__layer,
