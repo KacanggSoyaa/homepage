@@ -1948,12 +1948,12 @@ textarea:-webkit-autofill:focus {
   }
 }
 
-/* Honors dialog: text-only entries alternating around a central line. */
-.honors-dialog__accent {
+/* Honors page: text-only entries alternating around a central line. */
+.honors-accent {
   color: var(--color-blue-dark);
 }
 
-.dark .honors-dialog__accent {
+.dark .honors-accent {
   color: var(--color-cyan);
 }
 
