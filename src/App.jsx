@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
+import CustomCursor from './components/CustomCursor.jsx'
 import ParticleField from './components/ParticleField.jsx'
 import PlayerDock from './features/player/PlayerDock.jsx'
 import { PlayerProvider } from './features/player/PlayerContext.jsx'
@@ -217,6 +218,7 @@ export default function App({ sections }) {
             in-flow spacer so the fixed bar never covers the footer. */}
         <PlayerDock />
       </div>
+      <CustomCursor />
     </PlayerProvider>
   )
 }
