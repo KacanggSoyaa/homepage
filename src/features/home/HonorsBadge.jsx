@@ -6,7 +6,10 @@ import { achievements } from '../../data/achievements.js'
 import { CloseIcon, LaurelIcon } from '../../components/Icons.jsx'
 
 // Only entries with a kind are ready to show; the placeholder rows stay out.
-const honors = achievements.filter((achievement) => achievement.kind)
+// Newest first puts the current year at the top of the timeline.
+const honors = achievements
+  .filter((achievement) => achievement.kind)
+  .sort((a, b) => b.date.localeCompare(a.date))
 const years = [...new Set(honors.map((achievement) => achievement.date))].sort()
 const yearLabel = years.length
   ? `${years[0]} – ${years.length > 1 ? years[years.length - 1] : 'Present'}`
@@ -79,77 +82,77 @@ export default function HonorsBadge() {
           <div
             onClick={() => setOpen(false)}
             aria-hidden="true"
-            className="absolute inset-0 bg-ink-950/55 dark:bg-space-950/80 backdrop-blur-sm"
+            className="absolute inset-0 bg-ink-950/60 dark:bg-space-950/85 backdrop-blur-sm"
           />
 
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="honors-dialog-title"
-            className="relative w-full sm:max-w-xl max-h-[100dvh] sm:max-h-[88dvh]
+            className="relative w-full max-w-5xl max-h-[100dvh] sm:max-h-[90dvh]
                        overflow-y-auto overscroll-contain feed-scroll
-                       bg-paper-100 dark:bg-space-900
+                       bg-paper-100 dark:bg-space-950
                        border-ink-200/20 dark:border-paper-50/10 border
-                       rounded-t-2xl sm:rounded-2xl
+                       rounded-t-3xl sm:rounded-3xl
                        shadow-2xl shadow-ink-950/25 dark:shadow-black/60
                        animate-sheet-rise"
           >
-            <div className="flex items-start justify-between gap-4 px-6 pt-6 sm:px-8">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">
-                  Honors &amp; Leadership
-                </p>
-                <h2
-                  id="honors-dialog-title"
-                  className="mt-2 font-display text-2xl font-medium tracking-tight sm:text-3xl"
-                >
-                  Milestones so far
-                </h2>
-                <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink-600 dark:text-paper-200/65">
-                  Leadership roles and competition results from my studies, with
-                  more to come.
-                </p>
-              </div>
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close honors and leadership"
+              className="absolute right-4 top-4 z-10 w-10 h-10 flex items-center justify-center rounded-full
+                         text-ink-600 dark:text-paper-200/60
+                         hover:text-blue hover:bg-ink-900/5 dark:hover:text-cyan dark:hover:bg-paper-50/5
+                         transition-colors"
+            >
+              <CloseIcon />
+            </button>
 
-              <button
-                ref={closeRef}
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="Close honors and leadership"
-                className="w-9 h-9 -mr-2 flex items-center justify-center rounded-full
-                           text-ink-600 dark:text-paper-200/60
-                           hover:text-blue hover:bg-ink-900/5 dark:hover:bg-paper-50/5
-                           transition-colors shrink-0"
+            <header className="px-6 pb-5 pt-12 text-center sm:px-10 sm:pb-7 sm:pt-14">
+              <h2
+                id="honors-dialog-title"
+                className="font-display text-4xl font-medium tracking-tight sm:text-5xl"
               >
-                <CloseIcon />
-              </button>
-            </div>
+                Honors &amp; <span className="honors-dialog__accent">Leadership</span>
+              </h2>
+              <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink-600 dark:text-paper-200/70 sm:text-base">
+                Leadership roles, academic honors and competition results from my
+                studies, with more to come.
+              </p>
+            </header>
 
-            <ol className="mt-7 border-l border-ink-200/30 dark:border-paper-50/15 px-6 pb-8 ml-8 sm:px-8 sm:ml-10">
-              {honors.map((achievement) => (
-                <li key={achievement.id} className="relative pb-8 pl-6 last:pb-0">
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[1.82rem] top-1.5 size-2.5 rounded-full
-                               border border-cyan bg-paper-100 dark:bg-space-900
-                               shadow-[0_0_12px_rgba(82,211,229,0.55)]"
-                  />
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em]">
-                    <span className="text-cyan">{achievement.date}</span>
-                    <span className="text-ink-600/40 dark:text-paper-200/30">/</span>
-                    <span className="text-ink-600 dark:text-paper-200/60">
-                      {achievement.kind}
-                    </span>
-                  </div>
-                  <h3 className="mt-2 font-display text-lg font-medium leading-snug">
-                    {achievement.title}
-                  </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-600 dark:text-paper-200/70">
-                    {achievement.description}
-                  </p>
-                </li>
-              ))}
-            </ol>
+            <div className="px-5 pb-10 sm:px-10 sm:pb-12">
+              <ol className="honors-timeline">
+                {honors.map((achievement, index) => (
+                  <li
+                    key={achievement.id}
+                    className={`honors-entry honors-entry--${
+                      index % 2 === 0 ? 'right' : 'left'
+                    }`}
+                  >
+                    <span className="honors-entry__node" aria-hidden="true" />
+
+                    <article className="honors-entry__card">
+                      <div className="honors-entry__stars" aria-hidden="true">
+                        {Array.from({ length: 5 }, (_, star) => (
+                          <span key={star}>★</span>
+                        ))}
+                      </div>
+                      <h3 className="honors-entry__award">{achievement.title}</h3>
+                      <span className="honors-entry__project">
+                        {achievement.kind}
+                      </span>
+                      <p className="honors-entry__desc">
+                        {achievement.description}
+                      </p>
+                      <span className="honors-entry__year">{achievement.date}</span>
+                    </article>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       )}
