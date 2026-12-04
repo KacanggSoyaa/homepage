@@ -1838,7 +1838,10 @@
 .honors-badge__laurel {
   color: var(--color-blue);
   opacity: 0.85;
-  transition: opacity 260ms ease;
+  filter: drop-shadow(0 0 0.3rem rgba(79, 126, 255, 0.35));
+  transition:
+    opacity 260ms ease,
+    filter 260ms ease;
 }
 
 .honors-badge__laurel--right {
@@ -1847,10 +1850,16 @@
 
 .honors-badge:hover .honors-badge__laurel {
   opacity: 1;
+  filter: drop-shadow(0 0 0.5rem rgba(79, 126, 255, 0.65));
 }
 
 .dark .honors-badge__laurel {
   color: var(--color-cyan);
+  filter: drop-shadow(0 0 0.35rem rgba(82, 211, 229, 0.45));
+}
+
+.dark .honors-badge:hover .honors-badge__laurel {
+  filter: drop-shadow(0 0 0.55rem rgba(82, 211, 229, 0.8));
 }
 
 .honors-badge__inner {
@@ -1866,11 +1875,13 @@
   color: var(--color-blue);
   font-size: 0.55rem;
   line-height: 1;
+  filter: drop-shadow(0 0 0.3rem rgba(79, 126, 255, 0.4));
 }
 
 .dark .honors-badge__stars {
   color: var(--color-cyan);
   text-shadow: 0 0 0.6rem rgba(82, 211, 229, 0.6);
+  filter: drop-shadow(0 0 0.4rem rgba(82, 211, 229, 0.55));
 }
 
 .honors-badge__title {
@@ -1879,6 +1890,11 @@
   letter-spacing: 0.13em;
   line-height: 1.3;
   text-transform: uppercase;
+  text-shadow: 0 0 0.7rem rgba(79, 126, 255, 0.18);
+}
+
+.dark .honors-badge__title {
+  text-shadow: 0 0 0.8rem rgba(82, 211, 229, 0.3);
 }
 
 .honors-badge__years {
