@@ -19,7 +19,7 @@ export default function HonorsPopup({ onClose, closeRef }) {
       aria-modal="true"
       aria-labelledby="honors-title"
       className="fixed inset-0 z-[80] overflow-y-auto overscroll-contain feed-scroll
-                 bg-paper-50 dark:bg-space-950"
+                 bg-paper-50 dark:bg-space-950 animate-sheet-fade"
     >
       <button
         ref={closeRef}
@@ -33,7 +33,7 @@ export default function HonorsPopup({ onClose, closeRef }) {
         <CloseIcon />
       </button>
 
-      <section className="relative min-h-[100svh] py-16 sm:py-20">
+      <section className="relative min-h-[100svh] py-16 sm:py-20 animate-sheet-rise">
         <div className="container-page">
           <header className="text-center">
             <h1
