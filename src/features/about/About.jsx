@@ -83,36 +83,42 @@ export default function About() {
                 <p className="font-display text-2xl font-medium text-white sm:text-3xl">
                   Danis Nazri
                 </p>
-                <p className="mt-1 font-mono text-xs uppercase tracking-[0.16em] text-paper-50/65">
+                <p className="mt-1 font-mono text-xs uppercase tracking-[0.16em] text-paper-50/80">
                   IT student · Kuala Lumpur
                 </p>
               </div>
             </div>
           </ScrollReveal>
 
-          <ScrollReveal delay={100}>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">
-              01 / A little about me
-            </p>
-            <h2 className="mt-4 font-display text-3xl font-medium tracking-tight sm:text-4xl">
-              Curious about how things work—and how to make them useful.
-            </h2>
-            <div className="mt-6 space-y-5 text-base leading-relaxed text-ink-700 dark:text-paper-200/70">
-              <p>
-                I enjoy learning through projects, from building websites to
-                exploring mobile app development. Working on each idea gives me
-                a chance to practise new tools and solve problems step by step.
+          <ScrollReveal delay={100} className="relative">
+            <div
+              aria-hidden="true"
+              className="glass absolute -inset-4 rounded-3xl border border-ink-200/15 dark:border-paper-50/15 sm:-inset-6"
+            />
+            <div className="relative">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">
+                01 / A little about me
               </p>
-              <p>
-                College has helped me become more confident speaking up and
-                working with others. Through the IT club, I’m continuing to
-                develop my teamwork and time-management skills.
-              </p>
-              <p>
-                Outside tech, I love spending time outdoors—hiking, camping, or
-                taking a walk helps me recharge. I enjoy meeting people, and I
-                also value quiet time to reflect.
-              </p>
+              <h2 className="mt-4 font-display text-3xl font-medium tracking-tight sm:text-4xl">
+                Curious about how things work—and how to make them useful.
+              </h2>
+              <div className="mt-6 space-y-5 text-base leading-relaxed text-ink-700 dark:text-paper-200/80">
+                <p>
+                  I enjoy learning through projects, from building websites to
+                  exploring mobile app development. Working on each idea gives me
+                  a chance to practise new tools and solve problems step by step.
+                </p>
+                <p>
+                  College has helped me become more confident speaking up and
+                  working with others. Through the IT club, I’m continuing to
+                  develop my teamwork and time-management skills.
+                </p>
+                <p>
+                  Outside tech, I love spending time outdoors—hiking, camping, or
+                  taking a walk helps me recharge. I enjoy meeting people, and I
+                  also value quiet time to reflect.
+                </p>
+              </div>
             </div>
           </ScrollReveal>
         </div>
@@ -185,8 +191,8 @@ export default function About() {
           <div className="grid gap-4 md:grid-cols-3">
             {skillGroups.map((group, index) => (
               <ScrollReveal key={group.label} delay={index * 80}>
-                <div className="h-full rounded-2xl border border-ink-200/15 bg-ink-950/[0.025] p-5 dark:border-paper-50/10 dark:bg-paper-50/[0.025] sm:p-6">
-                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-600 dark:text-paper-200/50">
+                <div className="h-full glass rounded-2xl border border-ink-200/15 p-5 dark:border-paper-50/15 sm:p-6">
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-600 dark:text-paper-200/65">
                     {group.label}
                   </p>
                   <ul className="mt-5 flex flex-wrap gap-2">
@@ -231,15 +237,15 @@ export default function About() {
               <ScrollReveal key={project.id} delay={index * 80}>
                 <Link
                   to={`/projects/${project.slug}`}
-                  className="group flex h-full flex-col rounded-2xl border border-ink-200/15 bg-ink-950/[0.025] p-5 transition-colors hover:border-blue/50 dark:border-paper-50/10 dark:bg-paper-50/[0.025] dark:hover:border-cyan/40 sm:p-6"
+                  className="group flex h-full flex-col glass rounded-2xl border border-ink-200/15 p-5 transition-colors hover:border-blue/50 dark:border-paper-50/15 dark:hover:border-cyan/40 sm:p-6"
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-600 dark:text-paper-200/45">
+                    <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-600 dark:text-paper-200/65">
                       {project.category}
                     </p>
                     <span
                       aria-hidden="true"
-                      className="flex size-8 shrink-0 items-center justify-center rounded-full border border-ink-200/20 text-ink-700 transition-colors group-hover:border-blue group-hover:text-blue dark:border-paper-50/15 dark:text-paper-50/70 dark:group-hover:border-cyan dark:group-hover:text-cyan"
+                      className="flex size-8 shrink-0 items-center justify-center rounded-full border border-ink-200/20 text-ink-700 transition-colors group-hover:border-blue group-hover:text-blue dark:border-paper-50/20 dark:text-paper-50/85 dark:group-hover:border-cyan dark:group-hover:text-cyan"
                     >
                       ↗
                     </span>
@@ -247,14 +253,14 @@ export default function About() {
                   <h3 className="mt-8 font-display text-xl font-medium tracking-tight transition-colors group-hover:text-blue dark:group-hover:text-cyan">
                     {project.title}
                   </h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-700 dark:text-paper-200/65">
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-700 dark:text-paper-200/80">
                     {project.description}
                   </p>
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {project.stack.slice(0, 3).map((item) => (
                       <li
                         key={item}
-                        className="rounded-full border border-ink-200/15 px-2.5 py-1 font-mono text-[10px] text-ink-600 dark:border-paper-50/10 dark:text-paper-200/55"
+                        className="rounded-full border border-ink-200/15 px-2.5 py-1 font-mono text-[10px] text-ink-600 dark:border-paper-50/15 dark:text-paper-200/70"
                       >
                         {item}
                       </li>
