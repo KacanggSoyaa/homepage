@@ -79,6 +79,12 @@
   /* Enable smooth scrolling for in-page anchor links (e.g. #projects) */
   html {
     scroll-behavior: smooth;
+    /* Match native controls, scrollbars and autofill to the active theme. */
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   /* Neutral surfaces let the portfolio typography and project content lead. */
@@ -113,6 +119,31 @@
     outline: 2px solid #4F7EFF;
     outline-offset: 2px;
   }
+}
+
+/* Browser autofill paints its own opaque background that cannot be
+   overridden. A long background-color transition holds our transparent
+   field instead. Unlayered so it beats the fields' `transition-colors`. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-ink-900) !important;
+  background-color: transparent !important;
+  caret-color: var(--color-ink-900);
+  transition: background-color 9999s ease-in-out;
+}
+
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover,
+.dark input:-webkit-autofill:focus,
+.dark textarea:-webkit-autofill,
+.dark textarea:-webkit-autofill:hover,
+.dark textarea:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-paper-50) !important;
+  caret-color: var(--color-paper-50);
 }
 
 @keyframes star-drift-far {
