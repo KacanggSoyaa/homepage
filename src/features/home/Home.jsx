@@ -1,6 +1,7 @@
 // Home.jsx — the typographic introduction and primary paths into the portfolio.
 
 import { Link } from 'react-router-dom'
+import HonorsBadge from './HonorsBadge.jsx'
 
 export default function Home() {
   return (
@@ -42,6 +43,8 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      <HonorsBadge />
     </section>
   )
 }

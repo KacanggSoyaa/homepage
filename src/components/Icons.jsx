@@ -61,6 +61,27 @@ export const AwardIcon = (props) => (
   </svg>
 )
 
+// Laurel branch — the honors badge uses two branches, one mirrored.
+export const LaurelIcon = (props) => (
+  <svg
+    viewBox="0 0 32 72"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    width="22"
+    height="50"
+    {...props}
+  >
+    <path d="M24 69c-9-9-13-21-12-33C13 24 18 13 27 4" />
+    <path d="M14 35C9.5 34 6.5 31 5 26c4.8.2 8 3 9 9Z" fill="currentColor" fillOpacity=".16" />
+    <path d="M16 48c-4.5-1-7.5-4-9-9 4.8.2 8 3 9 9Z" fill="currentColor" fillOpacity=".16" />
+    <path d="M20 23c-1-4.7 0-8.7 3-12 2.2 4 1.8 8-1 12Z" fill="currentColor" fillOpacity=".16" />
+    <path d="M18.5 60c-3.5-3-5.5-6.5-6-10.5 4.4 1.5 6.7 5 7.5 10.5Z" fill="currentColor" fillOpacity=".16" />
+  </svg>
+)
+
 // Trophy icon — used on achievement cards, stroke-based, default 28x28
 export const TrophyIcon = (props) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" width="28" height="28" {...props}>
