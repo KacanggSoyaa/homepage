@@ -1,6 +1,7 @@
 // Home.jsx — the typographic introduction and primary paths into the portfolio.
 
 import { Link } from 'react-router-dom'
+import ResumeLink from '../../components/ResumeLink.jsx'
 import HonorsBadge from './HonorsBadge.jsx'
 
 export default function Home() {
@@ -40,6 +41,7 @@ export default function Home() {
             >
               Contact
             </a>
+            <ResumeLink />
           </div>
         </div>
       </div>

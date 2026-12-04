@@ -1,6 +1,7 @@
 // About.jsx — personal story, background, skills, and selected projects.
 
 import { Link } from 'react-router-dom'
+import ResumeLink from '../../components/ResumeLink.jsx'
 import ScrollReveal from '../../components/ScrollReveal.jsx'
 import photo from '../../components/img/profilePicture.jpg'
 import { projects } from '../../data/projects.js'
@@ -66,6 +67,7 @@ export default function About() {
             >
               Get in touch
             </Link>
+            <ResumeLink />
           </div>
         </ScrollReveal>
 
