@@ -1,6 +1,6 @@
 // Contact.jsx — the contact section (anchored at #contact).
-// Shows quick links (email/social) and a contact form. Uses EmailJS to
-// deliver messages directly to the inbox.
+// Two-column layout: an intro with direct links on the left, and the
+// EmailJS-backed form on the right, both inside one glass card.
 
 import { useState } from 'react'
 import emailjs from '@emailjs/browser'
@@ -11,8 +11,13 @@ const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
 const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 
+const projectTypes = ['Website', 'Mobile app', 'Other']
+
+const fieldClass =
+  'w-full border-0 border-b border-ink-200/40 bg-transparent py-3 text-base text-ink-900 outline-none transition-colors placeholder:text-ink-600/45 focus:border-blue dark:border-paper-50/25 dark:text-paper-50 dark:placeholder:text-paper-200/40 dark:focus:border-cyan'
+
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', projectType: '', message: '' })
   const [sent, setSent] = useState(false)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState(null)
@@ -33,13 +38,14 @@ export default function Contact() {
         {
           from_name: form.name,
           from_email: form.email,
+          project_type: form.projectType || 'Not specified',
           message: form.message,
           to_email: 'kacanggsoyaa18@gmail.com',
         },
         PUBLIC_KEY,
       )
       setSent(true)
-      setForm({ name: '', email: '', message: '' })
+      setForm({ name: '', email: '', projectType: '', message: '' })
     } catch (err) {
       console.error('Email send failed:', err, err?.text)
       setError(err?.text || 'Failed to send message. Please try again later.')
@@ -49,109 +55,159 @@ export default function Contact() {
   }
 
   return (
-    // Section with id="contact" for anchor scrolling from the navbar
-    <section id="contact" className="container-page py-16 sm:py-20 max-w-2xl">
-      {/* Section heading with terminal-style "~/contact" prompt */}
+    <section id="contact" className="container-page relative z-10 py-16 sm:py-24">
       <ScrollReveal>
-        <p className="prompt font-mono text-sm text-blue mb-2 dark:text-blue">contact</p>
-        <h1 className="text-3xl font-mono font-semibold mb-3 dark:text-glow-blue">Let's talk</h1>
-        <p className="text-ink-700 dark:text-paper-200/80 mb-10">
-          Reach out directly, or send a message below.
-        </p>
-      </ScrollReveal>
+        <div className="glass mx-auto w-full max-w-6xl rounded-[2rem] border border-ink-200/15 p-6 dark:border-paper-50/15 sm:p-10 lg:p-12">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-cyan">
+                Let’s begin!
+              </p>
+              <h2 className="mt-4 font-display text-[clamp(2.2rem,4vw,3.2rem)] font-medium leading-[1.12] tracking-[-0.03em]">
+                Have an exciting project?
+                <span className="mt-1 block">Let’s talk about it!</span>
+              </h2>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-ink-700 dark:text-paper-200/75">
+                Outline the idea you’d like to see built. I’ll get back to you as
+                soon as I can.
+              </p>
 
-      {/* Social media / email quick-links row */}
-      <ScrollReveal delay={100}>
-        <div className="flex flex-wrap items-center gap-5 mb-10">
-          <a href="mailto:kacanggsoyaa18@gmail.com" className="flex items-center gap-2 font-mono text-sm text-ink-700 dark:text-paper-200/80 hover:text-blue transition-colors">
-            <MailIcon /> email
-          </a>
-          <a href="https://github.com/KacanggSoyaa" className="flex items-center gap-2 font-mono text-sm text-ink-700 dark:text-paper-200/80 hover:text-blue transition-colors">
-            <GithubIcon width="18" height="18" /> github
-          </a>
-          <a href="https://www.linkedin.com/in/danisnazri" className="flex items-center gap-2 font-mono text-sm text-ink-700 dark:text-paper-200/80 hover:text-blue transition-colors">
-            <LinkedinIcon width="18" height="18" /> linkedin
-          </a>
-          <a href="https://www.instagram.com/dnazzry_" className="flex items-center gap-2 font-mono text-sm text-ink-700 dark:text-paper-200/80 hover:text-blue transition-colors">
-            <InstagramIcon width="18" height="18" /> instagram
-          </a>
+              <hr className="mt-7 h-[3px] w-16 rounded-full border-0 bg-gradient-to-r from-blue to-cyan shadow-[0_0_10px_rgba(82,211,229,0.5)]" />
+
+              <div className="mt-7">
+                <a
+                  href="mailto:kacanggsoyaa18@gmail.com"
+                  className="break-all font-display text-xl font-medium tracking-tight transition-colors hover:text-blue dark:hover:text-cyan sm:text-2xl"
+                >
+                  kacanggsoyaa18@gmail.com
+                </a>
+
+                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <a
+                    href="https://github.com/KacanggSoyaa"
+                    className="flex items-center gap-2 font-mono text-xs text-ink-700 transition-colors hover:text-blue dark:text-paper-200/70 dark:hover:text-cyan"
+                  >
+                    <GithubIcon width="16" height="16" /> github
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/danisnazri"
+                    className="flex items-center gap-2 font-mono text-xs text-ink-700 transition-colors hover:text-blue dark:text-paper-200/70 dark:hover:text-cyan"
+                  >
+                    <LinkedinIcon width="16" height="16" /> linkedin
+                  </a>
+                  <a
+                    href="https://www.instagram.com/dnazzry_"
+                    className="flex items-center gap-2 font-mono text-xs text-ink-700 transition-colors hover:text-blue dark:text-paper-200/70 dark:hover:text-cyan"
+                  >
+                    <InstagramIcon width="16" height="16" /> instagram
+                  </a>
+                  <a
+                    href="mailto:kacanggsoyaa18@gmail.com"
+                    className="flex items-center gap-2 font-mono text-xs text-ink-700 transition-colors hover:text-blue dark:text-paper-200/70 dark:hover:text-cyan"
+                  >
+                    <MailIcon width="16" height="16" /> email
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-7">
+              <div className="grid gap-6 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="name" className="sr-only">
+                    Name
+                  </label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Name"
+                    value={form.name}
+                    onChange={handleChange}
+                    className={fieldClass}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="email" className="sr-only">
+                    Email address
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="Email address"
+                    value={form.email}
+                    onChange={handleChange}
+                    className={fieldClass}
+                  />
+                </div>
+              </div>
+
+              <fieldset>
+                <legend className="sr-only">How can I help?</legend>
+                <p className="text-base text-ink-700 dark:text-paper-200/75" aria-hidden="true">
+                  How can I help?
+                </p>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  {projectTypes.map((type) => (
+                    <label
+                      key={type}
+                      className={`cursor-pointer rounded-full border px-5 py-2.5 text-sm font-medium transition-colors focus-within:ring-2 focus-within:ring-cyan/70 focus-within:ring-offset-2 focus-within:ring-offset-transparent ${
+                        form.projectType === type
+                          ? 'border-cyan bg-cyan text-space-950'
+                          : 'border-ink-200/30 text-ink-700 hover:border-cyan dark:border-paper-50/25 dark:text-paper-200/80'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="projectType"
+                        value={type}
+                        checked={form.projectType === type}
+                        onChange={handleChange}
+                        className="sr-only"
+                      />
+                      {type}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <div>
+                <label htmlFor="message" className="sr-only">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Tell me about your ideas."
+                  value={form.message}
+                  onChange={handleChange}
+                  className={`${fieldClass} resize-none`}
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={sending}
+                className="w-full rounded-full bg-gradient-to-r from-blue via-cyan to-blue bg-[length:200%_100%] bg-left px-8 py-3.5 text-base font-medium text-white transition-all duration-500 hover:bg-right hover:-translate-y-0.5 hover:shadow-lg hover:shadow-cyan/25 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {sending ? 'Sending…' : 'Send message'}
+              </button>
+
+              {sent && (
+                <p className="font-mono text-sm text-cyan">
+                  Message sent! I will get back to you soon.
+                </p>
+              )}
+
+              {error && <p className="font-mono text-sm text-red-500">{error}</p>}
+            </form>
+          </div>
         </div>
-      </ScrollReveal>
-
-      {/* Contact form with name, email, and message fields */}
-      <ScrollReveal delay={200}>
-        <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Name input field */}
-          <div>
-            <label htmlFor="name" className="font-mono text-xs text-ink-600 dark:text-paper-200/60">
-              name
-            </label>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              required
-              value={form.name}
-              onChange={handleChange}
-              className="mt-1.5 w-full rounded-md border border-ink-200/20 dark:border-paper-50/15 bg-transparent px-3.5 py-2.5 text-sm focus:border-blue/60 outline-none transition-colors"
-            />
-          </div>
-
-          {/* Email input field */}
-          <div>
-            <label htmlFor="email" className="font-mono text-xs text-ink-600 dark:text-paper-200/60">
-              email
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              required
-              value={form.email}
-              onChange={handleChange}
-              className="mt-1.5 w-full rounded-md border border-ink-200/20 dark:border-paper-50/15 bg-transparent px-3.5 py-2.5 text-sm focus:border-blue/60 outline-none transition-colors"
-            />
-          </div>
-
-          {/* Message textarea */}
-          <div>
-            <label htmlFor="message" className="font-mono text-xs text-ink-600 dark:text-paper-200/60">
-              message
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              rows="5"
-              required
-              value={form.message}
-              onChange={handleChange}
-              className="mt-1.5 w-full rounded-md border border-ink-200/20 dark:border-paper-50/15 bg-transparent px-3.5 py-2.5 text-sm focus:border-blue/60 outline-none transition-colors resize-none"
-            />
-          </div>
-
-          {/* Submit button */}
-          <button
-            type="submit"
-            disabled={sending}
-            className="px-5 py-2.5 rounded-md bg-blue text-ink-950 font-mono text-sm font-medium hover:bg-blue-light hover:shadow-lg hover:shadow-blue/25 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {sending ? 'Sending...' : 'Send message'}
-          </button>
-
-          {/* Confirmation message shown after form submission */}
-          {sent && (
-            <p className="font-mono text-sm text-cyan">
-              Message sent! I will get back to you soon.
-            </p>
-          )}
-
-          {/* Error message if sending fails */}
-          {error && (
-            <p className="font-mono text-sm text-red-500">
-              {error}
-            </p>
-          )}
-        </form>
       </ScrollReveal>
     </section>
   )
