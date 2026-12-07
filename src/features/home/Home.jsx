@@ -10,12 +10,12 @@ export default function Home() {
       id="home"
       className="container-page relative z-10 flex min-h-[min(52rem,calc(100svh-4rem))] items-center py-24 sm:py-28"
     >
-      <div className="max-w-6xl translate-y-[calc(16vh_-_46px)]">
+      <div className="max-w-6xl translate-y-[calc(16vh_-_46px)] reveal-stagger">
         <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-cyan mb-7">
           Danis Nazri <span className="mx-2 text-paper-50/30">/</span> Kuala Lumpur, Malaysia
         </p>
 
-        <h1 className="font-display text-[clamp(2.2rem,6.06vw,4.75rem)] font-medium leading-[1.05] tracking-[-0.027em]">
+        <h1 className="font-display text-[clamp(2.2rem,6.06vw,4.75rem)] font-medium leading-[1.05] tracking-[-0.027em] animate-blur-in [animation-delay:120ms]">
           <span className="block">Software &amp; App</span>
           <span className="block bg-gradient-to-r from-blue-light via-cyan to-blue bg-clip-text text-[clamp(1.75rem,3.2vw,2.5rem)] font-light leading-[1.05] tracking-[-0.025em] text-transparent">
             Developer
@@ -30,10 +30,10 @@ export default function Home() {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <Link
               to="/projects"
-              className="inline-flex items-center gap-2 font-sans text-sm font-medium text-paper-50 transition-colors hover:text-cyan"
+              className="group inline-flex items-center gap-2 font-sans text-sm font-medium text-paper-50 transition-colors hover:text-cyan"
             >
               View selected work
-              <span aria-hidden="true" className="text-cyan">↘</span>
+              <span aria-hidden="true" className="text-cyan transition-transform duration-300 group-hover:translate-x-1">→</span>
             </Link>
             <a
               href="#contact"
@@ -46,7 +46,9 @@ export default function Home() {
         </div>
       </div>
 
-      <HonorsBadge />
+      <div className="animate-fade-in [animation-delay:700ms]">
+        <HonorsBadge />
+      </div>
     </section>
   )
 }

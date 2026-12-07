@@ -33,16 +33,16 @@ export default function ProjectDetail() {
     <article className="container-page relative z-10 py-12 sm:py-20">
       <Link
         to="/projects"
-        className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-600 transition-colors hover:text-blue dark:text-paper-200/55 dark:hover:text-cyan"
+        className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-600 transition-colors hover:text-blue dark:text-paper-200/55 dark:hover:text-cyan animate-fade-in"
       >
-        <span aria-hidden="true">←</span> All projects
+        <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-x-0.5">←</span> All projects
       </Link>
 
-      <header className="mb-10 mt-12 max-w-4xl sm:mb-14 sm:mt-16">
+      <header className="mb-10 mt-12 max-w-4xl sm:mb-14 sm:mt-16 reveal-stagger">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan">
           {project.category}
         </p>
-        <h1 className="mt-5 font-display text-[clamp(2.5rem,7vw,5.75rem)] font-medium leading-[0.98] tracking-[-0.05em]">
+        <h1 className="mt-5 font-display text-[clamp(2.5rem,7vw,5.75rem)] font-medium leading-[0.98] tracking-[-0.05em] animate-blur-in [animation-delay:100ms]">
           {project.title}
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-700 dark:text-paper-200/70">
@@ -50,7 +50,7 @@ export default function ProjectDetail() {
         </p>
       </header>
 
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-6xl animate-soft-pop [animation-delay:220ms]">
         <ProjectArtwork project={project} number={projectIndex + 1} />
       </div>
 

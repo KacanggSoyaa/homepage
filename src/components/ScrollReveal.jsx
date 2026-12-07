@@ -6,6 +6,9 @@
 //   - as        : tag to render (default "div") — accepts any HTML element
 //   - delay     : optional transition-delay in ms (stagger children)
 //   - y         : vertical offset in px for the entrance slide (default 24)
+//   - blur      : optional starting blur in px (default 0)
+//   - scale     : optional starting scale (default 1)
+//   - duration  : transition duration in ms (default 600)
 //   - className : extra classes merged onto the wrapper
 //   - children  : content to reveal
 //
@@ -19,6 +22,8 @@ export default function ScrollReveal({
   as = 'div',
   delay = 0,
   y = 24,
+  blur = 0,
+  scale = 1,
   duration = 600,
   className = '',
   children,
@@ -63,10 +68,11 @@ export default function ScrollReveal({
   // Inline style: initial hidden state, then a smooth transition to visible.
   const style = {
     opacity: visible ? 1 : 0,
-    transform: visible ? 'translateY(0)' : `translateY(${y}px)`,
-    transition: `opacity ${duration}ms cubic-bezier(0.22,1,0.36,1), transform ${duration}ms cubic-bezier(0.22,1,0.36,1)`,
+    transform: visible ? 'translateY(0) scale(1)' : `translateY(${y}px) scale(${scale})`,
+    filter: blur ? (visible ? 'blur(0px)' : `blur(${blur}px)`) : undefined,
+    transition: `opacity ${duration}ms cubic-bezier(0.22,1,0.36,1), transform ${duration}ms cubic-bezier(0.22,1,0.36,1)${blur ? `, filter ${duration}ms cubic-bezier(0.22,1,0.36,1)` : ''}`,
     transitionDelay: `${delay}ms`,
-    willChange: 'opacity, transform',
+    willChange: blur ? 'opacity, transform, filter' : 'opacity, transform',
   }
 
   return createElement(

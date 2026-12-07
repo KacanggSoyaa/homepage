@@ -750,12 +750,87 @@ textarea:-webkit-autofill:focus {
   animation: sheet-rise 0.32s cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 
+/* Entrance animations (hero, page content). */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes blur-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@utility animate-fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility animate-fade-in {
+  animation: fade-in 0.7s ease-out both;
+}
+
+@utility animate-blur-in {
+  animation: blur-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility animate-soft-pop {
+  animation: soft-pop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-stagger > * {
+  opacity: 0;
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.reveal-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.reveal-stagger > *:nth-child(2) { animation-delay: 120ms; }
+.reveal-stagger > *:nth-child(3) { animation-delay: 240ms; }
+.reveal-stagger > *:nth-child(4) { animation-delay: 360ms; }
+.reveal-stagger > *:nth-child(5) { animation-delay: 480ms; }
+
 /* Unlayered, so it outranks the utilities layer the two @utility rules above
    compile into — the sheet then simply appears rather than sliding. */
 @media (prefers-reduced-motion: reduce) {
   .animate-sheet-fade,
-  .animate-sheet-rise {
+  .animate-sheet-rise,
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-blur-in,
+  .animate-soft-pop,
+  .reveal-stagger > * {
     animation: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
   }
 }
 
