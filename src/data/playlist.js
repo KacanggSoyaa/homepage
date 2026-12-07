@@ -19,16 +19,8 @@
 
 import { audioUrl } from './audio.js'
 import { library } from './audio-manifest.js'
-import bodyProfile from '../components/img/bodyProfile.jpg'
 
 const UNKNOWN = 'Unknown artist'
-
-// One photograph stands in for the artwork of every track in the library. It is
-// imported rather than referenced by path so the bundler fingerprints and
-// serves it from the site's own assets, and so a typo fails the build instead of
-// a broken image. Set `cover: null` on a playlist to fall back to the generated
-// planet art in TrackArt.
-const COVER = bodyProfile
 
 export const playlistMeta = {
   mood: {
@@ -82,7 +74,10 @@ export const playlists = library.playlists.map((generated) => {
       ...track,
       src: audioUrl(track.file),
       artist: track.artist || artist,
-      cover: meta.cover === undefined ? COVER : meta.cover,
+      // Tracks have no artwork of their own, so TrackArt draws a procedural
+      // cover derived from each track's `art` index. A playlist may set `cover`
+      // to a real photograph to override that for its whole track list.
+      cover: meta.cover ?? null,
     })),
   }
 })

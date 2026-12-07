@@ -10,6 +10,7 @@ import CustomCursor from './components/CustomCursor.jsx'
 import ParticleField from './components/ParticleField.jsx'
 import PlayerDock from './features/player/PlayerDock.jsx'
 import { PlayerProvider } from './features/player/PlayerContext.jsx'
+import { MUSIC_ENABLED } from './features/music/visibility.js'
 import About from './features/about/About.jsx'
 import Music from './features/music/Music.jsx'
 import Projects from './features/portfolio/Projects.jsx'
@@ -204,9 +205,10 @@ export default function App({ sections }) {
             {/* Music page: the self-hosted player + tracklist on its own route.
                 The optional :id picks the playlist — /music opens the one that
                 was loaded last, /music/mood opens Mood. Both render the same
-                page, which reads the id and asks the player to switch. */}
-            <Route path="/music" element={<Music />} />
-            <Route path="/music/:id" element={<Music />} />
+                page, which reads the id and asks the player to switch. Hidden
+                entirely while MUSIC_ENABLED is false. */}
+            {MUSIC_ENABLED && <Route path="/music" element={<Music />} />}
+            {MUSIC_ENABLED && <Route path="/music/:id" element={<Music />} />}
           </Routes>
         </main>
 
@@ -215,8 +217,9 @@ export default function App({ sections }) {
 
         {/* Persistent bottom transport bar. Mounted once here (not inside the
             Routes) so it is present on every page, and it renders its own
-            in-flow spacer so the fixed bar never covers the footer. */}
-        <PlayerDock />
+            in-flow spacer so the fixed bar never covers the footer. Hidden
+            with the rest of the music feature. */}
+        {MUSIC_ENABLED && <PlayerDock />}
       </div>
       <CustomCursor />
     </PlayerProvider>

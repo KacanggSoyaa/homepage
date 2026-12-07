@@ -6,13 +6,14 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { SunIcon, MoonIcon } from './Icons.jsx'
+import { MUSIC_ENABLED } from '../features/music/visibility.js'
 
 const pageLinks = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/projects', label: 'Project' },
   { to: '/music', label: 'Music' },
-]
+].filter((link) => MUSIC_ENABLED || link.to !== '/music')
 export default function Navbar({ theme, toggleTheme }) {
   // Tracks whether the mobile dropdown menu is open.
   const [menuOpen, setMenuOpen] = useState(false)

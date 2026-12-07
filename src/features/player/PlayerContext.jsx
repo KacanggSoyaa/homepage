@@ -27,6 +27,7 @@ import {
   useState,
 } from 'react'
 import { getPlaylist, playlists } from '../../data/playlist.js'
+import { MUSIC_ENABLED } from '../music/visibility.js'
 
 const PlayerContext = createContext(null)
 
@@ -414,6 +415,9 @@ export function PlayerProvider({ children }) {
   // lets the browser fetch metadata on load, so the seek bar and the dock's
   // time readout are populated before the first press.
   useEffect(() => {
+    // Nothing is rendered while the music feature is hidden, so do not fetch
+    // metadata for a track no one can reach.
+    if (!MUSIC_ENABLED) return
     const element = audioRef.current
     const first = activePlaylist()?.tracks[0]
     if (element && first && !element.src) {

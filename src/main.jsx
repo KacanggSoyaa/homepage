@@ -16,18 +16,21 @@ import './index.css' // Global styles + Tailwind (v4 CSS-first config)
 import Home from './features/home/Home.jsx'
 import FeaturedWork from './features/portfolio/FeaturedWork.jsx'
 import FeaturedWebsite from './features/portfolio/FeaturedWebsite.jsx'
+import MusicTeaser from './features/music/MusicTeaser.jsx'
+import { MUSIC_ENABLED } from './features/music/visibility.js'
 import Certificates from './features/credentials/Certificates.jsx'
 import Achievements from './features/credentials/Achievements.jsx'
 import Contact from './features/contact/Contact.jsx'
 
 // Registry of sections rendered on the home page.
 // Order here determines the order they appear when scrolling down the page.
-// Note: Projects and Music have their own routes (see App.jsx), so they are
-// reached through navigation rather than by scrolling.
+// Note: Projects and the full Music player have their own routes (see App.jsx).
+// Music also appears here as a teaser section that links into /music.
 const sections = [
   { id: 'home', Component: Home },
   { id: 'featured-work', Component: FeaturedWork },
   { id: 'featured-website', Component: FeaturedWebsite },
+  ...(MUSIC_ENABLED ? [{ id: 'music', Component: MusicTeaser }] : []),
   // Will update Later { id: 'certificates', Component: Certificates },
   // Will update Later { id: 'achievements', Component: Achievements },
   { id: 'contact', Component: Contact },

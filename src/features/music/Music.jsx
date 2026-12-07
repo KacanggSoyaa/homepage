@@ -13,7 +13,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { usePlayer, formatTime } from '../player/PlayerContext.jsx'
-import TrackArt from '../player/TrackArt.jsx'
 import PlaylistSwitcher from '../player/PlaylistSwitcher.jsx'
 import TrackSearch from '../player/TrackSearch.jsx'
 import ScrollReveal from '../../components/ScrollReveal.jsx'
@@ -183,6 +182,11 @@ export default function Music() {
         </p>
       </ScrollReveal>
 
+      {/* The picker sits above the hero as tabs rather than inside the tracklist:
+          choosing a playlist is the first choice on the page, and browsing here
+          must not be mistaken for changing what the transport is playing. */}
+      <PlaylistSwitcher className="mt-8" viewingId={shown?.id} />
+
       {/* An empty library is a valid state, not an error: the importer can
           write a manifest with no playlists, and there is no audio for the
           panel, the tracklist or the licence note to describe. Rather than
@@ -221,11 +225,12 @@ export default function Music() {
         </ScrollReveal>
       ) : (
         <>
-      {/* Player panel, in the site's glass card so it matches the project and
-          certificate cards. This is a view onto the shared engine, not a
-          second player — the dock shows the same state. */}
+      {/* Hero: the loaded track as the point of the page, with the transport
+          and seek bar given room rather than squeezed into a bar. This is a
+          view onto the shared engine — the dock shows the same state — so
+          nothing here owns playback. */}
       <ScrollReveal delay={120} y={32}>
-        <div className="mt-10 glass rounded-lg border border-ink-200/15 dark:border-paper-50/10 overflow-hidden">
+        <div className="mt-6 glass rounded-lg border border-ink-200/15 dark:border-paper-50/10 overflow-hidden">
           <div className="flex items-center gap-1.5 px-4 py-3 bg-ink-900/5 dark:bg-paper-50/5 border-b border-ink-200/10 dark:border-paper-50/10">
             <span className="w-2.5 h-2.5 rounded-full bg-red-400/70" />
             <span className="w-2.5 h-2.5 rounded-full bg-blue/70" />
@@ -238,49 +243,41 @@ export default function Music() {
             </span>
           </div>
 
-          <div className="p-4 sm:p-6">
-            <div className="flex items-center gap-4 sm:gap-6">
-  <TrackArt
-    art={track.art}
-    src={track.cover}
-    label={`Cover art for ${track.title}`}
-    className="w-20 h-20 sm:w-24 sm:h-24"
-  />
-              <div className="min-w-0 flex-1">
-                <p className="font-mono text-[11px] uppercase tracking-widest text-blue">
-                  now playing
-                </p>
-                <h2 className="font-mono text-lg sm:text-xl font-semibold truncate mt-0.5">
-                  {track.title}
-                </h2>
-                <p className="font-mono text-xs text-ink-600 dark:text-paper-200/60 truncate">
-                  {error ? <span className="text-blue">{error}</span> : track.artist}
+          <div className="p-5 sm:p-8">
+            <div className="max-w-2xl">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-blue">
+                now playing
+              </p>
+              <h2 className="font-mono text-2xl sm:text-3xl font-semibold leading-tight mt-1 line-clamp-2">
+                {track.title}
+              </h2>
+              <p className="font-mono text-sm text-ink-600 dark:text-paper-200/60 truncate mt-1">
+                {error ? <span className="text-blue">{error}</span> : track.artist}
+              </p>
+
+              {/* Seek bar with the elapsed and total times tucked under each
+                  end, the way a physical player's display sits under the dial. */}
+              <div className="mt-6">
+                <Scrubber />
+                <div className="mt-1.5 flex justify-between font-mono text-[11px] tabular-nums text-ink-600 dark:text-paper-200/50">
+                  <span>{formatTime(currentTime)}</span>
+                  <span>{formatTime(duration)}</span>
+                </div>
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 sm:justify-between">
+                <Transport size="md" />
+
+                {/* Plain-language readout of the two mode toggles, since a "1"
+                    on the repeat icon is not self-explanatory. The count is the
+                    loaded playlist's: the transport acts on that one, not on
+                    whichever the URL names. */}
+                <p className="font-mono text-[11px] text-ink-600 dark:text-paper-200/50 sm:text-right">
+                  shuffle {shuffle ? 'on' : 'off'} · {REPEAT_WORDS[repeat]} ·{' '}
+                  {playlist.tracks.length} tracks
                 </p>
               </div>
             </div>
-
-            {/* Seek bar, with the elapsed and total times tucked under each end
-                of it the way a physical player's display sits under the dial. */}
-            <div className="mt-6">
-              <Scrubber />
-              <div className="mt-1.5 flex justify-between font-mono text-[11px] tabular-nums text-ink-600 dark:text-paper-200/50">
-                <span>{formatTime(currentTime)}</span>
-                <span>{formatTime(duration)}</span>
-              </div>
-            </div>
-
-            <div className="mt-5 flex items-center justify-center">
-              <Transport size="md" />
-            </div>
-
-            {/* Plain-language readout of the two mode toggles, since a "1" on
-                the repeat icon is not self-explanatory. The count is the loaded
-                playlist's: the transport buttons act on that one, not on
-                whichever the URL names. */}
-            <p className="mt-4 text-center font-mono text-[11px] text-ink-600 dark:text-paper-200/50">
-              shuffle {shuffle ? 'on' : 'off'} · {REPEAT_WORDS[repeat]} ·{' '}
-              {playlist.tracks.length} tracks
-            </p>
           </div>
         </div>
       </ScrollReveal>
@@ -346,21 +343,6 @@ export default function Music() {
               {terms.length ? `${rows.length} of ${tracks.length}` : `${tracks.length} tracks`}
             </span>
           </div>
-
-          {/* The playlist picker, inside the card whose rows it decides. It
-              renders nothing until there is a second playlist to pick between,
-              so a one-playlist library shows no chrome at all — which is also
-              why the row's own border and padding are passed to it as its
-              className, rather than wrapped in a div that would be left behind
-              as an empty divider.
-
-              The highlight follows the playlist on screen rather than the one
-              loaded in the player, so browsing here never claims that the
-              transport buttons are about to act on a list they are not. */}
-          <PlaylistSwitcher
-            className="px-4 py-3 border-b border-ink-200/10 dark:border-paper-50/10"
-            viewingId={shown?.id}
-          />
 
           {/* The filter, inside the card it filters and above the scroll region,
               so it stays put while the rows move underneath it. */}
