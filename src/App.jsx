@@ -3,7 +3,7 @@
 // It owns the dark/light theme state and smooth-scroll behavior for anchors.
 
 import { useEffect, useRef, useState } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import CustomCursor from './components/CustomCursor.jsx'
@@ -48,6 +48,7 @@ const backgroundStars = createBackgroundStars()
 // and renders them on the "/" route. About stays on its own "/about" route.
 export default function App({ sections }) {
   const location = useLocation()
+  const navigationType = useNavigationType()
   // ------------------------------------------------------------
   // Theme state: reads from localStorage on first render, defaults to "dark".
   // The value is either "dark" or "light" and is synced to the <html> class
@@ -111,6 +112,17 @@ export default function App({ sections }) {
     }
   }, [])
 
+  // Remember where the reader was on each page, so returning to it — browser
+  // Back, or the detail page's own "All projects" link — lands where they left
+  // off instead of at the top.
+  const pageScroll = useRef(new Map())
+  useEffect(() => {
+    const page = pageOf(location.pathname)
+    const remember = () => pageScroll.current.set(page, window.scrollY)
+    window.addEventListener('scroll', remember, { passive: true })
+    return () => window.removeEventListener('scroll', remember)
+  }, [location.pathname])
+
   // On navigation: if the URL contains a hash (e.g. /#projects), smooth-scroll
   // to that element once the page has rendered. Without a hash, scroll back to
   // top — but only when a different page of the site was opened.
@@ -122,11 +134,13 @@ export default function App({ sections }) {
   // heading on every playlist switch, which is worst exactly where it matters —
   // the picker that performs that navigation sits well down the page, so it took
   // the scroll position with it.
-  const previousPage = useRef(pageOf(location.pathname))
+  const previousPath = useRef(location.pathname)
   useEffect(() => {
-    const page = pageOf(location.pathname)
-    const pageChanged = previousPage.current !== page
-    previousPage.current = page
+    const path = location.pathname
+    const page = pageOf(path)
+    const fromPath = previousPath.current
+    const pageChanged = pageOf(fromPath) !== page
+    previousPath.current = path
 
     // A hash is always a request to land on an element, including on the page
     // already open — that is what an in-page anchor link is.
@@ -137,9 +151,21 @@ export default function App({ sections }) {
       return
     }
 
+    // Back/Forward, or the detail page's "All projects" link, should return the
+    // reader to where they were on the projects index.
+    const returningToProjects =
+      page === '/projects' && fromPath.startsWith('/projects/')
+    if (navigationType === 'POP' || returningToProjects) {
+      const saved = pageScroll.current.get(page)
+      if (saved !== undefined) {
+        window.scrollTo({ top: saved })
+        return
+      }
+    }
+
     if (!pageChanged) return
     window.scrollTo({ top: 0 })
-  }, [location])
+  }, [location, navigationType])
 
   // Flip between dark and light themes (used by the navbar toggle).
   const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))

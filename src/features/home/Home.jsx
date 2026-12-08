@@ -1,6 +1,7 @@
 // Home.jsx — the typographic introduction and primary paths into the portfolio.
 
 import { Link } from 'react-router-dom'
+import Magnetic from '../../components/Magnetic.jsx'
 import ResumeLink from '../../components/ResumeLink.jsx'
 import HonorsBadge from './HonorsBadge.jsx'
 
@@ -28,19 +29,23 @@ export default function Home() {
           </p>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link
-              to="/projects"
-              className="group inline-flex items-center gap-2 font-sans text-sm font-medium text-paper-50 transition-colors hover:text-cyan"
-            >
-              View selected work
-              <span aria-hidden="true" className="text-cyan transition-transform duration-300 group-hover:translate-x-1">→</span>
-            </Link>
-            <a
-              href="#contact"
-              className="font-sans text-sm text-paper-200/65 underline decoration-paper-50/25 underline-offset-4 transition-colors hover:text-paper-50 hover:decoration-cyan"
-            >
-              Contact
-            </a>
+            <Magnetic>
+              <Link
+                to="/projects"
+                className="group inline-flex items-center gap-2 font-sans text-sm font-medium text-paper-50 transition-colors hover:text-cyan"
+              >
+                View selected work
+                <span aria-hidden="true" className="text-cyan transition-transform duration-300 group-hover:translate-x-1">→</span>
+              </Link>
+            </Magnetic>
+            <Magnetic>
+              <a
+                href="#contact"
+                className="font-sans text-sm text-paper-200/65 underline decoration-paper-50/25 underline-offset-4 transition-colors hover:text-paper-50 hover:decoration-cyan"
+              >
+                Contact
+              </a>
+            </Magnetic>
             <ResumeLink />
           </div>
         </div>

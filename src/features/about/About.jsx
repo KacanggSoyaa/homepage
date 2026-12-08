@@ -1,6 +1,7 @@
 // About.jsx — personal story, background, skills, and selected projects.
 
 import { Link } from 'react-router-dom'
+import Magnetic from '../../components/Magnetic.jsx'
 import ResumeLink from '../../components/ResumeLink.jsx'
 import ScrollReveal from '../../components/ScrollReveal.jsx'
 import TiltCard from '../../components/TiltCard.jsx'
@@ -65,18 +66,22 @@ export default function About() {
             and hands-on experience.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-5">
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2 rounded-full bg-blue px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-blue/85 dark:bg-cyan dark:text-space-950 dark:hover:bg-paper-50"
-            >
-              Explore my projects <span aria-hidden="true">↗</span>
-            </Link>
-            <Link
-              to="/#contact"
-              className="text-sm text-ink-600 underline decoration-ink-600/30 underline-offset-4 transition-colors hover:text-blue dark:text-paper-200/65 dark:decoration-paper-50/25 dark:hover:text-cyan"
-            >
-              Get in touch
-            </Link>
+            <Magnetic>
+              <Link
+                to="/projects"
+                className="inline-flex items-center gap-2 rounded-full bg-blue px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-blue/85 dark:bg-cyan dark:text-space-950 dark:hover:bg-paper-50"
+              >
+                Explore my projects <span aria-hidden="true">↗</span>
+              </Link>
+            </Magnetic>
+            <Magnetic>
+              <Link
+                to="/#contact"
+                className="text-sm text-ink-600 underline decoration-ink-600/30 underline-offset-4 transition-colors hover:text-blue dark:text-paper-200/65 dark:decoration-paper-50/25 dark:hover:text-cyan"
+              >
+                Get in touch
+              </Link>
+            </Magnetic>
             <ResumeLink />
           </div>
         </ScrollReveal>
