@@ -152,10 +152,9 @@ export default function About() {
           </ScrollReveal>
 
           <div className="ml-1 border-l border-ink-200/20 dark:border-paper-50/10">
-            {milestones.map((milestone, index) => (
+            {milestones.map((milestone) => (
               <ScrollReveal
                 key={milestone.title}
-                delay={index * 80}
                 className="relative pb-9 pl-7 last:pb-0 sm:pl-10"
               >
                 <span
@@ -229,8 +228,8 @@ export default function About() {
           </ScrollReveal>
 
           <div className="grid gap-4 md:grid-cols-3">
-            {skillGroups.map((group, index) => (
-              <ScrollReveal key={group.label} delay={index * 80}>
+            {skillGroups.map((group) => (
+              <ScrollReveal key={group.label}>
                 <TiltCard className="h-full glass rounded-2xl border border-ink-200/15 p-5 dark:border-paper-50/15 sm:p-6">
                   <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-600 dark:text-paper-200/65">
                     {group.label}
@@ -273,8 +272,8 @@ export default function About() {
           </ScrollReveal>
 
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {projectHighlights.map((project, index) => (
-              <ScrollReveal key={project.id} delay={index * 80}>
+            {projectHighlights.map((project) => (
+              <ScrollReveal key={project.id}>
                 <Link
                   to={`/projects/${project.slug}`}
                   className="group flex h-full flex-col glass rounded-2xl border border-ink-200/15 p-5 transition-colors hover:border-blue/50 dark:border-paper-50/15 dark:hover:border-cyan/40 sm:p-6"

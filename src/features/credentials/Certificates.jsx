@@ -20,10 +20,10 @@ export default function Certificates() {
       </ScrollReveal>
 
       {/* Responsive grid: 1 column on mobile, 2 on sm, 3 on lg.
-          Each card is staggered into view as the grid scrolls in. */}
+          Cards revealed in the same scroll beat cascade automatically. */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {certificates.map((cert, i) => (
-          <ScrollReveal key={cert.id} delay={(i % 3) * 100}>
+        {certificates.map((cert) => (
+          <ScrollReveal key={cert.id}>
             <CertificateCard certificate={cert} />
           </ScrollReveal>
         ))}

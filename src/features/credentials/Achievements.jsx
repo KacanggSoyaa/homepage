@@ -18,8 +18,8 @@ export default function Achievements() {
       </ScrollReveal>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {achievements.map((achievement, i) => (
-          <ScrollReveal key={achievement.id} delay={(i % 3) * 100}>
+        {achievements.map((achievement) => (
+          <ScrollReveal key={achievement.id}>
             <AchievementCard achievement={achievement} />
           </ScrollReveal>
         ))}
