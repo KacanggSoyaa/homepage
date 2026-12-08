@@ -31,8 +31,8 @@ export default function Projects() {
   const current = projects[active]
 
   return (
-    <section className="container-page relative z-10 py-16 sm:py-24">
-      <ScrollReveal as="header" className="mb-12 max-w-3xl sm:mb-16" y={20} blur={6}>
+    <section className="container-page relative z-10 pb-16 pt-4 sm:pb-24 sm:pt-10">
+      <ScrollReveal as="header" className="mx-auto mb-12 max-w-3xl text-center sm:mb-16" y={20} blur={6}>
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan">
           Selected work <span className="px-2 text-ink-600/50 dark:text-paper-50/30">/</span>
           {String(projects.length).padStart(2, '0')} projects
@@ -43,7 +43,7 @@ export default function Projects() {
             for itself.
           </span>
         </h1>
-        <p className="mt-6 max-w-lg text-base leading-relaxed text-ink-700 dark:text-paper-200/65 sm:text-lg">
+        <p className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-ink-700 dark:text-paper-200/65 sm:text-lg">
           A selection of projects across web, mobile, and software development.
         </p>
       </ScrollReveal>

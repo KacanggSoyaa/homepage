@@ -30,12 +30,13 @@ export default function ProjectDetail() {
   const nextProject = projects[(projectIndex + 1) % projects.length]
 
   return (
-    <article className="container-page relative z-10 py-12 sm:py-20">
+    <article className="container-page relative z-10 pb-12 pt-2 sm:pb-20 sm:pt-2">
       <Link
         to="/projects"
-        className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-600 transition-colors hover:text-blue dark:text-paper-200/55 dark:hover:text-cyan animate-fade-in"
+        className="group inline-flex min-h-10 items-center gap-2 rounded-full border border-ink-200/20 bg-paper-50/5 px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-600 backdrop-blur-md transition-colors hover:border-blue/50 hover:text-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan/60 dark:border-paper-50/15 dark:text-paper-200/70 dark:hover:border-cyan/50 dark:hover:text-cyan animate-fade-in"
       >
-        <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-x-0.5">←</span> All projects
+        <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-x-0.5">←</span>
+        All projects
       </Link>
 
       <header className="mb-10 mt-12 max-w-4xl sm:mb-14 sm:mt-16 reveal-stagger">
@@ -96,19 +97,6 @@ export default function ProjectDetail() {
           )}
         </div>
       </div>
-
-      <footer className="mt-8 border-t border-ink-200/20 pt-8 dark:border-paper-50/15">
-        <p className="font-mono text-xs uppercase tracking-[0.16em] text-ink-600 dark:text-paper-200/50">
-          Next project
-        </p>
-        <Link
-          to={`/projects/${nextProject.slug}`}
-          className="mt-3 inline-flex items-center gap-3 font-display text-2xl font-medium tracking-tight transition-colors hover:text-blue dark:hover:text-cyan sm:text-3xl"
-        >
-          {nextProject.title}
-          <span aria-hidden="true">↗</span>
-        </Link>
-      </footer>
     </article>
   )
 }
