@@ -3,7 +3,8 @@
 import { Link } from 'react-router-dom'
 import ResumeLink from '../../components/ResumeLink.jsx'
 import ScrollReveal from '../../components/ScrollReveal.jsx'
-import PerakField from '../../components/PerakField.jsx'
+import DistrictField from '../../components/DistrictField.jsx'
+import { larutMatangSelama, perak } from '../../data/shapes.js'
 import photo from '../../components/img/profilePicture.jpg'
 import { projects } from '../../data/projects.js'
 import { skillGroups } from '../../data/skills.js'
@@ -43,7 +44,7 @@ export default function About() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(92vh,46rem)] overflow-hidden"
       >
-        <PerakField />
+        <DistrictField shape={perak} />
       </div>
       <div className="mx-auto max-w-6xl">
         <ScrollReveal className="max-w-4xl">
@@ -179,6 +180,34 @@ export default function About() {
               </ScrollReveal>
             ))}
           </div>
+        </section>
+
+        {/* Second field: the district the family is from, given its own band so
+            it reads as a destination while scrolling rather than a backdrop. */}
+        <section
+          className="relative mt-24 flex h-[min(80vh,40rem)] flex-col items-center justify-end pb-6 text-center sm:mt-32 sm:pb-10"
+          aria-labelledby="hometown-heading"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+          >
+            <DistrictField shape={larutMatangSelama} centerX={0.5} centerY={0.42} />
+          </div>
+          <ScrollReveal>
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan">
+              Home ground
+            </p>
+            <h2
+              id="hometown-heading"
+              className="mt-3 font-display text-2xl font-medium tracking-tight sm:text-3xl"
+            >
+              Larut, Matang &amp; Selama
+            </h2>
+            <p className="mt-2 text-sm text-ink-700 dark:text-paper-200/65">
+              Perak, Malaysia
+            </p>
+          </ScrollReveal>
         </section>
 
         <section className="mt-24 sm:mt-32" aria-labelledby="skills-heading">

@@ -1,5 +1,5 @@
-/* ============================================================
-   MAIN STYLESHEET — Tailwind CSS v4 (CSS-first configuration).
+﻿/* ============================================================
+   MAIN STYLESHEET â€” Tailwind CSS v4 (CSS-first configuration).
 
    Tailwind v4 replaces the old JavaScript config files
    (tailwind.config.js / postcss.config.js) with CSS configuration
@@ -28,7 +28,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ============================================================
-   @theme — Design tokens (Tailwind v4 CSS-first configuration).
+   @theme â€” Design tokens (Tailwind v4 CSS-first configuration).
 
    These replace the `theme.extend` block that used to live in
    tailwind.config.js. Each variable generates matching utilities.
@@ -70,7 +70,7 @@
 }
 
 /* ============================================================
-   @layer base — Global styles applied to raw HTML elements.
+   @layer base â€” Global styles applied to raw HTML elements.
 
    These sit at low specificity so component/utility classes can
    override them. @apply inlines the referenced utility styles.
@@ -208,18 +208,19 @@ textarea:-webkit-autofill:focus {
 }
 
 /* About hero: dotted dome around the Perak silhouette (see PerakField.jsx). */
-.perak-field {
+.district-field {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   opacity: 0;
   pointer-events: none;
-  /* Fade the lower edge so the field ends without a hard cut. */
-  mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+  /* Fade both edges so the dome melts into the page instead of hitting the
+     canvas edge as a straight cut. */
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 58%, transparent 100%);
 }
 
-.dark .perak-field {
+.dark .district-field {
   opacity: 0.55;
 }
 
@@ -307,7 +308,7 @@ textarea:-webkit-autofill:focus {
 }
 
 /* ============================================================
-   Custom utilities — defined with @utility so they can be used
+   Custom utilities â€” defined with @utility so they can be used
    with variants (e.g. dark:prompt) just like built-in utilities.
    ============================================================ */
 
@@ -327,22 +328,22 @@ textarea:-webkit-autofill:focus {
 }
 
 /* ============================================================
-   Glow utilities — give text/elements a soft neon "space light" glow.
+   Glow utilities â€” give text/elements a soft neon "space light" glow.
    These are only meaningful in dark mode where the glow is visible.
    ============================================================ */
 
-/* Blue text glow — used on headings and keywords. */
+/* Blue text glow â€” used on headings and keywords. */
 @utility text-glow-blue {
   text-shadow: 0 0 8px rgba(79, 126, 255, 0.45), 0 0 24px rgba(79, 126, 255, 0.24);
 }
 
-/* Cyan text glow — used on secondary accents. */
+/* Cyan text glow â€” used on secondary accents. */
 @utility text-glow-cyan {
   text-shadow: 0 0 8px rgba(82, 211, 229, 0.45), 0 0 24px rgba(82, 211, 229, 0.24);
 }
 
 /* ============================================================
-   Glass card utility — frosted translucent surface with a soft shadow.
+   Glass card utility â€” frosted translucent surface with a soft shadow.
    Used on media panels in both light and dark modes.
    ============================================================ */
 @utility glass {
@@ -359,7 +360,7 @@ textarea:-webkit-autofill:focus {
 }
 
 /* ============================================================
-   Player controls — the audio seek bar and the "now playing" bars.
+   Player controls â€” the audio seek bar and the "now playing" bars.
 
    These live in @layer components rather than @utility because they rely on
    compound selectors (::-webkit-slider-thumb) and a set of CSS variables that
@@ -512,9 +513,9 @@ textarea:-webkit-autofill:focus {
 
   /* Shared appearance for the range inputs the player renders. Three sizes,
      all driven by the same variables:
-       .scrubber       — the roomy seek bar on the /music page
-       .scrubber-slim  — the hairline progress line along the dock's top edge
-       .scrubber-mini  — the volume slider in the dock
+       .scrubber       â€” the roomy seek bar on the /music page
+       .scrubber-slim  â€” the hairline progress line along the dock's top edge
+       .scrubber-mini  â€” the volume slider in the dock
      The thumb on the dock line is invisible until hover, which keeps the
      resting state to just a coloured progress rule. */
   .scrubber,
@@ -701,7 +702,7 @@ textarea:-webkit-autofill:focus {
 }
 
 /* ============================================================
-   Feed scrollbar utility — slim, theme-aware scrollbar used on
+   Feed scrollbar utility â€” slim, theme-aware scrollbar used on
    scrollable panels (such as the music tracklist and queue)
    instead of a chunky default browser scrollbar.
    ============================================================ */
@@ -728,7 +729,7 @@ textarea:-webkit-autofill:focus {
 }
 
 /* ============================================================
-   Now-playing sheet — the full-screen panel the dock expands
+   Now-playing sheet â€” the full-screen panel the dock expands
    into when its track readout is clicked.
 
    Two separate keyframes so the backdrop can fade in on its
@@ -834,7 +835,7 @@ textarea:-webkit-autofill:focus {
 .reveal-stagger > *:nth-child(5) { animation-delay: 480ms; }
 
 /* Unlayered, so it outranks the utilities layer the two @utility rules above
-   compile into — the sheet then simply appears rather than sliding. */
+   compile into â€” the sheet then simply appears rather than sliding. */
 @media (prefers-reduced-motion: reduce) {
   .animate-sheet-fade,
   .animate-sheet-rise,
@@ -1451,7 +1452,7 @@ textarea:-webkit-autofill:focus {
 }
 
 @layer components {
-  /* Website preview — the same scene language as the featured phone,
+  /* Website preview â€” the same scene language as the featured phone,
      with a browser window in place of the device. */
   .featured-work__layout--reverse > :first-child {
     order: 2;
@@ -2211,4 +2212,5 @@ textarea:-webkit-autofill:focus {
     justify-content: flex-start;
   }
 }
+
 
