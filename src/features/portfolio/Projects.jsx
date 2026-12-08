@@ -1,10 +1,35 @@
-// Projects.jsx — the dedicated visual index of the portfolio projects.
+﻿// Projects.jsx — the dedicated visual index of the portfolio projects.
 
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { projects } from '../../data/projects.js'
-import ProjectCard from './ProjectCard.jsx'
+import ProjectArtwork from './ProjectArtwork.jsx'
 import ScrollReveal from '../../components/ScrollReveal.jsx'
+import { ExternalLinkIcon, GithubIcon } from '../../components/Icons.jsx'
 
 export default function Projects() {
+  const [active, setActive] = useState(0)
+  const itemRefs = useRef([])
+
+  useEffect(() => {
+    const nodes = itemRefs.current.filter(Boolean)
+    if (!nodes.length || typeof IntersectionObserver === 'undefined') return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(Number(entry.target.dataset.index))
+        })
+      },
+      { rootMargin: '-35% 0px -45% 0px', threshold: 0 },
+    )
+
+    nodes.forEach((node) => observer.observe(node))
+    return () => observer.disconnect()
+  }, [])
+
+  const current = projects[active]
+
   return (
     <section className="container-page relative z-10 py-16 sm:py-24">
       <ScrollReveal as="header" className="mb-12 max-w-3xl sm:mb-16" y={20} blur={6}>
@@ -23,12 +48,127 @@ export default function Projects() {
         </p>
       </ScrollReveal>
 
-      <div className="grid gap-x-7 gap-y-12 sm:grid-cols-2 sm:gap-y-16 lg:gap-x-10">
-        {projects.map((project, index) => (
-          <ScrollReveal key={project.id} delay={Math.min(index * 70, 280)} y={28}>
-            <ProjectCard project={project} number={index + 1} />
-          </ScrollReveal>
-        ))}
+      <div className="lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12 xl:gap-16">
+        {/* Pinned visual panel. */}
+        <div className="hidden lg:block">
+          <div className="sticky top-28">
+            <Link to={`/projects/${current.slug}`} className="group block" aria-label={`Open ${current.title}`}>
+              <ProjectArtwork
+                key={current.id}
+                project={current}
+                number={active + 1}
+                className="animate-soft-pop"
+              />
+            </Link>
+            <div className="mt-5 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.14em] text-ink-600 dark:text-paper-200/55">
+              <span>
+                <span className="text-cyan">{String(active + 1).padStart(2, '0')}</span>
+                <span className="px-2 text-ink-600/40 dark:text-paper-50/25">/</span>
+                {String(projects.length).padStart(2, '0')}
+              </span>
+              <span className="truncate">{current.title}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Scrolling project list. Each item updates the pinned panel. */}
+        <div className="lg:pb-[30vh]">
+          {projects.map((project, index) => {
+            const isActive = index === active
+            return (
+              <article
+                key={project.id}
+                ref={(node) => {
+                  itemRefs.current[index] = node
+                }}
+                data-index={index}
+                className={`border-t border-ink-200/20 py-10 transition-opacity duration-500 dark:border-paper-50/10 sm:py-12 ${
+                  isActive ? 'lg:opacity-100' : 'lg:opacity-45'
+                }`}
+              >
+                <div className="mb-6 lg:hidden">
+                  <Link to={`/projects/${project.slug}`} className="block">
+                    <ProjectArtwork project={project} number={index + 1} />
+                  </Link>
+                </div>
+
+                <div className="flex items-start justify-between gap-6">
+                  <div className="max-w-xl">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan">
+                      {String(index + 1).padStart(2, '0')} <span className="px-2 text-ink-600/40 dark:text-paper-50/25">/</span> {project.category}
+                    </p>
+                    <h2 className="mt-4 font-display text-3xl font-medium tracking-tight sm:text-4xl">
+                      <Link
+                        to={`/projects/${project.slug}`}
+                        className="transition-colors hover:text-blue dark:hover:text-cyan"
+                      >
+                        {project.title}
+                      </Link>
+                    </h2>
+                    <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-700 dark:text-paper-200/70">
+                      {project.description}
+                    </p>
+
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {project.stack.map((item) => (
+                        <li
+                          key={item}
+                          className="rounded-full border border-ink-200/20 px-3 py-1.5 font-mono text-[11px] text-ink-600 dark:border-paper-50/12 dark:text-paper-200/65"
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+                      <Link
+                        to={`/projects/${project.slug}`}
+                        className="group inline-flex items-center gap-2 text-sm font-medium text-ink-900 transition-colors hover:text-blue dark:text-paper-50 dark:hover:text-cyan"
+                      >
+                        View project
+                        <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                      </Link>
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-2 text-sm text-ink-600 transition-colors hover:text-blue dark:text-paper-200/60 dark:hover:text-cyan"
+                        >
+                          <GithubIcon width="15" height="15" />
+                          Source
+                        </a>
+                      )}
+                      {project.demo && (
+                        <a
+                          href={project.demo}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-2 text-sm text-ink-600 transition-colors hover:text-blue dark:text-paper-200/60 dark:hover:text-cyan"
+                        >
+                          Release
+                          <ExternalLinkIcon />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  <Link
+                    to={`/projects/${project.slug}`}
+                    aria-label={`Open ${project.title}`}
+                    className={`mt-2 hidden size-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 sm:inline-flex ${
+                      isActive
+                        ? 'border-blue bg-blue text-white dark:border-cyan dark:bg-cyan dark:text-space-950'
+                        : 'border-ink-200/25 text-ink-700 dark:border-paper-50/15 dark:text-paper-50'
+                    }`}
+                  >
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </article>
+            )
+          })}
+        </div>
       </div>
     </section>
   )
