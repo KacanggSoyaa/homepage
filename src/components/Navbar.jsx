@@ -105,13 +105,14 @@ export default function Navbar() {
 
       {/* Mobile dropdown menu: a stacked list of the primary page links.
           Shown only on mobile (below sm) and only when the hamburger is open.
-          Uses the same frosted styling as the header so it blends in. */}
+          The list gets its own frosted panel so it reads as a menu instead of
+          blending into the page behind it. */}
       <div
         className={`sm:hidden overflow-hidden transition-[max-height,opacity] duration-300 ${
           menuOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
-        <ul className="flex flex-col px-4 pb-4 gap-1 font-sans text-[15px]">
+        <ul className="mx-4 mb-3 flex flex-col gap-1 rounded-2xl border border-ink-900/10 bg-paper-50/90 p-2 font-sans text-[15px] shadow-[0_16px_40px_rgba(0,0,0,0.14)] backdrop-blur-xl dark:border-paper-50/10 dark:bg-space-900/90 dark:shadow-[0_16px_40px_rgba(0,0,0,0.5)]">
           {/* Page links — route-based navigation, also closes the dropdown */}
           {pageLinks.map((link) => (
             <li key={link.to}>
