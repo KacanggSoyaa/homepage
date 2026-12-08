@@ -361,36 +361,33 @@ textarea:-webkit-autofill:focus {
 
 /* ============================================================
    Tilt cards — pointer-driven 3D for the tools grid.
-   TiltCard.jsx writes --tilt-x / --tilt-y / --glare-x / --glare-y;
-   the defaults keep the card flat.
+   TiltCard.jsx springs --tilt-x / --tilt-y / --tilt-scale toward the
+   pointer and writes --glare-x / --glare-y; the defaults keep the card flat.
+   No CSS transform transition: the spring loop is the easing.
    ============================================================ */
 .tilt-card {
   position: relative;
   transform-style: preserve-3d;
-  transform: perspective(750px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transition: transform 160ms ease-out;
+  transform: perspective(750px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(var(--tilt-scale, 1));
   will-change: transform;
 }
 
-/* Lifting the pointer over the card adds a little scale so the slab reads as
-   coming off the page, not just rotating. */
-.tilt-card:hover {
-  transform: perspective(750px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(1.015);
-}
-
-/* Specular glare that follows the pointer. */
+/* Specular glare that follows the pointer: a tight hot spot fading into a
+   wide, soft sheen so the surface reads as glass rather than a flat overlay. */
 .tilt-card::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(
-    circle at var(--glare-x, 50%) var(--glare-y, 50%),
-    rgba(255, 255, 255, 0.16),
-    transparent 55%
-  );
+  background:
+    radial-gradient(
+      circle at var(--glare-x, 50%) var(--glare-y, 50%),
+      rgba(255, 255, 255, 0.26),
+      rgba(255, 255, 255, 0.07) 30%,
+      transparent 62%
+    );
   opacity: 0;
-  transition: opacity 220ms ease-out;
+  transition: opacity 240ms ease-out;
   pointer-events: none;
 }
 
