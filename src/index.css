@@ -360,6 +360,85 @@ textarea:-webkit-autofill:focus {
 }
 
 /* ============================================================
+   Tilt cards — pointer-driven 3D for the tools grid.
+   TiltCard.jsx writes --tilt-x / --tilt-y / --glare-x / --glare-y;
+   the defaults keep the card flat.
+   ============================================================ */
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(750px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 160ms ease-out;
+  will-change: transform;
+}
+
+/* Lifting the pointer over the card adds a little scale so the slab reads as
+   coming off the page, not just rotating. */
+.tilt-card:hover {
+  transform: perspective(750px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(1.015);
+}
+
+/* Specular glare that follows the pointer. */
+.tilt-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.16),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+  pointer-events: none;
+}
+
+.tilt-card:hover::after {
+  opacity: 1;
+}
+
+/* Lift the label and chips off the card face so the tilt reads as depth. */
+.tilt-card > p,
+.tilt-card > ul {
+  transform: translateZ(18px);
+}
+
+.tilt-card > ul {
+  transform-style: preserve-3d;
+}
+
+.tilt-card li {
+  transition: transform 180ms ease-out, border-color 180ms ease-out;
+}
+
+.tilt-card li:hover {
+  transform: translateZ(24px) translateY(-2px);
+  border-color: var(--color-blue);
+}
+
+.dark .tilt-card li:hover {
+  border-color: var(--color-cyan);
+}
+
+/* Keep the whole thing static for reduced-motion users. */
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card,
+  .tilt-card:hover {
+    transform: none;
+    transition: none;
+  }
+
+  .tilt-card > p,
+  .tilt-card > ul,
+  .tilt-card li,
+  .tilt-card li:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ============================================================
    Player controls â€” the audio seek bar and the "now playing" bars.
 
    These live in @layer components rather than @utility because they rely on

@@ -3,6 +3,7 @@
 import { Link } from 'react-router-dom'
 import ResumeLink from '../../components/ResumeLink.jsx'
 import ScrollReveal from '../../components/ScrollReveal.jsx'
+import TiltCard from '../../components/TiltCard.jsx'
 import DistrictField from '../../components/DistrictField.jsx'
 import { larutMatangSelama, perak } from '../../data/shapes.js'
 import photo from '../../components/img/profilePicture.jpg'
@@ -230,7 +231,7 @@ export default function About() {
           <div className="grid gap-4 md:grid-cols-3">
             {skillGroups.map((group, index) => (
               <ScrollReveal key={group.label} delay={index * 80}>
-                <div className="h-full glass rounded-2xl border border-ink-200/15 p-5 dark:border-paper-50/15 sm:p-6">
+                <TiltCard className="h-full glass rounded-2xl border border-ink-200/15 p-5 dark:border-paper-50/15 sm:p-6">
                   <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-600 dark:text-paper-200/65">
                     {group.label}
                   </p>
@@ -244,7 +245,7 @@ export default function About() {
                       </li>
                     ))}
                   </ul>
-                </div>
+                </TiltCard>
               </ScrollReveal>
             ))}
           </div>
