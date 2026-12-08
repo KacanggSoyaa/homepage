@@ -37,9 +37,9 @@ export default function Projects() {
           Selected work <span className="px-2 text-ink-600/50 dark:text-paper-50/30">/</span>
           {String(projects.length).padStart(2, '0')} projects
         </p>
-        <h1 className="mt-6 font-display text-[clamp(3rem,8vw,6.5rem)] font-medium leading-[0.95] tracking-[-0.055em]">
+        <h1 className="mt-6 font-display text-[clamp(3rem,8vw,6.5rem)] font-medium leading-[0.95] tracking-[-0.055em] dark:[text-shadow:0_0_18px_rgba(255,255,255,0.16),0_0_48px_rgba(140,190,255,0.10)]">
           The work speaks
-          <span className="block bg-gradient-to-r from-blue-light via-cyan to-blue bg-clip-text text-transparent">
+          <span className="block bg-gradient-to-r from-blue-light via-cyan to-blue bg-clip-text text-transparent dark:[text-shadow:none]">
             for itself.
           </span>
         </h1>
@@ -97,7 +97,7 @@ export default function Projects() {
                     <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan">
                       {String(index + 1).padStart(2, '0')} <span className="px-2 text-ink-600/40 dark:text-paper-50/25">/</span> {project.category}
                     </p>
-                    <h2 className="mt-4 font-display text-3xl font-medium tracking-tight sm:text-4xl">
+                    <h2 className="mt-4 font-display text-3xl font-medium tracking-tight sm:text-4xl dark:text-paper-50 dark:[text-shadow:0_0_14px_rgba(255,255,255,0.16),0_0_36px_rgba(120,170,255,0.10)]">
                       <Link
                         to={`/projects/${project.slug}`}
                         className="transition-colors hover:text-blue dark:hover:text-cyan"
@@ -105,7 +105,7 @@ export default function Projects() {
                         {project.title}
                       </Link>
                     </h2>
-                    <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-700 dark:text-paper-200/70">
+                    <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-700 dark:text-paper-200/80 dark:[text-shadow:0_0_18px_rgba(255,255,255,0.06)]">
                       {project.description}
                     </p>
 
