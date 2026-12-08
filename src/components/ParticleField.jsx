@@ -208,6 +208,10 @@ export default function ParticleField({ active }) {
       window.removeEventListener('resize', handleResize)
       motionPreference.removeEventListener('change', handleMotionChange)
       if (frameId) window.cancelAnimationFrame(frameId)
+      // Deactivating only stops the loop; the last frame stays painted unless
+      // the canvas is wiped, which left the galaxy showing over other routes.
+      context.setTransform(1, 0, 0, 1, 0, 0)
+      context.clearRect(0, 0, canvas.width, canvas.height)
     }
   }, [active])
 

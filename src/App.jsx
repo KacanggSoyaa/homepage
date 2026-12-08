@@ -168,7 +168,12 @@ export default function App({ sections }) {
               }}
             />
           ))}
-          <ParticleField active={theme === 'dark'} />
+          {/* About carries its own Perak dot field as a backdrop, so the
+              site-wide galaxy stays off that route to avoid stacking two
+              particle systems in the same viewport. */}
+          <ParticleField
+            active={theme === 'dark' && location.pathname !== '/about'}
+          />
           <span className="star-field__layer star-field__layer--far" />
           <span className="star-field__layer star-field__layer--near" />
         </div>

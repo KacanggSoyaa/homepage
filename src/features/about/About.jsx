@@ -3,13 +3,14 @@
 import { Link } from 'react-router-dom'
 import ResumeLink from '../../components/ResumeLink.jsx'
 import ScrollReveal from '../../components/ScrollReveal.jsx'
+import PerakField from '../../components/PerakField.jsx'
 import photo from '../../components/img/profilePicture.jpg'
 import { projects } from '../../data/projects.js'
 import { skillGroups } from '../../data/skills.js'
 
 const milestones = [
   {
-    period: '3 Aug – 15 Dec 2026',
+    period: '3 Aug – 18 Dec 2026',
     title: 'IT Engineer Intern',
     organization: 'Consurv Technic Sdn Bhd',
     description:
@@ -37,6 +38,13 @@ const projectHighlights = projects.filter(({ slug }) =>
 export default function About() {
   return (
     <section className="container-page relative z-10 py-16 sm:py-24">
+      {/* Decorative hero backdrop: dot rings around the Perak silhouette. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(92vh,46rem)] overflow-hidden"
+      >
+        <PerakField />
+      </div>
       <div className="mx-auto max-w-6xl">
         <ScrollReveal className="max-w-4xl">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan">
