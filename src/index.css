@@ -20,10 +20,9 @@
 /* ============================================================
    Dark-mode variant (class-based).
    Tailwind v4's default `dark:` variant follows the OS color-scheme
-   preference (prefers-color-scheme). This site instead toggles a `.dark`
-   class on the <html> element via the theme switch, so we override the
-   variant so `dark:` utilities apply only when .dark is present on an
-   ancestor. This preserves the original class-based dark/light toggle.
+   preference (prefers-color-scheme). This site is dark-only: the `.dark`
+   class is set once on <html> in index.html, so the `dark:` utilities
+   below always apply.
    ============================================================ */
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -79,27 +78,13 @@
   /* Enable smooth scrolling for in-page anchor links (e.g. #projects) */
   html {
     scroll-behavior: smooth;
-    /* Match native controls, scrollbars and autofill to the active theme. */
-    color-scheme: light;
-  }
-
-  html.dark {
+    /* Native controls, scrollbars and autofill stay dark. */
     color-scheme: dark;
   }
 
   /* Neutral surfaces let the portfolio typography and project content lead. */
   body {
     @apply bg-paper-50 text-ink-900 dark:bg-space-950 dark:text-paper-50 font-sans transition-colors duration-300;
-  }
-
-  /* Light-mode background: a soft, muted daylight sky (gentle on the eyes).
-     The top is a calm blue-grey and it eases into a faint warm haze at the
-     bottom. Kept deliberately low-contrast so it does not glare like pure
-     white while still feeling bright and airy. */
-  body {
-    background-image:
-      linear-gradient(180deg, #DCE6F0 0%, #E7EAF0 45%, #ECE6EA 80%, #EEEFEC 100%);
-    background-attachment: fixed;
   }
 
   /* Keep the dark surface blue-toned without competing with page content. */

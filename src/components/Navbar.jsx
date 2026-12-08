@@ -1,11 +1,10 @@
 // Navbar.jsx — sticky top navigation bar.
-// Shows the brand logo, primary page links, a separate contact CTA, and theme toggle.
+// Shows the brand logo, primary page links, and a separate contact CTA.
 // Fully responsive: a horizontal desktop menu (≥640px) and, on smaller
 // screens, a hamburger icon that opens a collapsible dropdown menu.
 
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { SunIcon, MoonIcon } from './Icons.jsx'
 import { MUSIC_ENABLED } from '../features/music/visibility.js'
 
 const pageLinks = [
@@ -14,7 +13,7 @@ const pageLinks = [
   { to: '/projects', label: 'Project' },
   { to: '/music', label: 'Music' },
 ].filter((link) => MUSIC_ENABLED || link.to !== '/music')
-export default function Navbar({ theme, toggleTheme }) {
+export default function Navbar() {
   // Tracks whether the mobile dropdown menu is open.
   const [menuOpen, setMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
@@ -30,7 +29,7 @@ export default function Navbar({ theme, toggleTheme }) {
   return (
     // Borderless navigation; only the centered links gain a glass surface on scroll.
     <header className="sticky top-0 z-50 bg-transparent">
-      {/* Brand, centered page links, and separate Contact/theme/menu controls. */}
+      {/* Brand, centered page links, and separate Contact/menu controls. */}
       <nav className="container-page relative flex h-20 items-center justify-between">
         {/* Brand logo — links back to home */}
         <NavLink to="/" className="group font-sans text-[18px] font-semibold tracking-tight text-ink-900 dark:text-paper-50">
@@ -76,15 +75,6 @@ export default function Navbar({ theme, toggleTheme }) {
             Contact
             <span aria-hidden="true" className="text-base leading-none">↗</span>
           </Link>
-
-          {/* Theme toggle button: shows sun icon in dark mode, moon icon in light mode */}
-          <button
-            onClick={toggleTheme}
-            aria-label="Toggle color theme"
-            className="w-9 h-9 flex items-center justify-center rounded-md border border-ink-200/20 dark:border-paper-50/10 text-ink-700 dark:text-paper-200 hover:border-blue/60 hover:text-blue transition-colors"
-          >
-            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-          </button>
 
           {/* Hamburger button — only visible on mobile (below sm). Toggles the
               dropdown menu. The three bars animate into an "X" when open. */}

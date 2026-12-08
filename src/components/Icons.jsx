@@ -31,21 +31,6 @@ export const ExternalLinkIcon = (props) => (
   </svg>
 )
 
-// Sun icon — used in the theme toggle when dark mode is active, default 18x18
-export const SunIcon = (props) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="18" height="18" {...props}>
-    <circle cx="12" cy="12" r="4.5" />
-    <path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" />
-  </svg>
-)
-
-// Moon icon — used in the theme toggle when light mode is active, default 18x18
-export const MoonIcon = (props) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" {...props}>
-    <path d="M20.7 14.6A8.7 8.7 0 0 1 9.4 3.3a.7.7 0 0 0-.9-.9A10.1 10.1 0 1 0 21.6 15.5a.7.7 0 0 0-.9-.9Z" />
-  </svg>
-)
-
 // Instagram logo — filled path, default 20x20
 export const InstagramIcon = (props) => (
   <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" {...props}>

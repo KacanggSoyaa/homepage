@@ -1,8 +1,8 @@
 // App.jsx — root layout component.
 // Renders the site chrome (Navbar + Footer) around the routed page content.
-// It owns the dark/light theme state and smooth-scroll behavior for anchors.
+// It owns smooth-scroll behavior for anchors and remembers scroll positions.
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
@@ -49,28 +49,7 @@ const backgroundStars = createBackgroundStars()
 export default function App({ sections }) {
   const location = useLocation()
   const navigationType = useNavigationType()
-  // ------------------------------------------------------------
-  // Theme state: reads from localStorage on first render, defaults to "dark".
-  // The value is either "dark" or "light" and is synced to the <html> class
-  // so Tailwind's dark-mode variant (`dark:`) knows which theme is active.
-  // ------------------------------------------------------------
-  const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem('theme')
-    return saved || 'dark'
-  })
   const starFieldRef = useRef(null)
-
-  // Whenever the theme changes, add/remove the "dark" class on <html>
-  // and persist the choice to localStorage so it survives page reloads.
-  useEffect(() => {
-    const root = document.documentElement
-    if (theme === 'dark') {
-      root.classList.add('dark')
-    } else {
-      root.classList.remove('dark')
-    }
-    localStorage.setItem('theme', theme)
-  }, [theme])
 
   useEffect(() => {
     const starField = starFieldRef.current
@@ -167,9 +146,6 @@ export default function App({ sections }) {
     window.scrollTo({ top: 0 })
   }, [location, navigationType])
 
-  // Flip between dark and light themes (used by the navbar toggle).
-  const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))
-
   return (
     // PlayerProvider owns the single audio element for the whole app. It wraps
     // everything so a track survives navigation between routes.
@@ -197,15 +173,13 @@ export default function App({ sections }) {
           {/* About carries its own Perak dot field as a backdrop, so the
               site-wide galaxy stays off that route to avoid stacking two
               particle systems in the same viewport. */}
-          <ParticleField
-            active={theme === 'dark' && location.pathname !== '/about'}
-          />
+          <ParticleField active={location.pathname !== '/about'} />
           <span className="star-field__layer star-field__layer--far" />
           <span className="star-field__layer star-field__layer--near" />
         </div>
 
         {/* Sticky navigation bar shown at the top of every page */}
-        <Navbar theme={theme} toggleTheme={toggleTheme} />
+        <Navbar />
 
         {/* Main content area expands to push the footer down on short pages. */}
         <main className="flex-1 relative z-10">
