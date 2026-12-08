@@ -92,8 +92,8 @@ export default function Projects() {
                   </Link>
                 </div>
 
-                <div className="flex items-start justify-between gap-6">
-                  <div className="max-w-xl">
+                <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_10rem] sm:items-start sm:gap-10">
+                  <div className="max-w-2xl">
                     <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan">
                       {String(index + 1).padStart(2, '0')} <span className="px-2 text-ink-600/40 dark:text-paper-50/25">/</span> {project.category}
                     </p>
@@ -105,7 +105,7 @@ export default function Projects() {
                         {project.title}
                       </Link>
                     </h2>
-                    <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-700 dark:text-paper-200/70">
+                    <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-700 dark:text-paper-200/70">
                       {project.description}
                     </p>
 
@@ -153,17 +153,33 @@ export default function Projects() {
                     </div>
                   </div>
 
-                  <Link
-                    to={`/projects/${project.slug}`}
-                    aria-label={`Open ${project.title}`}
-                    className={`mt-2 hidden size-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 sm:inline-flex ${
-                      isActive
-                        ? 'border-blue bg-blue text-white dark:border-cyan dark:bg-cyan dark:text-space-950'
-                        : 'border-ink-200/25 text-ink-700 dark:border-paper-50/15 dark:text-paper-50'
-                    }`}
-                  >
-                    <span aria-hidden="true">→</span>
-                  </Link>
+                  <div className="hidden sm:flex sm:flex-col sm:items-end sm:justify-between sm:self-stretch sm:py-1">
+                    <span
+                      aria-hidden="true"
+                      className={`font-display text-7xl font-medium leading-none tracking-[-0.06em] transition-colors duration-500 ${
+                        isActive
+                          ? 'text-blue/20 dark:text-cyan/20'
+                          : 'text-ink-200/50 dark:text-paper-50/[0.07]'
+                      }`}
+                    >
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <div className="mt-8 space-y-2 text-right font-mono text-[10px] uppercase tracking-[0.14em] text-ink-600/60 dark:text-paper-200/40">
+                      <p>{project.stack.length} {project.stack.length === 1 ? 'tool' : 'tools'}</p>
+                      <p>{project.demo ? 'Live release' : 'Source only'}</p>
+                    </div>
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      aria-label={`Open ${project.title}`}
+                      className={`mt-6 inline-flex size-10 items-center justify-center rounded-full border transition-all duration-300 ${
+                        isActive
+                          ? 'border-blue bg-blue text-white dark:border-cyan dark:bg-cyan dark:text-space-950'
+                          : 'border-ink-200/25 text-ink-700 hover:border-blue hover:text-blue dark:border-paper-50/15 dark:text-paper-50 dark:hover:border-cyan dark:hover:text-cyan'
+                      }`}
+                    >
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
                 </div>
               </article>
             )
