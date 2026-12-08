@@ -1,7 +1,7 @@
 // PlaylistSwitcher.jsx — the row of playlists above the player.
 //
 // One folder under public/audio is one playlist, and its id is the last part of
-// its URL, so switching playlists is a navigation: /music/mood, /music/focus.
+// its URL, so switching playlists is a navigation: /music/mood, /music/galau.
 // Links rather than buttons, so the back button, a middle click and a copied
 // link all behave the way the rest of the site does.
 //

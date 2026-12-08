@@ -7,7 +7,7 @@
 // is the folder name under public/audio:
 //
 //   public/audio/mood    ->   mood:   { title: 'Mood', artist: 'Various artists' }
-//   public/audio/focus   ->   focus:  { title: 'Deep Focus', artist: 'Various artists' }
+//   public/audio/galau   ->   galau:  { title: 'Galau', artist: 'Various artists' }
 //
 // Keeping the wording here rather than in the manifest is what makes
 // re-importing audio safe: the importer rewrites the track lists and never reads
@@ -28,10 +28,10 @@ export const playlistMeta = {
     artist: 'Various artists',
     description: 'The songs I keep coming back to, hosted here rather than streamed.',
   },
-  focus: {
-    title: 'Deep Focus',
+  galau: {
+    title: 'Galau',
     artist: 'Various artists',
-    description: 'Instrumental, for working through something long.',
+    description: 'Slow, brooding songs for late nights and long drives.',
   },
 }
 
@@ -46,7 +46,7 @@ const humanize = (id) =>
 
 /**
  * Every playlist on the site, generated track lists merged with the metadata
- * above. The id is also the URL: /music/mood, /music/focus.
+ * above. The id is also the URL: /music/mood, /music/galau.
  */
 export const playlists = library.playlists.map((generated) => {
   const meta = playlistMeta[generated.id] || {}

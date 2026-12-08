@@ -116,7 +116,7 @@ export default function App({ sections }) {
   // top — but only when a different page of the site was opened.
   //
   // Comparing paths is not enough to tell that, because a path can change while
-  // the page on screen does not: /music/mood and /music/focus render the same
+  // the page on screen does not: /music/mood and /music/galau render the same
   // Music component with a different tracklist, and both are paths that differ
   // from each other. Sending those to the top threw the reader back to the
   // heading on every playlist switch, which is worst exactly where it matters —

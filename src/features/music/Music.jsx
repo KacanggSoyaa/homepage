@@ -5,8 +5,8 @@
 // tracklist is a play button.
 //
 // There is one page for the whole library, and the playlist it shows is the id
-// in the URL: /music opens whichever playlist was loaded last, /music/focus
-// opens Focus. Opening a playlist loads it in the player, because the panel here
+// in the URL: /music opens whichever playlist was loaded last, /music/galau
+// opens Galau. Opening a playlist loads it in the player, because the panel here
 // *is* the player — a tracklist for one playlist above a now-playing panel for
 // another would be a lie about what the transport buttons do.
 
@@ -59,7 +59,7 @@ export default function Music() {
 
   // An id in the URL wins over the remembered playlist, and it wins immediately
   // rather than after an effect: `shown` is what the page renders, so following
-  // a link to /music/focus never paints Mood's tracklist first.
+  // a link to /music/galau never paints Mood's tracklist first.
   const requested = playlists.find((entry) => entry.id === id) || null
   const shown = requested || playlist
   const tracks = shown?.tracks ?? []
@@ -187,6 +187,12 @@ export default function Music() {
           must not be mistaken for changing what the transport is playing. */}
       <PlaylistSwitcher className="mt-8" viewingId={shown?.id} />
 
+      {shown?.description && (
+        <p className="mt-3 max-w-xl font-mono text-xs text-ink-600 dark:text-paper-200/60">
+          {shown.description}
+        </p>
+      )}
+
       {/* An empty library is a valid state, not an error: the importer can
           write a manifest with no playlists, and there is no audio for the
           panel, the tracklist or the licence note to describe. Rather than
@@ -225,12 +231,14 @@ export default function Music() {
         </ScrollReveal>
       ) : (
         <>
-      {/* Hero: the loaded track as the point of the page, with the transport
-          and seek bar given room rather than squeezed into a bar. This is a
-          view onto the shared engine — the dock shows the same state — so
+      {/* One player card, two zones: the loaded track and its transport, then
+          the tracklist, separated by a rule rather than a second card. This is
+          a view onto the shared engine — the dock shows the same state — so
           nothing here owns playback. */}
       <ScrollReveal delay={120} y={32}>
         <div className="mt-6 glass rounded-lg border border-ink-200/15 dark:border-paper-50/10 overflow-hidden">
+          {/* Window chrome, once for the whole card: the playlist loaded into
+              the player, and its licence. */}
           <div className="flex items-center gap-1.5 px-4 py-3 bg-ink-900/5 dark:bg-paper-50/5 border-b border-ink-200/10 dark:border-paper-50/10">
             <span className="w-2.5 h-2.5 rounded-full bg-red-400/70" />
             <span className="w-2.5 h-2.5 rounded-full bg-blue/70" />
@@ -243,6 +251,7 @@ export default function Music() {
             </span>
           </div>
 
+          {/* Zone 1 — what is loaded. */}
           <div className="p-5 sm:p-8">
             <div className="max-w-2xl">
               <p className="font-mono text-[11px] uppercase tracking-widest text-blue">
@@ -279,66 +288,41 @@ export default function Music() {
               </div>
             </div>
           </div>
-        </div>
-      </ScrollReveal>
 
-      {/* Tracklist. Rows are buttons now: selecting one loads and plays it
-          immediately, and the loaded row gets the blue treatment plus a
-          running equaliser. */}
-      <ScrollReveal delay={120}>
-        <div className="mt-14 mb-6 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="font-mono text-lg font-semibold">tracklist</h2>
-            <p className="font-mono text-xs text-ink-600 dark:text-paper-200/60 mt-1">
-              {tracks.length} tracks · tap a row to play it
-            </p>
-          </div>
-
-          {/* Credit for where the audio came from. Audio the site owner
-              supplied has no upstream source, so the button is simply absent
-              rather than rendered as a link with no href. */}
-          {playlist.source && (
-            <a
-              href={playlist.source}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-blue text-ink-950 font-mono text-xs font-medium hover:bg-blue-light hover:shadow-lg hover:shadow-blue/25 transition-all"
-            >
-              source
-              <ExternalLinkIcon width="13" height="13" />
-            </a>
-          )}
-        </div>
-
-        {/* The list lives in a card, and from sm up that card scrolls internally:
-            capped so about a dozen rows are on screen and the rest are reached
-            by scrolling inside the card rather than by pushing the page down.
-            The cap is measured against the viewport so it stays a sensible
-            height on a short laptop screen as well as a tall one, and it is
-            measured in dvh rather than vh so the bottom of the list is never
-            parked behind a mobile browser's toolbar.
-
-            Below sm there is no cap and no inner scroll, deliberately. A capped
-            scroll region on a phone is a scroll island: the finger lands inside
-            the card, overscroll-contain stops the page behind it from moving,
-            and scrolling past a 126-track list takes two separate gestures. It
-            is also 70% of a short screen, so the card never fits alongside the
-            player above it. Letting the list flow with the page removes both
-            problems and is what a single-column list wants anyway; the internal
-            scroll stays where it earns its keep, on the two-column grid. */}
-        <div className="glass rounded-lg border border-ink-200/15 dark:border-paper-50/10 overflow-hidden">
-          <div className="flex items-center gap-2 px-4 py-3 bg-ink-900/5 dark:bg-paper-50/5 border-b border-ink-200/10 dark:border-paper-50/10">
+          {/* Zone 2 — the tracklist it belongs to. Rows are buttons: selecting
+              one loads and plays it immediately, and the loaded row gets the
+              blue treatment plus a running equaliser. The toolbar's top border
+              is the divider between the two zones. */}
+          <div className="flex items-center gap-2 px-4 py-3 bg-ink-900/5 dark:bg-paper-50/5 border-y border-ink-200/10 dark:border-paper-50/10">
             <QueueIcon width="15" height="15" className="text-blue shrink-0" />
             <span className="font-mono text-xs text-ink-600 dark:text-paper-200/60 truncate">
               {shown.title.toLowerCase()}.m3u
             </span>
+
+            {/* Credit for where the audio came from. Audio the site owner
+                supplied has no upstream source, so the link is simply absent
+                rather than rendered with no href. */}
+            {shown.source && (
+              <a
+                href={shown.source}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="ml-auto inline-flex items-center gap-1 font-mono text-[11px] text-blue hover:text-blue-light transition-colors shrink-0"
+              >
+                source
+                <ExternalLinkIcon width="12" height="12" />
+              </a>
+            )}
+
             {/* How many rows are actually below this header, which stops being
                 the playlist length the moment a filter is in play. role=status
                 so the count is announced as it changes — for a screen reader the
                 rows themselves are the only other sign that the list moved. */}
             <span
               role="status"
-              className="ml-auto font-mono text-[11px] text-ink-600 dark:text-paper-200/50 shrink-0"
+              className={`font-mono text-[11px] text-ink-600 dark:text-paper-200/50 shrink-0 ${
+                shown.source ? 'ml-3' : 'ml-auto'
+              }`}
             >
               {terms.length ? `${rows.length} of ${tracks.length}` : `${tracks.length} tracks`}
             </span>
@@ -352,6 +336,9 @@ export default function Music() {
             </div>
           )}
 
+          {/* From sm up the list is capped and scrolls inside the card; on
+              phones it flows with the page, where a capped scroll island would
+              cost two gestures to get past. */}
           <div
             ref={scrollerRef}
             className="p-2 sm:max-h-[40dvh] sm:overflow-y-auto sm:overscroll-contain sm:feed-scroll"
