@@ -173,7 +173,11 @@ export default function App({ sections }) {
           {/* About carries its own Perak dot field as a backdrop, so the
               site-wide galaxy stays off that route to avoid stacking two
               particle systems in the same viewport. */}
-          <ParticleField active={location.pathname !== '/about'} />
+          <ParticleField
+            active={location.pathname !== '/about'}
+            mono={location.pathname.startsWith('/projects')}
+            shape={location.pathname.startsWith('/projects') ? 'sphere' : 'galaxy'}
+          />
           <span className="star-field__layer star-field__layer--far" />
           <span className="star-field__layer star-field__layer--near" />
         </div>
