@@ -37,7 +37,7 @@ export default function Projects() {
           Selected work <span className="px-2 text-ink-600/50 dark:text-paper-50/30">/</span>
           {String(projects.length).padStart(2, '0')} projects
         </p>
-        <h1 className="mt-6 font-display text-[clamp(3rem,8vw,6.5rem)] font-medium leading-[0.95] tracking-[-0.055em] dark:[text-shadow:0_0_18px_rgba(255,255,255,0.16),0_0_48px_rgba(140,190,255,0.10)]">
+        <h1 className="mt-6 font-grotesk text-[clamp(3rem,8vw,6.5rem)] font-bold leading-[0.92] tracking-[-0.04em] dark:[text-shadow:0_0_18px_rgba(255,255,255,0.16),0_0_48px_rgba(140,190,255,0.10)]">
           The work speaks
           <span className="block bg-gradient-to-r from-blue-light via-cyan to-blue bg-clip-text text-transparent dark:[text-shadow:none]">
             for itself.

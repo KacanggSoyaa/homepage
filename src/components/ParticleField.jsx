@@ -125,11 +125,11 @@ export default function ParticleField({ active, mono = false, shape = 'galaxy' }
       const sinSpin = Math.sin(sphereSpin)
       const radiusPx =
         Math.min(width, height) *
-        (sphere ? 0.66 : 0.6) *
+        (sphere ? (mobile ? 0.58 : 0.46) : 0.6) *
         (mobile ? 0.93 : 1) *
         (1 + progress * 0.32)
-      const centerX = width * 0.5
-      const centerY = height * 0.47 - progress * height * 0.05
+      const centerX = width * (sphere && !mobile ? 0.76 : 0.5)
+      const centerY = height * (sphere ? 0.4 : 0.47) - progress * height * 0.05
       const opacity = (mobile ? 0.5 : 0.9) * (1 - progress * 0.15)
       const winding = 3.4 + progress * 1.4
 
