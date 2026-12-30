@@ -46,6 +46,7 @@ export default function Home() {
             <Magnetic>
               <Link
                 to="/projects"
+                viewTransition
                 className="group inline-flex items-center gap-2 font-sans text-sm font-medium text-paper-50 transition-colors hover:text-cyan"
               >
                 View selected work

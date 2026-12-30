@@ -127,6 +127,7 @@ export default function About() {
             <Magnetic>
               <Link
                 to="/projects"
+                viewTransition
                 className="inline-flex items-center gap-2 rounded-full bg-blue px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-blue/85 dark:bg-cyan dark:text-space-950 dark:hover:bg-paper-50"
               >
                 Explore my projects <span aria-hidden="true">↗</span>
@@ -330,6 +331,7 @@ export default function About() {
             </div>
             <Link
               to="/projects"
+              viewTransition
               className="text-sm text-ink-600 underline decoration-ink-600/30 underline-offset-4 transition-colors hover:text-blue dark:text-paper-200/65 dark:decoration-paper-50/25 dark:hover:text-cyan"
             >
               View all projects <span aria-hidden="true">↗</span>
@@ -341,6 +343,7 @@ export default function About() {
               <ScrollReveal key={project.id}>
                 <Link
                   to={`/projects/${project.slug}`}
+                  viewTransition
                   className="group flex h-full flex-col glass rounded-2xl border border-ink-200/15 p-5 transition-colors hover:border-blue/50 dark:border-paper-50/15 dark:hover:border-cyan/40 sm:p-6"
                 >
                   <div className="flex items-start justify-between gap-4">

@@ -48,12 +48,14 @@ export default function FeaturedWork() {
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link
               to={`/projects/${featuredProject.slug}`}
+              viewTransition
               className="inline-flex items-center gap-2 text-sm font-medium text-ink-900 transition-colors hover:text-blue dark:text-paper-50 dark:hover:text-cyan"
             >
               Explore project <span aria-hidden="true">↗</span>
             </Link>
             <Link
               to="/projects"
+              viewTransition
               className="text-sm text-ink-600 underline decoration-ink-600/30 underline-offset-4 transition-colors hover:text-blue dark:text-paper-200/60 dark:decoration-paper-50/30 dark:hover:text-cyan"
             >
               View all projects

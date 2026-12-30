@@ -1,11 +1,11 @@
 // main.jsx — application entry point.
 // This file boots the React application: it grabs the #root <div> from
-// index.html, attaches the React root, and renders the app wrapped in
-// the two top-level providers (StrictMode + BrowserRouter).
+// index.html, configures the routes, and renders the app inside StrictMode
+// and the data router.
 
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom' // Provides client-side routing
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import App from './App.jsx'
 import './index.css' // Global styles + Tailwind (v4 CSS-first config)
 
@@ -14,8 +14,12 @@ import './index.css' // Global styles + Tailwind (v4 CSS-first config)
 // To add a new section to the main page, import it here and add an entry to
 // the `sections` array below.
 import Home from './features/home/Home.jsx'
+import About from './features/about/About.jsx'
 import FeaturedWork from './features/portfolio/FeaturedWork.jsx'
 import FeaturedWebsite from './features/portfolio/FeaturedWebsite.jsx'
+import Projects from './features/portfolio/Projects.jsx'
+import ProjectDetail from './features/portfolio/ProjectDetail.jsx'
+import Music from './features/music/Music.jsx'
 import MusicTeaser from './features/music/MusicTeaser.jsx'
 import { MUSIC_ENABLED } from './features/music/visibility.js'
 import Certificates from './features/credentials/Certificates.jsx'
@@ -36,14 +40,52 @@ const sections = [
   { id: 'contact', Component: Contact },
 ]
 
+// Routes live directly in the data router so every page can use Link's
+// `viewTransition` support.
+const homeElement = sections.map(({ id, Component }, i) => (
+  <div key={id}>
+    <Component />
+    {/* Add a divider between sections, but not after the last one */}
+    {i < sections.length - 1 && (
+      <hr className="border-ink-200/15 dark:border-paper-50/10 mx-6 sm:mx-10" />
+    )}
+  </div>
+))
+
+const router = createBrowserRouter(
+  [
+    {
+      element: <App />,
+      children: [
+        { path: '/', element: homeElement },
+        { path: '/about', element: <About /> },
+        { path: '/projects', element: <Projects /> },
+        { path: '/projects/:slug', element: <ProjectDetail /> },
+        // Music page: the self-hosted player + tracklist on its own route.
+        // The optional :id picks the playlist — /music opens the one that
+        // was loaded last, /music/mood opens Mood. Both render the same
+        // Music component; changing the id switches the tracklist in place
+        // rather than starting from the heading. Hidden entirely while
+        // MUSIC_ENABLED is false.
+        ...(MUSIC_ENABLED
+          ? [
+              { path: '/music', element: <Music /> },
+              { path: '/music/:id', element: <Music /> },
+            ]
+          : []),
+        { path: '*', element: null },
+      ],
+    },
+  ],
+  { basename: '/' },
+)
+
 // Mount the React app into the #root element in index.html.
 //   - StrictMode enables extra development warnings and helps catch bugs.
-//   - BrowserRouter enables client-side routing (URL changes without reload).
-//   - The `sections` array is passed into <App> so it knows what to render on "/".
+//   - RouterProvider enables client-side routing and view transitions.
+//   - `sections` is rendered as the "/" route's page content.
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <BrowserRouter basename="/">
-      <App sections={sections} />
-    </BrowserRouter>
+    <RouterProvider router={router} />
   </React.StrictMode>,
 )

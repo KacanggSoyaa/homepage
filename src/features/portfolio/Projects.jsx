@@ -70,6 +70,7 @@ export default function Projects() {
           <div className="sticky top-28">
             <Link
               to={`/projects/${current.slug}`}
+              viewTransition
               className="group relative block aspect-[1.48]"
               aria-label={`Open ${current.title}`}
             >
@@ -114,8 +115,12 @@ export default function Projects() {
                 }`}
               >
                 <div className="mb-6 lg:hidden">
-                  <Link to={`/projects/${project.slug}`} className="block">
-                    <ProjectArtwork project={project} number={index + 1} />
+                  <Link to={`/projects/${project.slug}`} viewTransition className="block">
+                    <ProjectArtwork
+                      project={project}
+                      number={index + 1}
+                      className={isActive ? 'project-artwork--row-active' : ''}
+                    />
                   </Link>
                 </div>
 
@@ -127,6 +132,7 @@ export default function Projects() {
                     <h2 className="mt-4 font-display text-3xl font-medium tracking-tight sm:text-4xl dark:text-paper-50 dark:[text-shadow:0_0_14px_rgba(255,255,255,0.16),0_0_36px_rgba(120,170,255,0.10)]">
                       <Link
                         to={`/projects/${project.slug}`}
+                        viewTransition
                         className="transition-colors hover:text-blue dark:hover:text-cyan"
                       >
                         {project.title}
@@ -150,6 +156,7 @@ export default function Projects() {
                     <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
                       <Link
                         to={`/projects/${project.slug}`}
+                        viewTransition
                         className="group inline-flex items-center gap-2 text-sm font-medium text-ink-900 transition-colors hover:text-blue dark:text-paper-50 dark:hover:text-cyan"
                       >
                         View project
@@ -197,6 +204,7 @@ export default function Projects() {
                     </div>
                     <Link
                       to={`/projects/${project.slug}`}
+                      viewTransition
                       aria-label={`Open ${project.title}`}
                       className={`mt-6 inline-flex size-10 items-center justify-center rounded-full border transition-all duration-300 ${
                         isActive

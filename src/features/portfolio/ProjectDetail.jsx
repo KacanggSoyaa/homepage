@@ -19,6 +19,7 @@ export default function ProjectDetail() {
         </h1>
         <Link
           to="/projects"
+          viewTransition
           className="mt-8 inline-flex text-sm text-blue transition-colors hover:text-cyan dark:text-cyan"
         >
           ← Back to all projects
@@ -33,6 +34,7 @@ export default function ProjectDetail() {
     <article className="container-page relative z-10 pb-12 pt-2 sm:pb-20 sm:pt-2">
       <Link
         to="/projects"
+        viewTransition
         className="group inline-flex min-h-10 items-center gap-2 rounded-full border border-ink-200/20 bg-paper-50/5 px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-600 backdrop-blur-md transition-colors hover:border-blue/50 hover:text-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan/60 dark:border-paper-50/15 dark:text-paper-200/70 dark:hover:border-cyan/50 dark:hover:text-cyan animate-fade-in"
       >
         <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-x-0.5">←</span>
@@ -52,7 +54,7 @@ export default function ProjectDetail() {
       </header>
 
       <div className="mx-auto max-w-6xl animate-soft-pop [animation-delay:220ms]">
-        <ProjectArtwork project={project} number={projectIndex + 1} />
+        <ProjectArtwork project={project} number={projectIndex + 1} className="project-artwork--detail" />
       </div>
 
       <div className="mt-10 grid gap-10 border-t border-ink-200/20 py-8 dark:border-paper-50/15 sm:grid-cols-[1fr_auto] sm:items-start">

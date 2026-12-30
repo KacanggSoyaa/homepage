@@ -76,7 +76,7 @@ export default function Navbar() {
       {/* Brand, centered page links, and separate Contact/menu controls. */}
       <nav className="container-page relative flex h-20 items-center justify-between">
         {/* Brand logo — links back to home */}
-        <NavLink to="/" className="group font-sans text-[18px] font-semibold tracking-tight text-ink-900 dark:text-paper-50">
+        <NavLink to="/" viewTransition className="group font-sans text-[18px] font-semibold tracking-tight text-ink-900 dark:text-paper-50">
           Danis Nazri
         </NavLink>
 
@@ -102,6 +102,7 @@ export default function Navbar() {
               <NavLink
                 to={link.to}
                 end={link.to === '/'}
+                viewTransition
                 className={({ isActive }) =>
                   `px-6 py-2 rounded-full transition-colors ${
                     isActive
@@ -178,6 +179,7 @@ export default function Navbar() {
               <NavLink
                 to={link.to}
                 end={link.to === '/'}
+                viewTransition
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
                   `block px-3 py-2.5 rounded-full transition-colors ${

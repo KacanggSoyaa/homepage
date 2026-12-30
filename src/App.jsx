@@ -3,7 +3,7 @@
 // It owns smooth-scroll behavior for anchors and remembers scroll positions.
 
 import { useEffect, useRef } from 'react'
-import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
+import { Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import CustomCursor from './components/CustomCursor.jsx'
@@ -11,10 +11,6 @@ import ParticleField from './components/ParticleField.jsx'
 import PlayerDock from './features/player/PlayerDock.jsx'
 import { PlayerProvider } from './features/player/PlayerContext.jsx'
 import { MUSIC_ENABLED } from './features/music/visibility.js'
-import About from './features/about/About.jsx'
-import Music from './features/music/Music.jsx'
-import Projects from './features/portfolio/Projects.jsx'
-import ProjectDetail from './features/portfolio/ProjectDetail.jsx'
 
 // Playlist paths share a page so changing playlists preserves the scroll
 // position. Project detail routes are separate pages and should start at top.
@@ -44,9 +40,8 @@ const createBackgroundStars = () => {
 
 const backgroundStars = createBackgroundStars()
 
-// App is the root component. It receives the `sections` array from main.jsx
-// and renders them on the "/" route. About stays on its own "/about" route.
-export default function App({ sections }) {
+// App is the root layout: site chrome around the matched route's page.
+export default function App() {
   const location = useLocation()
   const navigationType = useNavigationType()
   const starFieldRef = useRef(null)
@@ -187,38 +182,7 @@ export default function App({ sections }) {
 
         {/* Main content area expands to push the footer down on short pages. */}
         <main className="flex-1 relative z-10">
-          <Routes>
-            {/* Home route: renders all sections from the `sections` array
-                stacked vertically, with a horizontal divider between them. */}
-            <Route
-              path="/"
-              element={
-                <>
-                  {sections.map(({ id, Component }, i) => (
-                    <div key={id}>
-                      <Component />
-                      {/* Add a divider between sections, but not after the last one */}
-                      {i < sections.length - 1 && (
-                        <hr className="border-ink-200/15 dark:border-paper-50/10 mx-6 sm:mx-10" />
-                      )}
-                    </div>
-                  ))}
-                </>
-              }
-            />
-            {/* About page lives on its own route, separate from the main scroll */}
-            <Route path="/about" element={<About />} />
-            {/* Projects live on their own index and detail routes. */}
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/projects/:slug" element={<ProjectDetail />} />
-            {/* Music page: the self-hosted player + tracklist on its own route.
-                The optional :id picks the playlist — /music opens the one that
-                was loaded last, /music/mood opens Mood. Both render the same
-                page, which reads the id and asks the player to switch. Hidden
-                entirely while MUSIC_ENABLED is false. */}
-            {MUSIC_ENABLED && <Route path="/music" element={<Music />} />}
-            {MUSIC_ENABLED && <Route path="/music/:id" element={<Music />} />}
-          </Routes>
+          <Outlet />
         </main>
 
         {/* Site-wide footer with social links */}
