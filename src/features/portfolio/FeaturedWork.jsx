@@ -2,6 +2,7 @@
 
 import { Link } from 'react-router-dom'
 import { projects } from '../../data/projects.js'
+import useSceneEnter from './useSceneEnter.js'
 
 const featuredProject = projects.find((project) => project.slug === 'money-tracker')
 
@@ -12,8 +13,11 @@ if (!featuredProject) {
 const chartBars = [34, 52, 40, 72, 48, 64, 86]
 
 export default function FeaturedWork() {
+  const sceneRef = useSceneEnter()
+
   return (
     <section
+      ref={sceneRef}
       id="featured-work"
       className="container-page relative z-10 py-20 sm:py-28"
     >
@@ -116,7 +120,10 @@ export default function FeaturedWork() {
                   </div>
                   <div className="featured-phone__bars" aria-hidden="true">
                     {chartBars.map((height, index) => (
-                      <span key={index} style={{ height: `${height}%` }} />
+                      <span
+                        key={index}
+                        style={{ height: `${height}%`, '--bar-i': index }}
+                      />
                     ))}
                   </div>
                 </div>

@@ -3,6 +3,7 @@
 
 import { Link } from 'react-router-dom'
 import { projects } from '../../data/projects.js'
+import useSceneEnter from './useSceneEnter.js'
 
 const featuredProject = projects.find(
   (project) => project.slug === 'automate-procurement',
@@ -15,8 +16,11 @@ if (!featuredProject) {
 }
 
 export default function FeaturedWebsite() {
+  const sceneRef = useSceneEnter()
+
   return (
     <section
+      ref={sceneRef}
       id="featured-website"
       className="container-page relative z-10 py-20 sm:py-28"
     >
