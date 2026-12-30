@@ -11,7 +11,6 @@
     "gphoto:link": "node scripts/gphoto-link.mjs"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router-dom": "^7.18.3"

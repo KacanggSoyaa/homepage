@@ -1,15 +1,12 @@
 // Contact.jsx — the contact section (anchored at #contact).
 // Two-column layout: an intro with direct links on the left, and the
-// EmailJS-backed form on the right, both inside one glass card.
+// FormSubmit-backed form on the right, both inside one glass card.
 
 import { useState } from 'react'
-import emailjs from '@emailjs/browser'
 import { GithubIcon, LinkedinIcon, MailIcon, InstagramIcon } from '../../components/Icons.jsx'
 import ScrollReveal from '../../components/ScrollReveal.jsx'
 
-const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
-const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
-const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+const CONTACT_EMAIL = 'danisnazri9@gmail.com'
 
 const projectTypes = ['Website', 'Mobile app', 'Other']
 
@@ -34,23 +31,35 @@ export default function Contact() {
     setError(null)
 
     try {
-      await emailjs.send(
-        SERVICE_ID,
-        TEMPLATE_ID,
-        {
-          from_name: form.name,
-          from_email: form.email,
+      // shortcut: FormSubmit needs the inbox owner to click one activation
+      // email after the first submission; move to a real backend if we outgrow it.
+      const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          _replyto: form.email,
           project_type: form.projectType || 'Not specified',
           message: form.message,
-          to_email: 'kacanggsoyaa18@gmail.com',
-        },
-        PUBLIC_KEY,
-      )
+          _subject: `Portfolio enquiry from ${form.name}`,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || data.success === false || data.success === 'false') {
+        throw new Error(data.message || 'Failed to send message. Please try again later.')
+      }
       setSent(true)
       setForm({ name: '', email: '', projectType: '', message: '' })
     } catch (err) {
-      console.error('Email send failed:', err, err?.text)
-      setError(err?.text || 'Failed to send message. Please try again later.')
+      console.error('Email send failed:', err)
+      setError(
+        err instanceof TypeError
+          ? `Could not reach the mail service. Please email ${CONTACT_EMAIL} directly.`
+          : err?.message || 'Failed to send message. Please try again later.',
+      )
     } finally {
       setSending(false)
     }
@@ -78,10 +87,10 @@ export default function Contact() {
 
               <div className="mt-7">
                 <a
-                  href="mailto:kacanggsoyaa18@gmail.com"
+                  href="mailto:danisnazri9@gmail.com"
                   className="break-all font-display text-xl font-medium tracking-tight transition-colors hover:text-blue dark:hover:text-cyan sm:text-2xl"
                 >
-                  kacanggsoyaa18@gmail.com
+                  danisnazri9@gmail.com
                 </a>
 
                 <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -104,7 +113,7 @@ export default function Contact() {
                     <InstagramIcon width="16" height="16" /> instagram
                   </a>
                   <a
-                    href="mailto:kacanggsoyaa18@gmail.com"
+                    href="mailto:danisnazri9@gmail.com"
                     className="flex items-center gap-2 font-mono text-xs text-ink-700 transition-colors hover:text-blue dark:text-paper-200/70 dark:hover:text-cyan"
                   >
                     <MailIcon width="16" height="16" /> email

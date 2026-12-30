@@ -24,7 +24,7 @@ export default function Footer() {
           <a href="https://www.linkedin.com/in/danisnazri" aria-label="LinkedIn" className="hover:text-blue transition-colors">
             <LinkedinIcon />
           </a>
-          <a href="mailto:kacanggsoyaa18@gmail.com" aria-label="Email" className="hover:text-blue transition-colors">
+          <a href="mailto:danisnazri9@gmail.com" aria-label="Email" className="hover:text-blue transition-colors">
             <MailIcon />
           </a>
           <a href="https://www.instagram.com/dnazzry_" aria-label="Instagram" className="hover:text-blue transition-colors">
