@@ -7,6 +7,22 @@ import ProjectArtwork from './ProjectArtwork.jsx'
 import ScrollReveal from '../../components/ScrollReveal.jsx'
 import { ExternalLinkIcon, GithubIcon } from '../../components/Icons.jsx'
 
+function RollingCounter({ value }) {
+  return (
+    <span className="roll">
+      {String(value).padStart(2, '0').split('').map((digit, index) => (
+        <span key={index} className="roll__window">
+          <span className="roll__strip" style={{ transform: `translateY(-${digit}em)` }}>
+            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
+              <span key={n}>{n}</span>
+            ))}
+          </span>
+        </span>
+      ))}
+    </span>
+  )
+}
+
 export default function Projects() {
   const [active, setActive] = useState(0)
   const itemRefs = useRef([])
@@ -52,19 +68,30 @@ export default function Projects() {
         {/* Pinned visual panel. */}
         <div className="hidden lg:block">
           <div className="sticky top-28">
-            <Link to={`/projects/${current.slug}`} className="group block" aria-label={`Open ${current.title}`}>
-              <ProjectArtwork
-                key={current.id}
-                project={current}
-                number={active + 1}
-                className="animate-soft-pop"
-              />
+            <Link
+              to={`/projects/${current.slug}`}
+              className="group relative block aspect-[1.48]"
+              aria-label={`Open ${current.title}`}
+            >
+              {projects.map((project, index) => (
+                <ProjectArtwork
+                  key={project.id}
+                  project={project}
+                  number={index + 1}
+                  className={`project-artwork--stack ${index === active ? 'is-active' : ''}`}
+                />
+              ))}
             </Link>
             <div className="mt-5 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.14em] text-ink-600 dark:text-paper-200/55">
               <span>
-                <span className="text-cyan">{String(active + 1).padStart(2, '0')}</span>
-                <span className="px-2 text-ink-600/40 dark:text-paper-50/25">/</span>
-                {String(projects.length).padStart(2, '0')}
+                <span className="sr-only">
+                  {active + 1} of {projects.length}
+                </span>
+                <span aria-hidden="true" className="text-cyan">
+                  <RollingCounter value={active + 1} />
+                </span>
+                <span aria-hidden="true" className="px-2 text-ink-600/40 dark:text-paper-50/25">/</span>
+                <span aria-hidden="true">{String(projects.length).padStart(2, '0')}</span>
               </span>
               <span className="truncate">{current.title}</span>
             </div>

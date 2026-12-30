@@ -460,6 +460,52 @@ textarea:-webkit-autofill:focus {
     transform: translateY(-4px);
   }
 
+  /* Pinned Projects panel stacks every cover in place and crossfades to the
+     active one as the list scrolls. */
+  .project-artwork--stack {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.97) translateY(6px);
+    transition:
+      opacity 550ms ease,
+      transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .project-artwork--stack.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  /* Rolling digits for the pinned project counter. */
+  .roll {
+    display: inline-flex;
+    height: 1em;
+    overflow: hidden;
+    line-height: 1;
+    vertical-align: -0.1em;
+  }
+
+  .roll__window {
+    display: block;
+    height: 1em;
+    overflow: hidden;
+  }
+
+  .roll__strip {
+    display: block;
+    transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .roll__strip > span {
+    display: block;
+    height: 1em;
+    text-align: center;
+  }
+
   .project-artwork::before {
     position: absolute;
     z-index: -1;
@@ -562,13 +608,21 @@ textarea:-webkit-autofill:focus {
     border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
     border-radius: 50%;
     font-size: 1rem;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .project-artwork:hover .project-artwork__arrow {
+    transform: rotate(360deg);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .project-artwork,
     .project-artwork::before,
     .project-artwork__orb,
-    .project-artwork__mark {
+    .project-artwork__mark,
+    .project-artwork__arrow,
+    .project-artwork--stack,
+    .roll__strip {
       transition: none;
     }
   }
