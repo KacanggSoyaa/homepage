@@ -61,7 +61,7 @@ export default function About() {
             </span>
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-700 dark:text-paper-200/65 sm:text-lg">
-            I’m an Information Technology student in Kuala Lumpur, building web
+            I’m an Information Technology student in Ipoh Perak, building web
             and mobile projects while developing practical skills through study
             and hands-on experience.
           </p>
@@ -101,7 +101,7 @@ export default function About() {
                   Danis Nazri
                 </p>
                 <p className="mt-1 font-mono text-xs uppercase tracking-[0.16em] text-paper-50/80">
-                  IT student · Kuala Lumpur
+                  IT student · Ipoh Perak
                 </p>
               </div>
             </div>

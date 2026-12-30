@@ -16,10 +16,24 @@ export default function Home() {
           Danis Nazri <span className="mx-2 text-paper-50/30">/</span> Kuala Lumpur, Malaysia
         </p>
 
-        <h1 className="font-display text-[clamp(2.2rem,6.06vw,4.75rem)] font-medium leading-[1.05] tracking-[-0.027em] animate-blur-in [animation-delay:120ms]">
-          <span className="block">Software &amp; App</span>
-          <span className="block bg-gradient-to-r from-blue-light via-cyan to-blue bg-clip-text text-[clamp(1.75rem,3.2vw,2.5rem)] font-light leading-[1.05] tracking-[-0.025em] text-transparent">
-            Developer
+        <h1 className="hero-title font-display text-[clamp(2.2rem,6.06vw,4.75rem)] font-medium leading-[1.05] tracking-[-0.027em]">
+          <span className="block">
+            <span className="hero-word" style={{ '--word-delay': '160ms' }}>
+              <span className="hero-word__inner">Software</span>
+            </span>{' '}
+            <span className="hero-word" style={{ '--word-delay': '250ms' }}>
+              <span className="hero-word__inner">&amp;</span>
+            </span>{' '}
+            <span className="hero-word" style={{ '--word-delay': '340ms' }}>
+              <span className="hero-word__inner">App</span>
+            </span>
+          </span>
+          <span className="hero-word" style={{ '--word-delay': '480ms' }}>
+            <span className="hero-word__inner">
+              <span className="hero-gradient bg-gradient-to-r from-blue-light via-cyan to-blue bg-clip-text text-[clamp(1.75rem,3.2vw,2.5rem)] font-light leading-[1.05] tracking-[-0.025em] text-transparent">
+                Developer
+              </span>
+            </span>
           </span>
         </h1>
 

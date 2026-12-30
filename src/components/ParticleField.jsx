@@ -86,6 +86,20 @@ export default function ParticleField({ active, mono = false, shape = 'galaxy' }
     let scale = 1
     let particles = []
     let frameId = 0
+    // Pointer parallax: target in [-0.5, 0.5] from the viewport centre, eased
+    // each frame so the galaxy drifts toward the cursor without snapping.
+    const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 }
+
+    const handlePointerMove = (event) => {
+      if (event.pointerType && event.pointerType !== 'mouse') return
+      pointer.targetX = clamp(event.clientX / Math.max(window.innerWidth, 1) - 0.5, -0.5, 0.5)
+      pointer.targetY = clamp(event.clientY / Math.max(window.innerHeight, 1) - 0.5, -0.5, 0.5)
+    }
+
+    const resetPointer = () => {
+      pointer.targetX = 0
+      pointer.targetY = 0
+    }
 
     const resizeCanvas = () => {
       const bounds = canvas.getBoundingClientRect()
@@ -113,9 +127,23 @@ export default function ParticleField({ active, mono = false, shape = 'galaxy' }
         : clamp(window.scrollY / Math.min(scrollRange, window.innerHeight * 2), 0, 1)
 
       const mobile = width < 640
+      const reduceMotion = motionPreference.matches
+      if (reduceMotion) {
+        pointer.x = 0
+        pointer.y = 0
+      } else {
+        pointer.x += (pointer.targetX - pointer.x) * 0.07
+        pointer.y += (pointer.targetY - pointer.y) * 0.07
+      }
+      const parallaxX = pointer.x
+      const parallaxY = pointer.y
       const spin = time * 0.00011 + progress * 1.6
-      const yaw = time * 0.00004 + progress * 0.55
-      const tilt = (sphere ? -0.18 : -0.62) + progress * 0.2 + Math.sin(time * 0.00006) * 0.05
+      const yaw = time * 0.00004 + progress * 0.55 + parallaxX * 0.22
+      const tilt =
+        (sphere ? -0.18 : -0.62) +
+        progress * 0.2 +
+        Math.sin(time * 0.00006) * 0.05 +
+        parallaxY * 0.12
       const cosYaw = Math.cos(yaw)
       const sinYaw = Math.sin(yaw)
       const cosTilt = Math.cos(tilt)
@@ -128,8 +156,9 @@ export default function ParticleField({ active, mono = false, shape = 'galaxy' }
         (sphere ? (mobile ? 0.58 : 0.46) : 0.6) *
         (mobile ? 0.93 : 1) *
         (1 + progress * 0.32)
-      const centerX = width * (sphere && !mobile ? 0.76 : 0.5)
-      const centerY = height * (sphere ? 0.4 : 0.47) - progress * height * 0.05
+      const centerX = width * (sphere && !mobile ? 0.76 : 0.5) + parallaxX * width * 0.045
+      const centerY =
+        height * (sphere ? 0.4 : 0.47) - progress * height * 0.05 + parallaxY * height * 0.045
       const opacity = (mobile ? 0.5 : 0.9) * (1 - progress * 0.15)
       const winding = 3.4 + progress * 1.4
 
@@ -251,10 +280,14 @@ export default function ParticleField({ active, mono = false, shape = 'galaxy' }
     else startAnimation()
 
     window.addEventListener('resize', handleResize)
+    window.addEventListener('pointermove', handlePointerMove, { passive: true })
+    window.addEventListener('blur', resetPointer)
     motionPreference.addEventListener('change', handleMotionChange)
 
     return () => {
       window.removeEventListener('resize', handleResize)
+      window.removeEventListener('pointermove', handlePointerMove)
+      window.removeEventListener('blur', resetPointer)
       motionPreference.removeEventListener('change', handleMotionChange)
       if (frameId) window.cancelAnimationFrame(frameId)
       // Deactivating only stops the loop; the last frame stays painted unless

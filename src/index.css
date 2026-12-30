@@ -896,6 +896,49 @@ textarea:-webkit-autofill:focus {
 .reveal-stagger > *:nth-child(4) { animation-delay: 360ms; }
 .reveal-stagger > *:nth-child(5) { animation-delay: 480ms; }
 
+/* Hero headline: each word rises out of its own mask, and the accent line
+   drifts its gradient slowly. The title opts out of the parent stagger so the
+   words are not moved twice. */
+.reveal-stagger > .hero-title {
+  animation: none;
+  opacity: 1;
+}
+
+.hero-word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  vertical-align: bottom;
+}
+
+.hero-word__inner {
+  display: inline-block;
+  animation: hero-word-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--word-delay, 0ms);
+}
+
+@keyframes hero-word-rise {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-gradient {
+  background-size: 220% 100%;
+  animation: hero-gradient-shimmer 7s ease-in-out infinite;
+}
+
+@keyframes hero-gradient-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
 /* Unlayered, so it outranks the utilities layer the two @utility rules above
    compile into â€” the sheet then simply appears rather than sliding. */
 @media (prefers-reduced-motion: reduce) {
@@ -905,7 +948,9 @@ textarea:-webkit-autofill:focus {
   .animate-fade-in,
   .animate-blur-in,
   .animate-soft-pop,
-  .reveal-stagger > * {
+  .reveal-stagger > *,
+  .hero-word__inner,
+  .hero-gradient {
     animation: none;
     opacity: 1;
     filter: none;
