@@ -939,6 +939,70 @@ textarea:-webkit-autofill:focus {
   50% { background-position: 100% 50%; }
 }
 
+/* Skill chips pop in one after another once their card reveals. */
+.skill-chip {
+  opacity: 0;
+}
+
+[data-revealed='true'] .skill-chip {
+  animation: chip-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--chip-index, 0) * 45ms + 120ms);
+}
+
+@keyframes chip-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Contact send button: label swaps in and the checkmark strokes itself on. */
+.contact-send__label {
+  display: inline-block;
+  animation: contact-label-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.contact-send__check {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+}
+
+.contact-send__check path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: contact-check-draw 0.45s 0.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.contact-send--sent {
+  animation: contact-sent-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes contact-label-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes contact-check-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes contact-sent-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(0.975); }
+  100% { transform: scale(1); }
+}
+
 /* Unlayered, so it outranks the utilities layer the two @utility rules above
    compile into â€” the sheet then simply appears rather than sliding. */
 @media (prefers-reduced-motion: reduce) {
@@ -950,11 +1014,18 @@ textarea:-webkit-autofill:focus {
   .animate-soft-pop,
   .reveal-stagger > *,
   .hero-word__inner,
-  .hero-gradient {
+  .hero-gradient,
+  .skill-chip,
+  .contact-send__label,
+  .contact-send--sent {
     animation: none;
     opacity: 1;
     filter: none;
     transform: none;
+  }
+  .contact-send__check path {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }
 

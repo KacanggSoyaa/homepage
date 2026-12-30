@@ -23,6 +23,8 @@ export default function Contact() {
   const [error, setError] = useState(null)
 
   const handleChange = (e) => {
+    // Editing after a send clears the success state so the form can be reused.
+    if (sent) setSent(false)
     setForm({ ...form, [e.target.name]: e.target.value })
   }
 
@@ -192,10 +194,32 @@ export default function Contact() {
 
               <button
                 type="submit"
-                disabled={sending}
-                className="w-full rounded-full bg-gradient-to-r from-blue via-cyan to-blue bg-[length:200%_100%] bg-left px-8 py-3.5 text-base font-medium text-white transition-all duration-500 hover:bg-right hover:-translate-y-0.5 hover:shadow-lg hover:shadow-cyan/25 disabled:cursor-not-allowed disabled:opacity-50"
+                disabled={sending || sent}
+                className={`w-full rounded-full bg-gradient-to-r from-blue via-cyan to-blue bg-[length:200%_100%] bg-left px-8 py-3.5 text-base font-medium text-white transition-all duration-500 enabled:hover:-translate-y-0.5 enabled:hover:bg-right enabled:hover:shadow-lg enabled:hover:shadow-cyan/25 disabled:cursor-not-allowed ${
+                  sending ? 'opacity-70' : ''
+                } ${sent ? 'contact-send--sent' : ''}`}
               >
-                {sending ? 'Sending…' : 'Send message'}
+                <span className="inline-flex items-center justify-center gap-2">
+                  <span key={sending ? 'sending' : sent ? 'sent' : 'idle'} className="contact-send__label">
+                    {sending ? 'Sending…' : sent ? 'Message sent' : 'Send message'}
+                  </span>
+                  {sent && (
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className="contact-send__check"
+                    >
+                      <path
+                        d="M5 12.5l4.5 4.5L19 7.5"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
+                </span>
               </button>
 
               {sent && (

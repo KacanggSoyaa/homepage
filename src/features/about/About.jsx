@@ -1,5 +1,6 @@
 // About.jsx — personal story, background, skills, and selected projects.
 
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import Magnetic from '../../components/Magnetic.jsx'
 import ResumeLink from '../../components/ResumeLink.jsx'
@@ -37,6 +38,63 @@ const milestones = [
 const projectHighlights = projects.filter(({ slug }) =>
   ['koperasi-cbl-malaysia', 'money-tracker', 'xsoya-music'].includes(slug),
 )
+
+// Vertical timeline line whose cyan fill follows the scroll position through
+// the milestone list.
+function TimelineLine() {
+  const fillRef = useRef(null)
+
+  useEffect(() => {
+    const node = fillRef.current
+    // Measure the untransformed track: the fill's own rect shrinks as it scales.
+    const track = node?.parentElement
+    if (!node || !track) return
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+
+    const update = () => {
+      frame = 0
+      if (motionPreference.matches) {
+        node.style.transform = 'scaleY(1)'
+        return
+      }
+      const rect = track.getBoundingClientRect()
+      if (!rect.height) return
+      const start = window.innerHeight * 0.8
+      const end = window.innerHeight * 0.35
+      const progress = Math.min(
+        Math.max((start - rect.top) / (rect.height + start - end), 0),
+        1,
+      )
+      node.style.transform = `scaleY(${progress})`
+    }
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    motionPreference.addEventListener('change', schedule)
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      motionPreference.removeEventListener('change', schedule)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  return (
+    <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-px">
+      <span className="absolute inset-0 bg-ink-200/20 dark:bg-paper-50/10" />
+      <span
+        ref={fillRef}
+        className="absolute inset-0 origin-top bg-gradient-to-b from-cyan to-blue"
+        style={{ transform: 'scaleY(0)' }}
+      />
+    </span>
+  )
+}
 
 export default function About() {
   return (
@@ -156,7 +214,8 @@ export default function About() {
             </p>
           </ScrollReveal>
 
-          <div className="ml-1 border-l border-ink-200/20 dark:border-paper-50/10">
+          <div className="relative ml-1">
+            <TimelineLine />
             {milestones.map((milestone) => (
               <ScrollReveal
                 key={milestone.title}
@@ -240,10 +299,11 @@ export default function About() {
                     {group.label}
                   </p>
                   <ul className="mt-5 flex flex-wrap gap-2">
-                    {group.items.map((item) => (
+                    {group.items.map((item, index) => (
                       <li
                         key={item}
-                        className="rounded-full border border-ink-200/20 px-3 py-1.5 font-mono text-xs text-ink-700 dark:border-paper-50/10 dark:text-paper-200/75"
+                        className="skill-chip rounded-full border border-ink-200/20 px-3 py-1.5 font-mono text-xs text-ink-700 dark:border-paper-50/10 dark:text-paper-200/75"
+                        style={{ '--chip-index': index }}
                       >
                         {item}
                       </li>

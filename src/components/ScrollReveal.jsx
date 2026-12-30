@@ -101,7 +101,7 @@ export default function ScrollReveal({
 
   return createElement(
     as,
-    { ref, style, className: className },
+    { ref, style, className: className, 'data-revealed': visible ? 'true' : 'false' },
     children,
   )
 }
